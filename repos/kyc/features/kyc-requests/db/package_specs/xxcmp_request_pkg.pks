@@ -1,6 +1,7 @@
 
 create or replace package xxcmp_request_pkg authid definer as
 
+    -- release 108: comment only - checks that KYC deploys through the shared pipeline (jobs 3 to 8).
     -- release 90: QUESTIONNAIRE_FOR and CREATE_REQUEST are private (used only inside the package).
 
     -- Requesting department of the signed-in user: the department of the employee profile (release 96: matched to a
