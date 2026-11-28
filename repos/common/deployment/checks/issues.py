@@ -3,14 +3,14 @@
 
 issues.py <logs dir> <report.md>
 The "existing:" lines of the step logs are findings in files the PR did not change (1.2 static checks, 1.6 PMD): they
-are not this PR's work, so each one becomes a COMMON issue for a future release. Pipeline failures and the warnings in
+are not this PR's work, so each one becomes an issue of the PR's application (COMMON or KYC) for a future release. Pipeline failures and the warnings in
 the PR's own files are never logged as issues - they are fixed in the PR from the pipeline's PR comment.
   - one issue per finding key: file + rule (PMD) or file + message (static checks), line numbers left out, so a finding
     that only moves is the same finding; the key's hash is kept in the issue body (marker) to find it again
   - no new issue when an open issue, or one closed as "not planned", already has the marker
-  - title "I-<next number> COMMON: <finding>", label COMMON, body lines "Type:" and "Priority:" (issues.yml puts
+  - title "I-<next number> <APP>: <finding>", label <APP> (the application of the PR, env APP; COMMON by default), body lines "Type:" and "Priority:" (issues.yml puts
     the issue on the board and fills those fields - only when the token is a person's token, see GITHUB-SETUP.md)
-The issues created are appended to <report.md> for the PR comment. Env: GH_TOKEN, GITHUB_REPOSITORY, RUN_URL, PR.
+The issues created are appended to <report.md> for the PR comment. Env: GH_TOKEN, GITHUB_REPOSITORY, RUN_URL, PR, APP.
 Never fails the job: a GitHub error is reported as a notice.
 """
 import hashlib, json, os, re, sys, urllib.request
@@ -61,6 +61,7 @@ def kind(key):
 
 
 def main():
+    app = (os.environ.get('APP') or 'COMMON').upper()   # the application of the PR: the issue's label and title (KYC findings are KYC issues)
     found = findings()
     if not found:
         print('no existing findings - no issue to log')
@@ -87,17 +88,17 @@ def main():
         path, what = key.split(' | ', 1)
         typ, prio = kind(key)
         short = re.sub(r'\s*\(.*', '', what).replace('#', 'N')[:70]
-        title = f'I-{next_no:03d} COMMON: {short} in {os.path.basename(path)}'
+        title = f'I-{next_no:03d} {app}: {short} in {os.path.basename(path)}'
         body = '\n'.join([
             f'Type: {typ}', f'Priority: {prio}', '',
             f'**Area:** `{path}`', '',
-            '**Found:** by the COMMON pipeline ' + (f'on PR #{os.environ["PR"]}, ' if os.environ.get('PR') else '')
+            '**Found:** by the pipeline ' + (f'on PR #{os.environ["PR"]}, ' if os.environ.get('PR') else '')
             + f'[run]({os.environ.get("RUN_URL", "")}) - existing code, a file that PR did not change; '
             'to be fixed in a future release.', '',
             '**Findings:**', *[f'- `{x}`' for x in lines], '',
             f'**Finding key:** `{key}`', f'<!-- pipeline-finding: {mark} -->', '',
-            '**Source:** COMMON pipeline (job 9, checks/issues.py)'])
-        issue = gh('POST', f'/repos/{repo}/issues', {'title': title, 'body': body, 'labels': ['COMMON']})
+            '**Source:** pipeline (job 9, checks/issues.py)'])
+        issue = gh('POST', f'/repos/{repo}/issues', {'title': title, 'body': body, 'labels': [app]})
         created.append(f'- #{issue["number"]} {title}')
         print(f'created #{issue["number"]}: {title}')
         next_no += 1
