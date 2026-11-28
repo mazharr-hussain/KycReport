@@ -1,7 +1,7 @@
 -- KYC 105 (request stages, stage 1 Assign): the requesting country is required; no duplicate check on the request form;
 -- the request follows its case (Under Review, In Approval, Information Needed, Approved / Rejected); the submit message;
 -- Assign is refused for a task that is not the request's; KYC 107: cancel after submit. Everything is rolled back.
--- Needs security_test.sql (REQ1).
+-- Needs the requesting user TKYC_REQ1 (Finance; db/admin/test-users.sql).
 set serveroutput on size unlimited feedback off
 declare
     l_app number;
@@ -31,7 +31,7 @@ declare
     end status;
 begin
     select application_id into l_app from apex_applications where workspace = 'XXCUS' and upper(alias) = 'KYC';
-    apex_session.create_session(l_app, 201, 'REQ1');
+    apex_session.create_session(l_app, 201, 'TKYC_REQ1');
 
     l_txt := rule(null);
     ok('the requesting country is required: ' || l_txt, l_txt = 'Choose the requesting country.');

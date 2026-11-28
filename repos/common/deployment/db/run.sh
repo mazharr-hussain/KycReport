@@ -596,7 +596,28 @@ compare() {     # 6.6: nothing lost (the snapshots before and after the upgrade 
 
 # ---- 6 ---------------------------------------------------------------------------------------------------------------
 test_users() {  # as ADMIN: creating APEX accounts outside an APEX session needs APEX instance rights (script header)
-  S ADMIN "$THIS/db/admin/test-users.sql" check
+  # an application whose DB tests need the users too (KYC: tests/setup/01_kyc_test_users.sql, job 7) makes them in job 7 while
+  # job 8 runs in parallel: both take one database lock (held until the session ends), so only one creates them at a time
+  local f rc
+  f=$(mktemp --suffix .sql)
+  cat > "$f" <<SQL
+declare
+    l_handle varchar2(128);
+    l_result integer;
+begin
+    dbms_lock.allocate_unique('XXCI_TEST_USERS', l_handle);
+    l_result := dbms_lock.request(l_handle, dbms_lock.x_mode, 900, false);
+    if l_result not in (0, 4) then
+        raise_application_error(-20001, 'the lock of the test users could not be taken (' || l_result || ')');
+    end if;
+exception
+    when others then   -- no lock (e.g. no execute on DBMS_LOCK): the users are made anyway, as before
+        dbms_output.put_line('info: no lock for the test users: ' || substr(sqlerrm, 1, 200));
+end;
+/
+@"$THIS/db/admin/test-users.sql"
+SQL
+  S ADMIN "$f" check; rc=$?; rm -f "$f"; return "$rc"
 }
 db_tests() {    # the DB tests; a FAIL line or an ORA- / PLS- error fails the step
   # order: tests/setup/*.sql (the test fixtures) first, then the feature tests, then tests/*.sql - each in name order.

@@ -1,7 +1,7 @@
 -- Request module (release 23): request and counterparty rules, the new counterparty created as a Pending party with
 -- the request, switching to an existing party, submit (workflow), Information Needed, cancel, reject / approve and the
 -- party status that follows, KYC Required and Pending With.
--- Needs security_test.sql (REQ1, REQ2, OFFICER1). Creates its own parties with a run tag.
+-- Needs the requesting users TKYC_REQ1 (Finance) and TKYC_REQ2 (Procurement) (db/admin/test-users.sql) and OFFICER1 (security_test.sql). Creates its own parties with a run tag.
 set serveroutput on size unlimited feedback off
 declare
     l_app    number;
@@ -86,7 +86,7 @@ begin
     commit;
 
     ---------------------------------------------------------------- rules
-    session_as('REQ1');
+    session_as('TKYC_REQ1');
     ok('draft: only type and name are needed',
        xxcmp_request_pkg.request_error(null, 'NEW', null, 'ORGANIZATION', 'X ' || l_tag, null, null, null, null, null, null, null, 'Y') is null);
     l_txt := xxcmp_request_pkg.request_error(null, 'NEW', null, 'ORGANIZATION', 'X ' || l_tag, 'AE', 'R-' || l_tag, 'LLC', null,
@@ -139,7 +139,7 @@ begin
     commit;
 
     ---------------------------------------------------------------- another user cannot change or cancel it
-    session_as('REQ2');
+    session_as('TKYC_REQ2');
     begin
         save_org(l_req, 'Hijack ' || l_tag, 'HJ-' || l_tag);
         ok('another requester cannot change the request', false);
@@ -150,10 +150,10 @@ begin
        xxcmp_request_pkg.cancel_error(l_req) like 'Only the requester%');
 
     ---------------------------------------------------------------- submit: the workflow runs
-    session_as('REQ1');
+    session_as('TKYC_REQ1');
     answer_high(l_req);
     ok('KYC Required is empty before the intake', xxcmp_request_pkg.kyc_required(l_req) is null);
-    ok('Pending With a draft: the requester', xxcmp_request_pkg.pending_with(l_req) = 'REQ1');
+    ok('Pending With a draft: the requester', xxcmp_request_pkg.pending_with(l_req) = 'TKYC_REQ1');
     xxcmp_request_pkg.submit(l_req);
     commit;
     select * into l_r from xxcmp_requests where request_id = l_req;
@@ -166,7 +166,7 @@ begin
     ---------------------------------------------------------------- Information Needed and back
     xxcmp_request_pkg.info_requested(l_req);
     ok('Information Needed: ' || xxcmp_request_pkg.stage(l_req) || ', with ' || xxcmp_request_pkg.pending_with(l_req),
-       xxcmp_request_pkg.stage(l_req) = 'Pending Information' and xxcmp_request_pkg.pending_with(l_req) = 'REQ1');
+       xxcmp_request_pkg.stage(l_req) = 'Pending Information' and xxcmp_request_pkg.pending_with(l_req) = 'TKYC_REQ1');
     ok('the requester may edit it while Information Needed', xxcmp_request_pkg.is_editable(l_req) = 'Y'
        and xxcmp_request_pkg.party_editable(l_req) = 'Y');
     begin
@@ -229,7 +229,7 @@ begin
         xxfnd_approval_rule_pkg.unregister_rule('KYC', 'KYC_REQUEST', r.rule_name);
     end loop;
     xxfnd_approval_rule_pkg.register_rule('KYC', 'KYC_REQUEST', 'Test ' || l_tag,
-        apex_t_varchar2('Compliance check=ROLE=COMPLIANCE_OFFICER', 'Finance sign-off=USER=REQ1'),
+        apex_t_varchar2('Compliance check=ROLE=COMPLIANCE_OFFICER', 'Finance sign-off=USER=TKYC_REQ1'),
         apex_t_varchar2('PARTY_TYPE=ORGANIZATION', 'JURISDICTION=AE'), 1);
     l_req2 := null;
     save_org(l_req2, 'Path Org ' || l_tag, 'PA-' || l_tag);
@@ -247,7 +247,7 @@ begin
        xxcmp_request_pkg.step_name(l_req2) = 'Compliance check' and instr(xxcmp_request_pkg.step_approvers(l_req2), 'OFFICER1') > 0);
     ok('after step 1 there is a next step', xxcmp_request_pkg.next_step(l_req2) = 'Y');
     ok('step 2: a named user, who may also be the requester (role based, not person based)',
-       xxcmp_request_pkg.step_approvers(l_req2) = 'REQ1');
+       xxcmp_request_pkg.step_approvers(l_req2) = 'TKYC_REQ1');
     ok('after the last step the path is complete (the case opens)', xxcmp_request_pkg.next_step(l_req2) = 'N');
     -- live: the workflow runs one approval task per step; the requester approves step 2; then the case opens
     l_req2 := null;
@@ -267,7 +267,7 @@ begin
        and xxcmp_request_pkg.step_name(l_req2) = 'Finance sign-off');
     select count(*) into l_cnt from xxcmp_cases where request_id = l_req2;
     ok('no case before the last step', l_cnt = 0);
-    session_as('REQ1');
+    session_as('TKYC_REQ1');
     ok('the approver who is also the requester gets no Request Information (can_request_info = N)',
        xxcmp_request_pkg.can_request_info(l_task) = 'N');
     begin

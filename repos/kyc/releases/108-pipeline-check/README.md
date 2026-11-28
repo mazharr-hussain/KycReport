@@ -14,3 +14,9 @@ None added: the existing KYC tests run in job 7. A failure is a pipeline gap for
 
 ## Pipeline gap found and fixed in this PR
 Step 1.1 (self-tests and dry run) inherited `APP_DIR=repos/kyc` and looked for a built KYC application in its COMMON fixture. They now run without `APP_DIR` (`checks/run.sh`).
+
+## KYC test scripts fixed in this PR
+The first KYC run of job 7 failed in 7 of 25 test files, all setup problems of the tests (nothing in the application):
+- **Order:** the feature tests need the data `security_test.sql` and `kyc_flow_test.sql` add; the shared runner runs feature tests before `tests/*.sql` (the old local order, `tests/run_all.sh`, ran those two first). New fixtures `tests/setup/01_kyc_test_users.sql` (the test users, as ADMIN, with a lock shared with job 8's step 8.1) and `02_kyc_test_data.sql` (those two tests) run first.
+- **Users:** `r99_requester_test`, `r105_request_stages_test` and `request_party_test` raise requests as `REQ1` / `REQ2` (REQUESTER role, no department); they now use `TKYC_REQ1` (Finance) and `TKYC_REQ2` (Procurement), the requesting users of `db/admin/test-users.sql`.
+- `checks/run.sh` unchanged; `db/run.sh` step 8.1 takes the same lock as the fixture.
