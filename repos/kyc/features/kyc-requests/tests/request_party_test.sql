@@ -117,7 +117,7 @@ begin
     l_txt := xxcmp_request_pkg.request_error(null, 'NEW', null, 'ORGANIZATION', 'Other ' || l_tag, 'AE', 'app ' || lower(l_tag), 'LLC',
                                              null, 'x@example.com', null, 'Why', p_registration_type => 'COMMERCIAL_REGISTRATION',
                                              p_business_relationship => 'VENDOR', p_requesting_country => 'AE');
-    ok('same number and country as an existing party is refused: ' || l_txt, l_txt like 'Party P-% already has this registration type, registration number and country. Use the existing party?%');
+    ok('same number and country as an existing party is accepted - Compliance decides (KYC 105, no duplicate check on the request form): ' || l_txt, l_txt is null);
 
     ---------------------------------------------------------------- a new counterparty becomes a Pending party
     save_org(l_req, 'Draft Org ' || l_tag, null, 'Y');
@@ -165,11 +165,11 @@ begin
     xxcmp_request_pkg.submit(l_req);
     commit;
     select * into l_r from xxcmp_requests where request_id = l_req;
-    ok('submitted: In Progress with a workflow', l_r.request_status = 'IN_PROGRESS' and l_r.workflow_id is not null);
+    ok('submitted: Submitted with a workflow', l_r.request_status = 'SUBMITTED' and l_r.workflow_id is not null);   -- KYC 105 stages
     wait_for('select count(*) from apex_tasks where task_def_static_id = ''DOC_CHECKLIST_REVIEW'' and detail_pk = ''' || l_req || '''');
     ok('high risk: KYC Required = ' || xxcmp_request_pkg.kyc_required(l_req), xxcmp_request_pkg.kyc_required(l_req) = 'Yes');
     ok('Pending With: ' || xxcmp_request_pkg.pending_with(l_req), xxcmp_request_pkg.pending_with(l_req) in ('Compliance', 'OFFICER1'));  -- one approver: the task is assigned to them
-    ok('status shown: ' || xxcmp_request_pkg.stage(l_req), xxcmp_request_pkg.stage(l_req) = 'In Progress');
+    ok('status shown: ' || xxcmp_request_pkg.stage(l_req), xxcmp_request_pkg.stage(l_req) = 'Submitted');
 
     ---------------------------------------------------------------- Information Needed and back
     xxcmp_request_pkg.info_requested(l_req);
@@ -185,7 +185,7 @@ begin
         ok('the counterparty of a submitted request cannot be replaced: ' || err(sqlerrm), sqlcode = -20617);
     end;
     xxcmp_request_pkg.info_submitted(l_req);
-    ok('answered: In Progress again', xxcmp_request_pkg.stage(l_req) = 'In Progress');
+    ok('answered: Submitted again', xxcmp_request_pkg.stage(l_req) = 'Submitted');
 
     ---------------------------------------------------------------- withdraw, then cancel (release 25)
     -- release 107 (I-004): a submitted request can be cancelled without withdrawing it first
@@ -222,8 +222,8 @@ begin
     save_org(l_req2, 'Easy Org ' || l_tag, 'EZ-' || l_tag);
     select party_id into l_party from xxcmp_requests where request_id = l_req2;
     xxcmp_request_pkg.close_without_case(l_req2);
-    ok('approved without KYC: request and party Approved',
-       xxcmp_request_pkg.stage(l_req2) = 'Approved' and status(l_party) = 'APPROVED');
+    ok('closed without KYC: the request KYC Not Required, the party Approved (KYC 105)',
+       xxcmp_request_pkg.stage(l_req2) = 'KYC Not Required' and status(l_party) = 'APPROVED');
     commit;
 
     ---------------------------------------------------------------- approval path from setup (release 74: the common Approval Setup)
