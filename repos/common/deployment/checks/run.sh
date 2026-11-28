@@ -32,8 +32,10 @@ lint() {   # workflows, the pipeline's composite actions (their shell steps) and
     actionlint -no-color "$wf" || rc=1
   done
   find "$ROOT/repos/common/deployment" -name '*.py' -print0 | xargs -0 python3 -m py_compile || rc=1
-  python3 "$HERE/selftest.py" || rc=1   # the pipeline's decision logic (affected.py, fingerprint.py, db/decide.py)
-  bash "$HERE/dryrun.sh" || rc=1        # every path of the database jobs, without a database
+  # the self-tests and the dry run test the pipeline's own code on a COMMON fixture, whichever application the PR is for
+  # (APP_DIR = repos/kyc would point them at a tree that has no built KYC application)
+  env -u APP_DIR python3 "$HERE/selftest.py" || rc=1   # the pipeline's decision logic (affected.py, fingerprint.py, db/decide.py)
+  env -u APP_DIR bash "$HERE/dryrun.sh" || rc=1        # every path of the database jobs, without a database
   for f in "$ROOT"/.github/actions/*/action.yml; do
     tmp=$(mktemp --suffix .sh)
     python3 -c 'import sys, yaml

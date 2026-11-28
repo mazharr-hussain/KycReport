@@ -11,3 +11,6 @@ No table, column or seed change. The package is recompiled.
 
 ## Tests
 None added: the existing KYC tests run in job 7. A failure is a pipeline gap for KYC and is fixed in the next push.
+
+## Pipeline gap found and fixed in this PR
+Step 1.1 (self-tests and dry run) inherited `APP_DIR=repos/kyc` and looked for a built KYC application in its COMMON fixture. They now run without `APP_DIR` (`checks/run.sh`).
