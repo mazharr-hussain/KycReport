@@ -16,6 +16,7 @@ declare
     l_txt    varchar2(4000);
     l_r      xxcmp_requests%rowtype;
     l_rule   number;
+    l_dept   number;   -- the department ID of FINANCE (departments are IDs since KYC 104)
 
     procedure ok(p_label varchar2, p_cond boolean) is
     begin
@@ -67,8 +68,9 @@ declare
                        p_email varchar2 default 'info@example.com', p_justification varchar2 default 'Supplier') is
     begin
         xxcmp_request_pkg.save_request(p_req, 'NEW', null, 'ORGANIZATION', p_name, 'AE', p_reg, 'LLC', date '2015-01-01',
-                                       p_email, null, null, null, 'FINANCE', p_justification, p_draft,
-                                       p_registration_type => 'COMMERCIAL_REGISTRATION', p_business_relationship => 'VENDOR');
+                                       p_email, null, null, null, l_dept, p_justification, p_draft,
+                                       p_registration_type => 'COMMERCIAL_REGISTRATION', p_business_relationship => 'VENDOR',
+                                       p_requesting_country => 'AE');
     end;
     procedure answer_high(p_req number) is
     begin
@@ -79,6 +81,9 @@ declare
     end;
 begin
     select application_id into l_app from apex_applications where workspace = 'XXCUS' and upper(alias) = 'KYC';
+    xxfnd_vpd_pkg.begin_trusted;
+    select organization_id into l_dept from xxhr_organizations where organization_type = 'DEPARTMENT' and organization_code = 'FINANCE';
+    xxfnd_vpd_pkg.end_trusted;
     session_as('OFFICER1');
     l_ok := null;
     xxcmp_party_pkg.save_party(l_ok, 'ORGANIZATION', 'Approved Org ' || l_tag, 'AE', 'APP-' || l_tag, 'LLC', null,
@@ -96,8 +101,9 @@ begin
                                              'x@example.com', null, 'Why', p_registration_type => 'TRADE_LICENCE');
     ok('the business relationship is required: ' || l_txt, l_txt like 'Choose the business relationship%');
     l_txt := xxcmp_request_pkg.request_error(null, 'NEW', null, 'ORGANIZATION', 'X ' || l_tag, 'AE', 'R-' || l_tag, 'LLC', null,
-                                             'x@example.com', null, null, p_registration_type => 'TRADE_LICENCE');
-    ok('the business justification is required: ' || l_txt, l_txt = 'Enter the business justification.');
+                                             'x@example.com', null, null, p_registration_type => 'TRADE_LICENCE',
+                                             p_business_relationship => 'VENDOR', p_requesting_country => 'AE');
+    ok('the business justification is optional (KYC 104): ' || l_txt, l_txt is null);
     l_txt := xxcmp_request_pkg.request_error(null, 'NEW', null, 'ORGANIZATION', 'X ' || l_tag, 'AE', null, 'LLC', null,
                                              'x@example.com', null, 'Why');
     ok('an organisation needs its registration number: ' || l_txt, l_txt = 'Enter the registration number.');
@@ -105,11 +111,12 @@ begin
                                              'x@example.com', null, 'Why');
     ok('an individual''s ID number needs its ID type: ' || l_txt, l_txt = 'Choose the ID type of the ID number.');
     l_txt := xxcmp_request_pkg.request_error(null, 'NEW', null, 'ORGANIZATION', 'X ' || l_tag, 'AE', 'R-' || l_tag, 'LLC', null,
-                                             null, null, 'Why', p_registration_type => 'TRADE_LICENCE');
-    ok('an email or a phone is required: ' || l_txt, l_txt = 'Enter an email or a phone number.');
+                                             null, null, 'Why', p_registration_type => 'TRADE_LICENCE',
+                                             p_business_relationship => 'VENDOR', p_requesting_country => 'AE');
+    ok('an email or a phone is optional (KYC 99): ' || l_txt, l_txt is null);
     l_txt := xxcmp_request_pkg.request_error(null, 'NEW', null, 'ORGANIZATION', 'Other ' || l_tag, 'AE', 'app ' || lower(l_tag), 'LLC',
                                              null, 'x@example.com', null, 'Why', p_registration_type => 'COMMERCIAL_REGISTRATION',
-                                             p_business_relationship => 'VENDOR');
+                                             p_business_relationship => 'VENDOR', p_requesting_country => 'AE');
     ok('same number and country as an existing party is refused: ' || l_txt, l_txt like 'Party P-% already has this registration type, registration number and country. Use the existing party?%');
 
     ---------------------------------------------------------------- a new counterparty becomes a Pending party
@@ -131,7 +138,8 @@ begin
 
     -- choose an approved party instead: the Pending one is cancelled
     xxcmp_request_pkg.save_request(l_req, 'EXISTING', l_ok, null, null, null, null, null, null, null, null, null, null,
-                                   'FINANCE', 'Existing supplier', p_business_relationship => 'CUSTOMER');
+                                   l_dept, 'Existing supplier', p_business_relationship => 'CUSTOMER',
+                                   p_requesting_country => 'AE');
     ok('switching to an existing party cancels the Pending party: ' || status(l_party), status(l_party) = 'CANCELLED');
     save_org(l_req, 'Again Org ' || l_tag, 'AG-' || l_tag);
     select party_id into l_party from xxcmp_requests where request_id = l_req;
@@ -171,7 +179,7 @@ begin
        and xxcmp_request_pkg.party_editable(l_req) = 'Y');
     begin
         xxcmp_request_pkg.save_request(l_req, 'EXISTING', l_ok, null, null, null, null, null, null, null, null, null, null,
-                                       'FINANCE', 'x');
+                                       l_dept, 'x');
         ok('the counterparty of a submitted request cannot be replaced', false);
     exception when others then
         ok('the counterparty of a submitted request cannot be replaced: ' || err(sqlerrm), sqlcode = -20617);

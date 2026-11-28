@@ -669,6 +669,13 @@ SQL
   pass=$(grep -c '^PASS' "$LOG_DIR/tests-detail.log")
   fail=$(grep -c '^FAIL' "$LOG_DIR/tests-detail.log")
   err=$(grep -cE '^(ORA|PLS)-' "$LOG_DIR/tests-detail.log")
+  if [ -s "$LOG_DIR/failed-tests" ]; then   # the whole output of the fixtures and of the first failing files: the FAIL / ORA- lines alone do not show the cause
+    local bad
+    { grep -F '/tests/setup/' "$LOG_DIR/tests-ran"; head -6 "$LOG_DIR/failed-tests"; } | sort -u | while read -r bad; do
+      echo "---- output of $bad"
+      awk -v f="$bad" '/^== /{show = ($2 == f)} show' "$LOG_DIR/tests-detail.log" | head -60
+    done
+  fi
   if [ "${DB_TESTS:-ALL}" = ALL ]; then echo "$n test file(s): all"; else echo "$n test file(s): the fixtures and the tests this pull request affects"; fi
   echo "PASS: $pass  FAIL: $fail  errors: $err" | tee "$LOG_DIR/tests-summary"
   # every file that should run must have run: a file that ends its session early would otherwise pass unseen
