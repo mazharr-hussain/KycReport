@@ -1310,5 +1310,21 @@
    "to": 21778,
    "whole": true
   }
+ ],
+ "apex/tests/setup/01_kyc_test_users.sql": [
+  {
+   "from": 0,
+   "target": "kyc/tests/setup/01_kyc_test_users.sql",
+   "to": 1054,
+   "whole": true
+  }
+ ],
+ "apex/tests/setup/02_kyc_test_data.sql": [
+  {
+   "from": 0,
+   "target": "kyc/tests/setup/02_kyc_test_data.sql",
+   "to": 445,
+   "whole": true
+  }
  ]
 }

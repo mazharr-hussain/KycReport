@@ -103,6 +103,17 @@ declare
             dbms_output.put_line('         ' || l_role || nvl2(l_dept, ' (' || l_dept || ')', ''));
         end loop;
     end usr;
+
+    -- the requesting-entity roles of the test users (KYC's own roles: the QD script in db/scripts/admin registers them by hand
+    -- once per environment, so a database that never ran it - such as the pipeline's - has none and the users would get no
+    -- department). Through COMMON's routines, as that script; a re-run changes nothing.
+    procedure entity_role(p_role in varchar2, p_name in varchar2, p_dept in varchar2) is
+    begin
+        xxfnd_privilege_pkg.register_role('KYC', p_role, p_name,
+            'A requesting entity (' || initcap(p_dept) || '): the Requester role, requests of the department given on the assignment.');
+        xxfnd_privilege_pkg.add_role_member('KYC', p_role, 'REQUESTER');
+        xxfnd_vpd_pkg.grant_data_access('KYC', p_role, 'XXCMP_REQUESTS', 'VALUES');
+    end entity_role;
 begin
     apex_util.set_workspace('XXCUS');
     select max(application_id) into l_app from apex_applications where workspace = 'XXCUS' and upper(alias) = 'COMMON';
@@ -118,6 +129,9 @@ begin
     -- in XXHR_ORGANIZATIONS since KYC 104
     xxfnd_vpd_pkg.save_organization('KYC', 'DEPARTMENT', 'FINANCE', 'Finance');
     xxfnd_vpd_pkg.save_organization('KYC', 'DEPARTMENT', 'PROCUREMENT', 'Procurement');
+
+    entity_role('REQUESTING_ENTITY_1', 'Requesting Entity1', 'FINANCE');
+    entity_role('REQUESTING_ENTITY_2', 'Requesting Entity2', 'PROCUREMENT');
 
     usr('TKYC_REQ1',     'Test Requester Finance',     'REQUESTING_ENTITY_1:FINANCE');
     usr('TKYC_REQ2',     'Test Requester Procurement', 'REQUESTING_ENTITY_2:PROCUREMENT');

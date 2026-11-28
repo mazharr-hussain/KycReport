@@ -1,7 +1,7 @@
 -- KYC 99 (requester area): the short request form rules (no email or phone; release 100: the registration type is
 -- asked), the risk screening on step 1 (same outcome as EVALUATE at submit, without changing the request), the seeded
 -- ownership question, and the requester's access to the new counterparty's documents. Everything is rolled back.
--- Needs security_test.sql (REQ1) and the starter questionnaires (18e, 18k).
+-- Needs the requesting user TKYC_REQ1 (Finance; db/admin/test-users.sql) and the starter questionnaires (18e, 18k).
 set serveroutput on size unlimited feedback off
 declare
     l_app   number;
@@ -34,7 +34,7 @@ declare
     end answers;
 begin
     select application_id into l_app from apex_applications where workspace = 'XXCUS' and upper(alias) = 'KYC';
-    apex_session.create_session(l_app, 201, 'REQ1');
+    apex_session.create_session(l_app, 201, 'TKYC_REQ1');
 
     ---------------------------------------------------------------- the short request form
     -- release 100: the registration type is part of the duplicate rule - asked on the request form too

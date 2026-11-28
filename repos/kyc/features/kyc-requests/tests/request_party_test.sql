@@ -1,7 +1,7 @@
 -- Request module (release 23): request and counterparty rules, the new counterparty created as a Pending party with
 -- the request, switching to an existing party, submit (workflow), Information Needed, cancel, reject / approve and the
 -- party status that follows, KYC Required and Pending With.
--- Needs security_test.sql (REQ1, REQ2, OFFICER1). Creates its own parties with a run tag.
+-- Needs the requesting users TKYC_REQ1 (Finance) and TKYC_REQ2 (Procurement) (db/admin/test-users.sql) and OFFICER1 (security_test.sql). Creates its own parties with a run tag.
 set serveroutput on size unlimited feedback off
 declare
     l_app    number;
@@ -16,6 +16,7 @@ declare
     l_txt    varchar2(4000);
     l_r      xxcmp_requests%rowtype;
     l_rule   number;
+    l_dept   number;   -- the department ID of FINANCE (departments are IDs since KYC 104)
 
     procedure ok(p_label varchar2, p_cond boolean) is
     begin
@@ -67,8 +68,9 @@ declare
                        p_email varchar2 default 'info@example.com', p_justification varchar2 default 'Supplier') is
     begin
         xxcmp_request_pkg.save_request(p_req, 'NEW', null, 'ORGANIZATION', p_name, 'AE', p_reg, 'LLC', date '2015-01-01',
-                                       p_email, null, null, null, 'FINANCE', p_justification, p_draft,
-                                       p_registration_type => 'COMMERCIAL_REGISTRATION', p_business_relationship => 'VENDOR');
+                                       p_email, null, null, null, l_dept, p_justification, p_draft,
+                                       p_registration_type => 'COMMERCIAL_REGISTRATION', p_business_relationship => 'VENDOR',
+                                       p_requesting_country => 'AE');
     end;
     procedure answer_high(p_req number) is
     begin
@@ -79,6 +81,9 @@ declare
     end;
 begin
     select application_id into l_app from apex_applications where workspace = 'XXCUS' and upper(alias) = 'KYC';
+    xxfnd_vpd_pkg.begin_trusted;
+    select organization_id into l_dept from xxhr_organizations where organization_type = 'DEPARTMENT' and organization_code = 'FINANCE';
+    xxfnd_vpd_pkg.end_trusted;
     session_as('OFFICER1');
     l_ok := null;
     xxcmp_party_pkg.save_party(l_ok, 'ORGANIZATION', 'Approved Org ' || l_tag, 'AE', 'APP-' || l_tag, 'LLC', null,
@@ -86,7 +91,7 @@ begin
     commit;
 
     ---------------------------------------------------------------- rules
-    session_as('REQ1');
+    session_as('TKYC_REQ1');
     ok('draft: only type and name are needed',
        xxcmp_request_pkg.request_error(null, 'NEW', null, 'ORGANIZATION', 'X ' || l_tag, null, null, null, null, null, null, null, 'Y') is null);
     l_txt := xxcmp_request_pkg.request_error(null, 'NEW', null, 'ORGANIZATION', 'X ' || l_tag, 'AE', 'R-' || l_tag, 'LLC', null,
@@ -96,8 +101,9 @@ begin
                                              'x@example.com', null, 'Why', p_registration_type => 'TRADE_LICENCE');
     ok('the business relationship is required: ' || l_txt, l_txt like 'Choose the business relationship%');
     l_txt := xxcmp_request_pkg.request_error(null, 'NEW', null, 'ORGANIZATION', 'X ' || l_tag, 'AE', 'R-' || l_tag, 'LLC', null,
-                                             'x@example.com', null, null, p_registration_type => 'TRADE_LICENCE');
-    ok('the business justification is required: ' || l_txt, l_txt = 'Enter the business justification.');
+                                             'x@example.com', null, null, p_registration_type => 'TRADE_LICENCE',
+                                             p_business_relationship => 'VENDOR', p_requesting_country => 'AE');
+    ok('the business justification is optional (KYC 104): ' || l_txt, l_txt is null);
     l_txt := xxcmp_request_pkg.request_error(null, 'NEW', null, 'ORGANIZATION', 'X ' || l_tag, 'AE', null, 'LLC', null,
                                              'x@example.com', null, 'Why');
     ok('an organisation needs its registration number: ' || l_txt, l_txt = 'Enter the registration number.');
@@ -105,12 +111,13 @@ begin
                                              'x@example.com', null, 'Why');
     ok('an individual''s ID number needs its ID type: ' || l_txt, l_txt = 'Choose the ID type of the ID number.');
     l_txt := xxcmp_request_pkg.request_error(null, 'NEW', null, 'ORGANIZATION', 'X ' || l_tag, 'AE', 'R-' || l_tag, 'LLC', null,
-                                             null, null, 'Why', p_registration_type => 'TRADE_LICENCE');
-    ok('an email or a phone is required: ' || l_txt, l_txt = 'Enter an email or a phone number.');
+                                             null, null, 'Why', p_registration_type => 'TRADE_LICENCE',
+                                             p_business_relationship => 'VENDOR', p_requesting_country => 'AE');
+    ok('an email or a phone is optional (KYC 99): ' || l_txt, l_txt is null);
     l_txt := xxcmp_request_pkg.request_error(null, 'NEW', null, 'ORGANIZATION', 'Other ' || l_tag, 'AE', 'app ' || lower(l_tag), 'LLC',
                                              null, 'x@example.com', null, 'Why', p_registration_type => 'COMMERCIAL_REGISTRATION',
-                                             p_business_relationship => 'VENDOR');
-    ok('same number and country as an existing party is refused: ' || l_txt, l_txt like 'Party P-% already has this registration type, registration number and country. Use the existing party?%');
+                                             p_business_relationship => 'VENDOR', p_requesting_country => 'AE');
+    ok('same number and country as an existing party is accepted - Compliance decides (KYC 105, no duplicate check on the request form): ' || l_txt, l_txt is null);
 
     ---------------------------------------------------------------- a new counterparty becomes a Pending party
     save_org(l_req, 'Draft Org ' || l_tag, null, 'Y');
@@ -131,7 +138,8 @@ begin
 
     -- choose an approved party instead: the Pending one is cancelled
     xxcmp_request_pkg.save_request(l_req, 'EXISTING', l_ok, null, null, null, null, null, null, null, null, null, null,
-                                   'FINANCE', 'Existing supplier', p_business_relationship => 'CUSTOMER');
+                                   l_dept, 'Existing supplier', p_business_relationship => 'CUSTOMER',
+                                   p_requesting_country => 'AE');
     ok('switching to an existing party cancels the Pending party: ' || status(l_party), status(l_party) = 'CANCELLED');
     save_org(l_req, 'Again Org ' || l_tag, 'AG-' || l_tag);
     select party_id into l_party from xxcmp_requests where request_id = l_req;
@@ -139,7 +147,7 @@ begin
     commit;
 
     ---------------------------------------------------------------- another user cannot change or cancel it
-    session_as('REQ2');
+    session_as('TKYC_REQ2');
     begin
         save_org(l_req, 'Hijack ' || l_tag, 'HJ-' || l_tag);
         ok('another requester cannot change the request', false);
@@ -150,34 +158,34 @@ begin
        xxcmp_request_pkg.cancel_error(l_req) like 'Only the requester%');
 
     ---------------------------------------------------------------- submit: the workflow runs
-    session_as('REQ1');
+    session_as('TKYC_REQ1');
     answer_high(l_req);
     ok('KYC Required is empty before the intake', xxcmp_request_pkg.kyc_required(l_req) is null);
-    ok('Pending With a draft: the requester', xxcmp_request_pkg.pending_with(l_req) = 'REQ1');
+    ok('Pending With a draft: the requester', xxcmp_request_pkg.pending_with(l_req) = 'TKYC_REQ1');
     xxcmp_request_pkg.submit(l_req);
     commit;
     select * into l_r from xxcmp_requests where request_id = l_req;
-    ok('submitted: In Progress with a workflow', l_r.request_status = 'IN_PROGRESS' and l_r.workflow_id is not null);
+    ok('submitted: Submitted with a workflow', l_r.request_status = 'SUBMITTED' and l_r.workflow_id is not null);   -- KYC 105 stages
     wait_for('select count(*) from apex_tasks where task_def_static_id = ''DOC_CHECKLIST_REVIEW'' and detail_pk = ''' || l_req || '''');
     ok('high risk: KYC Required = ' || xxcmp_request_pkg.kyc_required(l_req), xxcmp_request_pkg.kyc_required(l_req) = 'Yes');
     ok('Pending With: ' || xxcmp_request_pkg.pending_with(l_req), xxcmp_request_pkg.pending_with(l_req) in ('Compliance', 'OFFICER1'));  -- one approver: the task is assigned to them
-    ok('status shown: ' || xxcmp_request_pkg.stage(l_req), xxcmp_request_pkg.stage(l_req) = 'In Progress');
+    ok('status shown: ' || xxcmp_request_pkg.stage(l_req), xxcmp_request_pkg.stage(l_req) = 'Submitted');
 
     ---------------------------------------------------------------- Information Needed and back
     xxcmp_request_pkg.info_requested(l_req);
     ok('Information Needed: ' || xxcmp_request_pkg.stage(l_req) || ', with ' || xxcmp_request_pkg.pending_with(l_req),
-       xxcmp_request_pkg.stage(l_req) = 'Pending Information' and xxcmp_request_pkg.pending_with(l_req) = 'REQ1');
+       xxcmp_request_pkg.stage(l_req) = 'Pending Information' and xxcmp_request_pkg.pending_with(l_req) = 'TKYC_REQ1');
     ok('the requester may edit it while Information Needed', xxcmp_request_pkg.is_editable(l_req) = 'Y'
        and xxcmp_request_pkg.party_editable(l_req) = 'Y');
     begin
         xxcmp_request_pkg.save_request(l_req, 'EXISTING', l_ok, null, null, null, null, null, null, null, null, null, null,
-                                       'FINANCE', 'x');
+                                       l_dept, 'x');
         ok('the counterparty of a submitted request cannot be replaced', false);
     exception when others then
         ok('the counterparty of a submitted request cannot be replaced: ' || err(sqlerrm), sqlcode = -20617);
     end;
     xxcmp_request_pkg.info_submitted(l_req);
-    ok('answered: In Progress again', xxcmp_request_pkg.stage(l_req) = 'In Progress');
+    ok('answered: Submitted again', xxcmp_request_pkg.stage(l_req) = 'Submitted');
 
     ---------------------------------------------------------------- withdraw, then cancel (release 25)
     -- release 107 (I-004): a submitted request can be cancelled without withdrawing it first
@@ -214,8 +222,8 @@ begin
     save_org(l_req2, 'Easy Org ' || l_tag, 'EZ-' || l_tag);
     select party_id into l_party from xxcmp_requests where request_id = l_req2;
     xxcmp_request_pkg.close_without_case(l_req2);
-    ok('approved without KYC: request and party Approved',
-       xxcmp_request_pkg.stage(l_req2) = 'Approved' and status(l_party) = 'APPROVED');
+    ok('closed without KYC: the request KYC Not Required, the party Approved (KYC 105)',
+       xxcmp_request_pkg.stage(l_req2) = 'KYC Not Required' and status(l_party) = 'APPROVED');
     commit;
 
     ---------------------------------------------------------------- approval path from setup (release 74: the common Approval Setup)
@@ -229,7 +237,7 @@ begin
         xxfnd_approval_rule_pkg.unregister_rule('KYC', 'KYC_REQUEST', r.rule_name);
     end loop;
     xxfnd_approval_rule_pkg.register_rule('KYC', 'KYC_REQUEST', 'Test ' || l_tag,
-        apex_t_varchar2('Compliance check=ROLE=COMPLIANCE_OFFICER', 'Finance sign-off=USER=REQ1'),
+        apex_t_varchar2('Compliance check=ROLE=COMPLIANCE_OFFICER', 'Finance sign-off=USER=TKYC_REQ1'),
         apex_t_varchar2('PARTY_TYPE=ORGANIZATION', 'JURISDICTION=AE'), 1);
     l_req2 := null;
     save_org(l_req2, 'Path Org ' || l_tag, 'PA-' || l_tag);
@@ -247,7 +255,7 @@ begin
        xxcmp_request_pkg.step_name(l_req2) = 'Compliance check' and instr(xxcmp_request_pkg.step_approvers(l_req2), 'OFFICER1') > 0);
     ok('after step 1 there is a next step', xxcmp_request_pkg.next_step(l_req2) = 'Y');
     ok('step 2: a named user, who may also be the requester (role based, not person based)',
-       xxcmp_request_pkg.step_approvers(l_req2) = 'REQ1');
+       xxcmp_request_pkg.step_approvers(l_req2) = 'TKYC_REQ1');
     ok('after the last step the path is complete (the case opens)', xxcmp_request_pkg.next_step(l_req2) = 'N');
     -- live: the workflow runs one approval task per step; the requester approves step 2; then the case opens
     l_req2 := null;
@@ -267,7 +275,7 @@ begin
        and xxcmp_request_pkg.step_name(l_req2) = 'Finance sign-off');
     select count(*) into l_cnt from xxcmp_cases where request_id = l_req2;
     ok('no case before the last step', l_cnt = 0);
-    session_as('REQ1');
+    session_as('TKYC_REQ1');
     ok('the approver who is also the requester gets no Request Information (can_request_info = N)',
        xxcmp_request_pkg.can_request_info(l_task) = 'N');
     begin
