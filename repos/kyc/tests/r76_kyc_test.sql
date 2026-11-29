@@ -14,6 +14,7 @@ declare
     l_case  number;
     l_txt   varchar2(4000);
     l_n     number;
+    l_n0    number;
     l_r     xxcmp_requests%rowtype;
     c_name  constant varchar2(30) := 'R76 test - no approval';
     l_rules_off apex_t_varchar2 := apex_t_varchar2();   -- 'TYPE|RULE' switched off by the test
@@ -148,6 +149,8 @@ begin
 
     -- 1. no matching rule: the submit stops with the message (nothing is committed)
     new_request;
+    -- rows of an earlier run can carry this request id (COMMON data outlives a rebuilt KYC schema): compare counts
+    select count(*) into l_n0 from xxfnd_approval_txns where approval_type_code = 'KYC_REQUEST' and txn_id = to_char(l_req);
     rules_enabled('KYC_REQUEST', 'N');
     l_txt := submit_message;
     ok('no matching rule stops the submit: ' || l_txt, l_txt like '-20531 No approval rule applies%');
@@ -161,7 +164,7 @@ begin
     l_txt := submit_message;
     ok('a step without an approver stops the submit: ' || l_txt, l_txt like '-20535 The approval step "%" has no approver%');
     select count(*) into l_n from xxfnd_approval_txns where approval_type_code = 'KYC_REQUEST' and txn_id = to_char(l_req);
-    ok('no approval was started', l_n = 0);
+    ok('no approval was started', l_n = l_n0);
     role_enabled('COMPLIANCE_OFFICER', 'Y');
 
     -- 3. the usual rule (with its step): the request goes to its approver through the workflow
