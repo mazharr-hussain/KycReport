@@ -11,3 +11,5 @@ No table, column or seed change. The package is recompiled.
 
 ## Tests
 None added: the existing KYC tests run in job 7.
+
+- Test fix: `tests/r76_kyc_test.sql` compares approval rows before and after the submit (old COMMON rows can share a request id after a rebuilt KYC schema).
