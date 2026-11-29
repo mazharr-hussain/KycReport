@@ -124,8 +124,10 @@ create or replace package body xxfnd_user_pkg as
             end case;
         end do_it;
     begin
-        if l_session is null then
+        if l_session is null or p_action = 'LOCK' then
             -- outside APEX (scripts, jobs): the workspace is set by the caller
+            -- release 134 (I-117): lock / unlock run inside the signed-in administrator's session - detached, APEX saw
+            -- the database user ORDS_PLSQL_GATEWAY and refused ("requires ADMIN privilege")
             do_it;
             return;
         end if;
