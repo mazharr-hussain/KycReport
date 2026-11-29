@@ -142,8 +142,8 @@ jobs:
             echo "common=false" >> "$GITHUB_OUTPUT"
           fi
           if printf '%s\n' "$changed" | grep -qE '^repos/kyc/'; then echo "kyc=true"; else echo "kyc=false"; fi >> "$GITHUB_OUTPUT"
-          # "COMMON Release <N>: ..." -> N (a KYC release has no COMMON release number: no COMMON zip / release)
-          release=$(printf '%s' "$PR_TITLE" | sed -nE 's/^COMMON Release ([0-9]+): .+$/\1/p')
+          # "COMMON Release <N>: ..." / "KYC Release <N>: ..." -> N: the draft release <app>-<N> and its zip (job 9; I-115)
+          release=$(printf '%s' "$PR_TITLE" | sed -nE 's/^(COMMON|KYC) Release ([0-9]+): .+$/\2/p')
           echo "release=$release" >> "$GITHUB_OUTPUT"
       - name: 1.0 Dependabot PR - the changed workflow and action files are valid YAML
         if: steps.scope.outputs.dependabot == 'true'
@@ -828,12 +828,12 @@ jobs:
           {
             echo "## $PR_TITLE"; echo
             printf '%s\n' "$PR_BODY" | grep -iE '(fixes|closes|resolves) #[0-9]+' | sed 's/^/- /' || true
-            folder=$(find repos/common/releases -maxdepth 2 -path "*/$RELEASE-*/README.md" | head -1)
+            folder=$(find "$APP_DIR/releases" -maxdepth 2 -path "*/$RELEASE-*/README.md" | head -1)
             if [ -n "$folder" ]; then echo; cat "$folder"; fi
           } > "$readme"
           if gh release view "$tag" > /dev/null 2>&1; then
             if [ "$(gh release view "$tag" --json isDraft -q .isDraft)" != true ]; then
-              echo "::error::Release COMMON $RELEASE is already published - use a new release number"; exit 1
+              echo "::error::Release $tag is already published - use a new release number"; exit 1
             fi
             gh release upload "$tag" "$ZIP" --clobber
             gh release edit "$tag" --title "$PR_TITLE" --notes-file "$readme"
