@@ -375,7 +375,8 @@
   ],
   "xxcmp_case_decisions": [
    "apex:KYC:pages/p00217-compliance-report.apx",
-   "xxcmp_case_pkg"
+   "xxcmp_case_pkg",
+   "xxcmp_request_pkg"
   ],
   "xxcmp_case_funds": [
    "apex:KYC:pages/p00211-case.apx",
@@ -385,7 +386,8 @@
   "xxcmp_case_notes": [
    "apex:KYC:pages/p00211-case.apx",
    "xxcmp_case_pkg",
-   "xxcmp_party_pkg"
+   "xxcmp_party_pkg",
+   "xxcmp_request_pkg"
   ],
   "xxcmp_case_number_s": [
    "xxcmp_case_pkg"
@@ -409,6 +411,7 @@
    "xxcmp_watchlist_v"
   ],
   "xxcmp_case_risk_scores": [
+   "apex:KYC:pages/p00200-kyc-requests.apx",
    "apex:KYC:pages/p00211-case.apx",
    "xxcmp_risk_pkg"
   ],
@@ -828,10 +831,12 @@
    "xxfnd_lookup_values"
   ],
   "apex:KYC:pages/p00200-kyc-requests.apx": [
+   "xxcmp_case_risk_scores",
    "xxcmp_cases",
    "xxcmp_request_pkg",
    "xxcmp_requests",
    "xxfnd_lookup_pkg",
+   "xxfnd_privilege_pkg",
    "xxfnd_ui_pkg"
   ],
   "apex:KYC:pages/p00201-create-request.apx": [
@@ -1318,6 +1323,8 @@
   ],
   "xxcmp_request_pkg (body)": [
    "xxcmp_answer_options",
+   "xxcmp_case_decisions",
+   "xxcmp_case_notes",
    "xxcmp_case_pkg",
    "xxcmp_cases",
    "xxcmp_doc_rule_pkg",
@@ -1333,6 +1340,7 @@
    "xxcmp_requests",
    "xxfnd_approval_rule_pkg",
    "xxfnd_approval_rules",
+   "xxfnd_attach_pkg",
    "xxfnd_attached_documents_v",
    "xxfnd_document_categories",
    "xxfnd_error_pkg",

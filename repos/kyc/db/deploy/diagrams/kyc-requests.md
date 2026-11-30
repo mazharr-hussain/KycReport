@@ -8,6 +8,8 @@ graph LR
     xxcmp_request_answers --> xxcmp_questions
     xxcmp_request_answers --> xxcmp_requests
     xxcmp_request_pkg --> xxcmp_answer_options
+    xxcmp_request_pkg --> xxcmp_case_decisions
+    xxcmp_request_pkg --> xxcmp_case_notes
     xxcmp_request_pkg --> xxcmp_case_pkg
     xxcmp_request_pkg --> xxcmp_cases
     xxcmp_request_pkg --> xxcmp_doc_rule_pkg
@@ -23,6 +25,7 @@ graph LR
     xxcmp_request_pkg --> xxcmp_requests
     xxcmp_request_pkg --> xxfnd_approval_rule_pkg
     xxcmp_request_pkg --> xxfnd_approval_rules
+    xxcmp_request_pkg --> xxfnd_attach_pkg
     xxcmp_request_pkg --> xxfnd_attached_documents_v
     xxcmp_request_pkg --> xxfnd_document_categories
     xxcmp_request_pkg --> xxfnd_error_pkg
