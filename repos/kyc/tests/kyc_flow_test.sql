@@ -215,6 +215,28 @@ begin
     exception when others then
         ok('a closed case is locked: ' || regexp_substr(substr(sqlerrm, 12), '[^' || chr(10) || ']+'), true);
     end;
+    ------------------------------------- an open case: the feature tests read a case that is still in Investigation
+    session_as('REQ1');
+    l_req := new_request('Open Case Holdings');
+    answer(l_req, 'Country of Origin', 'Outside Qatar');   -- total 12: KYC required
+    answer(l_req, 'Ownership Structure', 'Non-Qatari / Foreign-Owned Legal Entity');
+    answer(l_req, 'Business Relationship Type', 'Goods Suppliers / Contractors');
+    answer(l_req, 'Financial Exposure', 'Above QAR 10,000,000');
+    answer(l_req, 'related-party', 'No');
+    xxcmp_request_pkg.submit(l_req);
+    commit;
+    wait_for('select count(*) from apex_tasks where task_def_static_id = ''DOC_CHECKLIST_REVIEW'' and detail_pk = ''' || l_req || '''');
+    l_task := open_task('DOC_CHECKLIST_REVIEW', to_char(l_req));
+    session_as('OFFICER1');
+    apex_human_task.approve_task(l_task, p_autoclaim => true);
+    commit;
+    wait_for('select count(*) from apex_tasks t join xxcmp_cases c on to_char(c.case_id) = t.detail_pk where t.task_def_static_id = ''CASE_INVESTIGATION'' and c.request_id = ' || l_req);
+    select max(case_id) into l_case from xxcmp_cases where request_id = l_req;
+    update xxcmp_cases set risk_tier = 'HIGH', assigned_to = 'OFFICER1' where case_id = l_case;
+    commit;
+    select * into l_c from xxcmp_cases where case_id = l_case;
+    ok('an open case is left in Investigation with a risk tier (' || l_case || ')',
+       l_c.case_status = 'INVESTIGATION' and l_c.risk_tier is not null);
     rollback;
     apex_session.delete_session;
 end;
