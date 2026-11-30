@@ -637,6 +637,12 @@
    "target": "kyc/app/shared-components/lovs/lov-case-officers.apx",
    "to": 682,
    "whole": true
+  },
+  {
+   "from": 0,
+   "target": "kyc/features/kyc-requests/shared-components/lovs/lov-info-request-type.apx",
+   "to": 671,
+   "whole": true
   }
  ],
  "apex/src/database/xxcus/apex_apps/f134/shared-components/messages.apx": [

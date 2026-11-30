@@ -54,7 +54,7 @@ trigger - feature `kyc-rules` - `kyc/features/kyc-rules/db/triggers/xxcmp_attach
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_case_decisions.sql`
 
 - **Uses**: xxcmp_cases
-- **Used by**: apex:KYC:pages/p00217-compliance-report.apx, xxcmp_case_pkg
+- **Used by**: apex:KYC:pages/p00217-compliance-report.apx, xxcmp_case_pkg, xxcmp_request_pkg
 
 ## xxcmp_case_funds
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_case_funds.sql`
@@ -66,7 +66,7 @@ table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_case_funds.sql`
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_case_notes.sql`
 
 - **Uses**: xxcmp_cases, xxcmp_parties
-- **Used by**: apex:KYC:pages/p00211-case.apx, xxcmp_case_pkg, xxcmp_party_pkg
+- **Used by**: apex:KYC:pages/p00211-case.apx, xxcmp_case_pkg, xxcmp_party_pkg, xxcmp_request_pkg
 
 ## xxcmp_case_number_s
 sequence - feature `cases` - `kyc/features/cases/db/sequences/xxcmp_case_number_s.sql`
@@ -84,7 +84,7 @@ package spec - feature `cases` - `kyc/features/cases/db/package_specs/xxcmp_case
 table - feature `kyc-rules` - `kyc/features/kyc-rules/db/tables/xxcmp_case_risk_scores.sql`
 
 - **Uses**: xxcmp_cases, xxfnd_ddl_pkg [COMMON]
-- **Used by**: apex:KYC:pages/p00211-case.apx, xxcmp_risk_pkg
+- **Used by**: apex:KYC:pages/p00200-kyc-requests.apx, apex:KYC:pages/p00211-case.apx, xxcmp_risk_pkg
 
 ## xxcmp_cases
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_cases.sql`
@@ -228,7 +228,7 @@ sequence - feature `kyc-requests` - `kyc/features/kyc-requests/db/sequences/xxcm
 package spec - feature `kyc-requests` - `kyc/features/kyc-requests/db/package_specs/xxcmp_request_pkg.pks`
 
 - **Uses**: xxcmp_history_tab
-- **Uses (body)**: xxcmp_answer_options, xxcmp_case_pkg, xxcmp_cases, xxcmp_doc_rule_pkg, xxcmp_history_row, xxcmp_history_tab, xxcmp_parties, xxcmp_party_contacts, xxcmp_party_pkg, xxcmp_questionnaires, xxcmp_questions, xxcmp_request_answers, xxcmp_request_number_s, xxcmp_requests, xxfnd_approval_rule_pkg [COMMON], xxfnd_approval_rules [COMMON], xxfnd_attached_documents_v [COMMON], xxfnd_document_categories [COMMON], xxfnd_error_pkg [COMMON], xxfnd_lookup_pkg [COMMON], xxfnd_privilege_pkg [COMMON], xxfnd_rfi_pkg [COMMON], xxfnd_rfis [COMMON], xxfnd_util_pkg [COMMON], xxfnd_vpd_pkg [COMMON], xxfnd_workflow_pkg [COMMON], xxhr_employees [COMMON], xxhr_organizations [COMMON]
+- **Uses (body)**: xxcmp_answer_options, xxcmp_case_decisions, xxcmp_case_notes, xxcmp_case_pkg, xxcmp_cases, xxcmp_doc_rule_pkg, xxcmp_history_row, xxcmp_history_tab, xxcmp_parties, xxcmp_party_contacts, xxcmp_party_pkg, xxcmp_questionnaires, xxcmp_questions, xxcmp_request_answers, xxcmp_request_number_s, xxcmp_requests, xxfnd_approval_rule_pkg [COMMON], xxfnd_approval_rules [COMMON], xxfnd_attach_pkg [COMMON], xxfnd_attached_documents_v [COMMON], xxfnd_document_categories [COMMON], xxfnd_error_pkg [COMMON], xxfnd_lookup_pkg [COMMON], xxfnd_privilege_pkg [COMMON], xxfnd_rfi_pkg [COMMON], xxfnd_rfis [COMMON], xxfnd_util_pkg [COMMON], xxfnd_vpd_pkg [COMMON], xxfnd_workflow_pkg [COMMON], xxhr_employees [COMMON], xxhr_organizations [COMMON]
 - **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00200-kyc-requests.apx, apex:KYC:pages/p00201-create-request.apx, apex:KYC:pages/p00202-create-request-questionnaire.apx, apex:KYC:pages/p00203-create-request-submit.apx, apex:KYC:pages/p00204-create-request-party-details.apx, apex:KYC:pages/p00205-kyc-request.apx, apex:KYC:pages/p00206-kyc-request-approval.apx, apex:KYC:shared-components/task-definitions/COUNTERPARTY-MATCH.apx, apex:KYC:shared-components/task-definitions/DOC-CHECKLIST-REVIEW.apx, apex:KYC:shared-components/workflows/KYC-REQUEST.apx, xxcmp_case_pkg, xxcmp_monitor_pkg, xxcmp_party_pkg, xxcmp_request_ui_pkg
 
 ## xxcmp_request_ui_pkg
@@ -338,7 +338,7 @@ view - feature `monitoring` - `kyc/features/monitoring/db/views/xxcmp_watchlist_
 - `apex:KYC:pages/p00164-conclusion-template.apx`: xxcmp_conclusion_templates
 - `apex:KYC:pages/p00165-approval-matrix.apx`: xxcmp_approval_matrix
 - `apex:KYC:pages/p00167-risk-model.apx`: xxcmp_risk_countries, xxcmp_risk_factors, xxcmp_risk_pkg, xxcmp_risk_tiers, xxfnd_lookup_values [COMMON]
-- `apex:KYC:pages/p00200-kyc-requests.apx`: xxcmp_cases, xxcmp_request_pkg, xxcmp_requests, xxfnd_lookup_pkg [COMMON], xxfnd_ui_pkg [COMMON]
+- `apex:KYC:pages/p00200-kyc-requests.apx`: xxcmp_case_risk_scores, xxcmp_cases, xxcmp_request_pkg, xxcmp_requests, xxfnd_lookup_pkg [COMMON], xxfnd_privilege_pkg [COMMON], xxfnd_ui_pkg [COMMON]
 - `apex:KYC:pages/p00201-create-request.apx`: xxcmp_party_pkg, xxcmp_request_pkg, xxcmp_requests, xxfnd_lookup_values [COMMON], xxhr_organizations [COMMON]
 - `apex:KYC:pages/p00202-create-request-questionnaire.apx`: xxcmp_answer_options, xxcmp_questions, xxcmp_request_answers, xxcmp_request_pkg, xxfnd_util_pkg [COMMON]
 - `apex:KYC:pages/p00203-create-request-submit.apx`: xxcmp_request_pkg, xxcmp_requests, xxfnd_lookup_pkg [COMMON]

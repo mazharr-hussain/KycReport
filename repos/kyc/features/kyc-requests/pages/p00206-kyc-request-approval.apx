@@ -1010,6 +1010,33 @@ page 206 (
         }
     )
 
+    pageItem P206_INFO_TYPE (
+        type: selectList
+        label {
+            label: Information Needed
+            alignment: left
+        }
+        lov {
+            type: sharedComponent
+            lov: @lov-info-request-type
+            displayNullValue: true
+            nullDisplayValue: - Select -
+        }
+        layout {
+            sequence: 4
+            region: @decision-dialog
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-above
+            templateOptions: #DEFAULT#
+        }
+        help {
+            helpText: Release 110 (I-122): what the requester must provide - documents, a clarification or an update to the request. The requester's list shows the matching action.
+        }
+    )
+
     pageItem P206_COMMENT (
         type: textarea
         label {
@@ -1212,6 +1239,32 @@ page 206 (
             plsqlExpression:
                 ```plsql
                 :REQUEST = 'CONFIRM' and :P206_DECISION = 'REJECT'
+                ```
+        }
+    )
+
+    validation info-type (
+        name: Information type chosen
+        execution {
+            sequence: 9
+        }
+        validation {
+            type: functionBody
+            language: plsql
+            plsqlFunctionBody:
+                ```plsql
+                return case when :P206_INFO_TYPE is null then xxfnd_error_pkg.message('KYC_INFO_TYPE_REQUIRED') end;
+                ```
+        }
+        error {
+            associatedItem: @P206_INFO_TYPE
+        }
+        serverSideCondition {
+            type: expression
+            language: plsql
+            plsqlExpression:
+                ```plsql
+                :REQUEST = 'CONFIRM' and :P206_DECISION = 'REQUEST_INFO'
                 ```
         }
     )
@@ -1459,6 +1512,7 @@ page 206 (
                 for t in (select 1 from apex_tasks where task_id = :P206_TASK_ID and state_code = 'UNASSIGNED') loop
                     apex_human_task.claim_task(p_task_id => :P206_TASK_ID);
                 end loop;
+                xxcmp_request_pkg.set_info_request_type(:P206_REQUEST_ID, :P206_INFO_TYPE);   -- release 110 (I-122)
                 if xxcmp_request_pkg.can_request_info(:P206_TASK_ID) = 'N' then
                     -- release 73: the approver is the requester (APEX cannot ask the initiator from the initiator):
                     -- the request goes back to the requester with the question; resubmitting starts the approval again

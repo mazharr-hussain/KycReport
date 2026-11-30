@@ -67,6 +67,7 @@ One record per counterparty, shared by requests, cases and monitoring.
 
 ## Test scripts
 
+- `features/kyc-requests/tests/r105_request_stages_test.sql`
 - `features/kyc-requests/tests/r74_kyc_test.sql`
 - `features/kyc-requests/tests/r99_requester_test.sql`
 - `features/kyc-requests/tests/request_party_test.sql`

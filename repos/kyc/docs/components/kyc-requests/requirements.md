@@ -20,3 +20,21 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 - **Where:** KYC Requests (200) shows a Cancel action on the requester's own Submitted, Under Review or In Approval requests (Draft and Information Needed cancel on the edit screen, as before), with a confirmation.
 - **What happens:** the request's workflow and tasks end; its open case (investigation, pending approval or pending information) is cancelled with its workflow and approval (`XXCMP_CASE_PKG.CANCEL_CASE`) and the request follows its case to Cancelled; a Pending party only this request uses is Cancelled.
 
+
+## KYC 110 - request list review (I-121)
+- **Columns:** Request ID, Counterparty Name, Counterparty Type, Requested By, Current Request Status, Awaiting Action From, KYC Risk Score, Age (Days), Last Updated, Last Action Comments, Case Reference, Action, Cancel; the list opens newest request first.
+- **Last Action Comments:** the latest comment on the request: the workflow history (approver or Compliance comment, information requested) and, for users who see cases, the case notes and decision comments; shortened; empty for a Draft and when there is none.
+- **Age (Days):** days since the last workflow action while the request is open.
+- **KYC Risk Score:** the case's risk score, shown only once the case is concluded (Approved or Rejected) and only to users who see cases.
+- **Status labels and colours:** Under Review is In Review (blue), Pending Information is Awaiting Information (amber), Draft gray, Approved green, Rejected red, KYC Not Required purple.
+- **Create button:** Create KYC Report Request.
+
+## KYC 110 - request documents (I-125)
+- **On the request:** documents attached on the Create Request review page (203) belong to the request, not to the party. The request pages show them (203 with Add Document; 205 and 206 read only); the party's own documents are still shown on the party pages, the request view and the approval screen, and on the case.
+- **Checks:** the mandatory documents check at submit, the document checklist, and the case's mandatory document verification count the request's documents and the party's.
+- **When approved:** once the request is Approved (its case approved), or closed as KYC Not Required, all the request's documents are copied to the party (COMMON's attachment copy: the stored files are shared). The request keeps its own list.
+- **Rejected or cancelled:** the documents stay with the request and never reach the party.
+
+## KYC 110 - one Actions column and the information asked for (I-122)
+- **Approval screen (206):** Request Information asks what the requester must provide: Documents, Clarification or an update to the information (required), together with the comment.
+- **Request list:** one Actions column. Edit / Withdraw and Cancel KYC Report Request as before. While the request is Awaiting Information it shows what Compliance asked for: Additional Documents Requested (opens the documents region of the review page, with Add Document), Additional Clarification Requested (opens the response region, where the requester comments and responds) or Update to Information Request (opens the request like Edit).

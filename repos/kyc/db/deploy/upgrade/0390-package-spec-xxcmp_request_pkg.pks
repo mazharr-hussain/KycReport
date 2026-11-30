@@ -163,6 +163,15 @@ create or replace package xxcmp_request_pkg authid definer as
     procedure case_changed(p_request_id in number, p_case_status in varchar2);
     -- Release 105: the badge tone of a request status (info / warning / success / danger / neutral). The request's own
     -- rule: COMMON's XXFND_UI_PKG.STATUS_TONE('REQUEST') does not know the stages (listed in COMMON-ISSUES).
+    -- KYC 110 (I-125, #317): the documents attached to the request are the request's own; when the request is Approved (its
+    -- case approved) or closed as KYC Not Required, they are copied to the party (COMMON's XXFND_ATTACH_PKG.COPY_ATTACHMENTS:
+    -- the stored files are shared, the request keeps its own list). A rejected or cancelled request copies nothing.
+    procedure copy_documents_to_party(p_request_id in number);
+
+    -- KYC 110 (I-122, #313): what Compliance asked the requester for when it pressed Request Information on the approval
+    -- screen: DOCUMENTS, CLARIFICATION or UPDATE (lookup KYC_INFO_REQUEST_TYPE). The request list shows the matching action
+    -- while the request is Awaiting Information. Another value is refused.
+    procedure set_info_request_type(p_request_id in number, p_type in varchar2);
     function status_tone(p_status in varchar2) return varchar2;
     -- Release 105: the message shown to the requester after Submit - KYC not required (the request is closed as KYC
     -- Not Required) or submitted for the KYC report.
@@ -212,6 +221,10 @@ create or replace package xxcmp_request_pkg authid definer as
     -- who, when and the comments; then the current step (Pending, with its approvers) and the steps still to come
     -- (Waiting); before submit, the expected steps (Expected) with their role or user.
     function history_rows(p_request_id in number) return xxcmp_history_tab pipelined;
+    -- KYC 110 (I-124, #315): the latest comment on the request (workflow history; for case viewers also the case notes and
+    -- decision comments), shortened to 300 characters, for the Last Action Comments column of the request list. Null for
+    -- a Draft and when there is none.
+    function last_action_comment(p_request_id in number) return varchar2;
     -- Release 90 (pages 205, 206): the case opened for the request, or null.
     function request_case(p_request_id in number) return number;
     -- Release 90 (page 206): Y when the user may decide the request's approval task P_TASK_ID (a document checklist

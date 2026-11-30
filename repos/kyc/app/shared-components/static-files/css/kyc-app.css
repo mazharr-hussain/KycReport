@@ -14,6 +14,7 @@
     --kyc-warning-bg: #fdf1dc; --kyc-warning: #8a5a00;
     --kyc-danger-bg: #fbe7e5;  --kyc-danger: #b3261e;
     --kyc-neutral-bg: #efedeb; --kyc-neutral: #55504b;
+    --kyc-exempt-bg: #efe6f5;  --kyc-exempt: #5b2d7a;
 }
 
 /* ---- 2.1 typography: data 14px, nothing the user reads below 12px ---- */
@@ -101,6 +102,7 @@
 .kyc-badge--success { background: var(--kyc-success-bg); color: var(--kyc-success); }
 .kyc-badge--warning { background: var(--kyc-warning-bg); color: var(--kyc-warning); }
 .kyc-badge--danger  { background: var(--kyc-danger-bg);  color: var(--kyc-danger); }
+.kyc-badge--exempt  { background: var(--kyc-exempt-bg);  color: var(--kyc-exempt); }   /* KYC Not Required (I-121) */
 .kyc-badge:empty, .kyc-person:empty { display: none; }
 
 /* ---- people: employee name with a hover card (column templates; kyc-app.js kycPerson builds the card from PERSON_CARD JSON) ---- */

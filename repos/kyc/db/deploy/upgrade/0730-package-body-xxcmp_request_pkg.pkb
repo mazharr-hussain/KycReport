@@ -944,6 +944,35 @@ create or replace package body xxcmp_request_pkg as
         end if;
     end approve_party;
 
+    procedure copy_documents_to_party(p_request_id in number) is
+        l_party xxcmp_requests.party_id%type;
+    begin
+        xxfnd_vpd_pkg.begin_trusted;
+        select party_id into l_party from xxcmp_requests where request_id = p_request_id;
+        if l_party is not null then
+            xxfnd_attach_pkg.copy_attachments('XXCMP_REQUESTS', to_char(p_request_id), 'XXCMP_PARTIES', to_char(l_party));
+        end if;
+        xxfnd_vpd_pkg.end_trusted;
+    exception
+        when others then
+            xxfnd_vpd_pkg.end_trusted;
+            raise;
+    end copy_documents_to_party;
+
+    procedure set_info_request_type(p_request_id in number, p_type in varchar2) is
+    begin
+        if p_type is null or p_type not in ('DOCUMENTS', 'CLARIFICATION', 'UPDATE') then
+            xxfnd_error_pkg.raise_error('KYC_INFO_TYPE_REQUIRED');
+        end if;
+        xxfnd_vpd_pkg.begin_trusted;       -- the approver does not own the request
+        update xxcmp_requests set info_request_type = p_type where request_id = p_request_id;
+        xxfnd_vpd_pkg.end_trusted;
+    exception
+        when others then
+            xxfnd_vpd_pkg.end_trusted;
+            raise;
+    end set_info_request_type;
+
     procedure close_without_case(p_request_id in number) is
     begin
         -- release 105: KYC not required (or auto-approved) closes the request as KYC Not Required
@@ -953,6 +982,7 @@ create or replace package body xxcmp_request_pkg as
          where request_id = p_request_id;
         xxfnd_vpd_pkg.end_trusted;
         approve_party(p_request_id);
+        copy_documents_to_party(p_request_id);      -- KYC 110 (I-125): the party keeps the request's documents
     exception
         when others then
             xxfnd_vpd_pkg.end_trusted;
@@ -985,6 +1015,9 @@ create or replace package body xxcmp_request_pkg as
                last_action_date = sysdate
          where request_id = p_request_id;
         xxfnd_vpd_pkg.end_trusted;
+        if l_status = 'APPROVED' then
+            copy_documents_to_party(p_request_id);      -- KYC 110 (I-125): request and case approved - the party keeps the documents
+        end if;
     exception
         when others then
             xxfnd_vpd_pkg.end_trusted;
@@ -995,7 +1028,8 @@ create or replace package body xxcmp_request_pkg as
     begin
         return case when p_status in ('SUBMITTED', 'UNDER_REVIEW', 'IN_APPROVAL', 'IN_PROGRESS') then 'info'
                     when p_status = 'INFO_NEEDED' then 'warning'
-                    when p_status in ('APPROVED', 'NOT_REQUIRED') then 'success'
+                    when p_status = 'APPROVED' then 'success'
+                    when p_status = 'NOT_REQUIRED' then 'exempt'      -- KYC 110 (I-121): purple
                     when p_status = 'REJECTED' then 'danger'
                     else 'neutral' end;
     end status_tone;
@@ -1113,6 +1147,45 @@ create or replace package body xxcmp_request_pkg as
             xxfnd_vpd_pkg.end_trusted;
             raise;
     end reject;
+
+    function last_action_comment(p_request_id in number) return varchar2 is
+        l_text  varchar2(4000);
+        l_date  timestamp;
+        l_text2 varchar2(4000);
+        l_date2 timestamp;
+    begin
+        -- a Draft has no comment
+        if get_request(p_request_id).request_status = 'DRAFT' then
+            return null;
+        end if;
+        -- the comment of the latest workflow history entry that has one (approver / Compliance comment, information requested)
+        select max(comments) keep (dense_rank last order by action_date), max(action_date)
+          into l_text, l_date
+          from table(history_rows(p_request_id))
+         where comments is not null;
+        -- the case's own notes and decision comments, for the users who see cases
+        if xxfnd_privilege_pkg.has_privilege('CASES', 'VIEW') then
+            select max(txt) keep (dense_rank last order by dt), max(dt)
+              into l_text2, l_date2
+              from (select n.note_text as txt, n.creation_date as dt
+                      from xxcmp_case_notes n
+                      join xxcmp_cases c on c.case_id = n.case_id
+                     where c.request_id = p_request_id and n.note_text is not null
+                    union all
+                    select d.comments, d.decision_date
+                      from xxcmp_case_decisions d
+                      join xxcmp_cases c on c.case_id = d.case_id
+                     where c.request_id = p_request_id and d.comments is not null);
+            if l_text2 is not null and (l_text is null or l_date2 > l_date) then
+                l_text := l_text2;
+            end if;
+        end if;
+        return substr(l_text, 1, 300);
+    exception
+        when others then
+            -- a column of a list: a request whose comments cannot be read shows none instead of stopping the list
+            return null;
+    end last_action_comment;
 
     function stage(p_request_id in number) return varchar2 is
     begin

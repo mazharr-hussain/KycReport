@@ -1,0 +1,21 @@
+lov lov-info-request-type (
+    name: INFO_REQUEST_TYPE
+    source {
+        location: localDatabase
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            -- release 110 (I-122): what Compliance asks the requester for (Request Information on the approval screen 206)
+            select meaning as display_value,
+                   lookup_code as return_value
+              from xxfnd_lookup_values_vl
+             where lookup_type = 'KYC_INFO_REQUEST_TYPE'
+               and active_flag = 'Y'
+             order by display_sequence, meaning
+            ```
+    }
+    columnMapping {
+        return: RETURN_VALUE
+        display: DISPLAY_VALUE
+    }
+)

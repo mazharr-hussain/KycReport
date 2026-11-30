@@ -59,11 +59,19 @@ page 200 (
                        -- Withdraw (waiting for approval: back to Draft)
                        -- release 105: no Edit once a case exists (its questions are answered on 206); Withdraw while Submitted
                        case when upper(q.requester_user_name) <> upper(:APP_USER) then null
+                            -- release 110 (I-122): Awaiting Information - Documents goes to the documents region and Clarification to
+                            -- the response region of the review page (203); Update information opens the request like Edit
+                            when q.request_status = 'INFO_NEEDED' and q.info_request_type = 'DOCUMENTS' and q.case_number is null
+                            then apex_page.get_url(p_page => 203, p_items => 'P203_REQUEST_ID', p_values => to_char(q.request_id), p_clear_cache => '201,202,203,204') || '#request_attachments'
+                            when q.request_status = 'INFO_NEEDED' and q.info_request_type = 'CLARIFICATION' and q.case_number is null
+                            then apex_page.get_url(p_page => 203, p_items => 'P203_REQUEST_ID', p_values => to_char(q.request_id), p_clear_cache => '201,202,203,204') || '#respond'
                             when q.request_status in ('DRAFT', 'INFO_NEEDED', 'REJECTED') and q.case_number is null
                             then apex_page.get_url(p_page => 201, p_items => 'P201_REQUEST_ID', p_values => to_char(q.request_id), p_clear_cache => '201,202,203,204')
                             when q.request_status = 'SUBMITTED' and q.case_number is null then '#'
                        end as edit_url,
                        case when upper(q.requester_user_name) <> upper(:APP_USER) then null
+                            when q.request_status = 'INFO_NEEDED' and q.info_request_type is not null and q.case_number is null
+                            then xxfnd_lookup_pkg.lookup_meaning('KYC_INFO_REQUEST_TYPE', q.info_request_type)   -- release 110 (I-122)
                             when q.request_status in ('DRAFT', 'INFO_NEEDED', 'REJECTED') and q.case_number is null then 'Edit'
                             when q.request_status = 'SUBMITTED' and q.case_number is null then 'Withdraw'
                        end as edit,
@@ -82,15 +90,26 @@ page 200 (
                                xxcmp_request_pkg.kyc_required(r.request_id) as kyc_required,
                                xxcmp_request_pkg.pending_with(r.request_id) as pending_with,
                                r.last_action_date,
+                               xxcmp_request_pkg.last_action_comment(r.request_id) as last_action_comment,   -- KYC 110 (I-124)
                                xxfnd_lookup_pkg.lookup_meaning('KYC_INTAKE_OUTCOME', r.intake_outcome) as intake_outcome,
                                r.intake_score,
                                coalesce(xxcmp_request_pkg.department_name(r.requesting_department_id),   -- release 96
                                         xxfnd_lookup_pkg.lookup_meaning('REQUESTING_DEPARTMENT', r.requesting_department)) as department,
                                r.requester_user_name,
                                r.request_status,
+                               r.info_request_type,                          -- KYC 110 (I-122): what Compliance asked for
                                -- release 99: the Home tiles open the list on Open / Closed
                                case when r.request_status in ('DRAFT', 'SUBMITTED', 'UNDER_REVIEW', 'IN_APPROVAL', 'INFO_NEEDED') then 'Open' else 'Closed' end as open_closed,
                                r.submitted_date,
+                               -- KYC 110 (I-121): days since the last workflow action while the request is open
+                               case when r.request_status in ('DRAFT', 'SUBMITTED', 'UNDER_REVIEW', 'IN_APPROVAL', 'INFO_NEEDED')
+                                    then trunc(sysdate) - trunc(r.last_action_date) end as age_days,
+                               -- KYC 110 (I-121): the case's risk score, only once the report is concluded and only for
+                               -- the users who see cases (the requester does not see the score)
+                               (select sum(s.points) from xxcmp_case_risk_scores s
+                                  join xxcmp_cases c2 on c2.case_id = s.case_id
+                                 where c2.request_id = r.request_id and c2.case_status in ('APPROVED', 'REJECTED')
+                                   and xxfnd_privilege_pkg.has_privilege('CASES', 'VIEW')) as risk_score,
                                (select c.case_number from xxcmp_cases c where c.request_id = r.request_id) as case_number,
                                (select c.case_id from xxcmp_cases c where c.request_id = r.request_id) as case_id,
                                r.created_by, r.creation_date, r.last_updated_by, r.last_update_date
@@ -141,7 +160,7 @@ page 200 (
         column REQUEST_NUMBER (
             type: plainText
             heading {
-                heading: Request
+                heading: Request ID
             }
             layout {
                 sequence: 20
@@ -160,7 +179,7 @@ page 200 (
         column BUSINESS_RELATIONSHIP (
             type: plainText
             heading {
-                heading: Relationship
+                heading: Counterparty Type
             }
             layout {
                 sequence: 35
@@ -173,7 +192,7 @@ page 200 (
         column PARTY_NAME (
             type: plainText
             heading {
-                heading: Counterparty
+                heading: Counterparty Name
             }
             layout {
                 sequence: 30
@@ -199,7 +218,7 @@ page 200 (
         column STAGE (
             type: plainText
             heading {
-                heading: Status
+                heading: Current Request Status
             }
             layout {
                 sequence: 50
@@ -232,7 +251,7 @@ page 200 (
         column PENDING_WITH (
             type: plainText
             heading {
-                heading: Pending With
+                heading: Awaiting Action From
             }
             layout {
                 sequence: 66
@@ -252,7 +271,7 @@ page 200 (
         column LAST_ACTION_DATE (
             type: plainText
             heading {
-                heading: Action Date
+                heading: Last Updated
             }
             layout {
                 sequence: 68
@@ -356,7 +375,7 @@ page 200 (
         column CASE_NUMBER (
             type: plainText
             heading {
-                heading: Case
+                heading: Case Reference
             }
             layout {
                 sequence: 110
@@ -375,7 +394,7 @@ page 200 (
         column EDIT (
             type: plainText
             heading {
-                heading: Action
+                heading: Actions
             }
             layout {
                 sequence: 115
@@ -383,7 +402,7 @@ page 200 (
             columnFormatting {
                 htmlExpression:
                     ```html
-                    <a href="#EDIT_URL#" class="kyc-row-action" data-id="#REQUEST_ID#" data-action="#EDIT#">#EDIT#</a>
+                    {if EDIT/}<a href="#EDIT_URL#" class="kyc-row-action" data-id="#REQUEST_ID#" data-action="#EDIT#">#EDIT#</a>{endif/}{if EDIT/}{if CANCEL_ACTION/} | {endif/}{endif/}{if CANCEL_ACTION/}<a href="#" class="kyc-row-action" data-id="#REQUEST_ID#" data-action="#CANCEL_ACTION#">Cancel KYC Report Request</a>{endif/}
                     ```
             }
             source {
@@ -392,18 +411,12 @@ page 200 (
         )
 
         column CANCEL_ACTION (
-            type: plainText
+            type: hidden
             heading {
                 heading: Cancel
             }
             layout {
                 sequence: 116
-            }
-            columnFormatting {
-                htmlExpression:
-                    ```html
-                    <a href="#" class="kyc-row-action" data-id="#REQUEST_ID#" data-action="#CANCEL_ACTION#">#CANCEL_ACTION#</a>
-                    ```
             }
             source {
                 dataType: STRING
@@ -581,71 +594,71 @@ page 200 (
             view {
                 default: report
             }
-
             displayColumn REQUEST_NUMBER (
                 layout {
                     sequence: 1
                 }
             )
-
-            displayColumn BUSINESS_RELATIONSHIP (
-                layout {
-                    sequence: 2
-                }
-            )
-
             displayColumn PARTY_NAME (
                 layout {
                     sequence: 2
                 }
             )
-
-            displayColumn STAGE (
+            displayColumn BUSINESS_RELATIONSHIP (
                 layout {
                     sequence: 3
                 }
             )
-
-
-            displayColumn PENDING_WITH (
+            displayColumn REQUESTER_USER_NAME (
+                layout {
+                    sequence: 4
+                }
+            )
+            displayColumn STAGE (
                 layout {
                     sequence: 5
                 }
             )
-
-            displayColumn LAST_ACTION_DATE (
+            displayColumn PENDING_WITH (
                 layout {
                     sequence: 6
                 }
             )
-
-
-
-            displayColumn CASE_NUMBER (
+            displayColumn RISK_SCORE (
+                layout {
+                    sequence: 7
+                }
+            )
+            displayColumn AGE_DAYS (
+                layout {
+                    sequence: 8
+                }
+            )
+            displayColumn LAST_ACTION_DATE (
                 layout {
                     sequence: 9
                 }
             )
-
-            displayColumn EDIT (
+            displayColumn LAST_ACTION_COMMENT (
                 layout {
                     sequence: 10
                 }
             )
-
-            displayColumn CANCEL_ACTION (
+            displayColumn CASE_NUMBER (
                 layout {
                     sequence: 11
                 }
             )
-
+            displayColumn EDIT (
+                layout {
+                    sequence: 12
+                }
+            )
         )
-
     )
-
     button create (
         buttonName: CREATE
-        label: Create Request
+        label: Create KYC Report Request
         layout {
             sequence: 10
             region: @breadcrumb
