@@ -55,17 +55,19 @@ Lists of values are data, maintained from the console, with translations and lev
     - `db/scripts/33-data-model/08-xxfnd_util_pkg-set_install_mode.sql`
     - `db/scripts/35-security-model-migration/01-xxfnd_data_objects-data_object_code.sql`
     - `db/scripts/41b-rfi-lookups/01-register-rfi-lookups.sql`
+    - `db/scripts/41f-data-purge-setting/01-register-purge-setting-and-messages.sql`
 
 ## Dependencies
 
 - Uses: XXFND_APPLICATION_PKG, XXFND_DDL_PKG, XXFND_ERROR_PKG, XXFND_UTIL_PKG
-- Used by objects: XXCMP_ANSWER_OPTIONS, XXCMP_CASE_PKG, XXCMP_MONITOR_PKG, XXCMP_PARTY_PKG, XXCMP_QUESTIONS, XXCMP_REQUEST_PKG, XXCMP_REQUEST_UI_PKG, XXCMP_RISK_PKG, XXFND_APPLICATION_PKG, XXFND_DFF_PKG, XXFND_MODULES_V, XXFND_RFI_PKG, XXFND_SERVERS_V, XXFND_SETUP_ROWS_V, XXFND_UI_PKG, XXFND_VALUE_SETS
+- Used by objects: XXCMP_ANSWER_OPTIONS, XXCMP_CASE_PKG, XXCMP_MONITOR_PKG, XXCMP_PARTY_PKG, XXCMP_QUESTIONS, XXCMP_REQUEST_PKG, XXCMP_REQUEST_UI_PKG, XXCMP_RISK_PKG, XXFND_APPLICATION_PKG, XXFND_DFF_PKG, XXFND_MODULES_V, XXFND_PURGE_PKG, XXFND_RFI_PKG, XXFND_SERVERS_V, XXFND_SETUP_ROWS_V, XXFND_UI_PKG, XXFND_VALUE_SETS
 - Used by COMMON pages / components: 101, 102, 103, 104, 107, 121, 122, 132, 136, 149, 150, 153, 184, lovs
 
 ## Test scripts
 
 - `tests/r111_common_pending_test.sql`
 - `tests/r123_common_test.sql`
+- `tests/r137_purge_test.sql`
 - `tests/r78_common_test.sql`
 - `tests/r80_platform_test.sql`
 - `tests/r82_workflow_test.sql`

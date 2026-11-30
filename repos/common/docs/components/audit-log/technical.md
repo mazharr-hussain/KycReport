@@ -42,7 +42,7 @@ One audit trail for every application.
 ## Dependencies
 
 - Uses: XXFND_DDL_PKG, XXFND_UTIL_PKG
-- Used by objects: XXFND_APPROVAL_PKG, XXFND_SCHEMA_PKG, XXFND_USER_PKG
+- Used by objects: XXFND_APPROVAL_PKG, XXFND_PURGE_PKG, XXFND_SCHEMA_PKG, XXFND_USER_PKG
 - Used by COMMON pages / components: 111, 123
 
 ## Test scripts

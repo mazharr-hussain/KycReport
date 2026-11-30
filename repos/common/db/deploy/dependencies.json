@@ -600,6 +600,12 @@
    "file": "common/features/roles-privileges/db/tables/xxfnd_privileges.sql",
    "type": "table"
   },
+  "xxfnd_purge_pkg": {
+   "application": "COMMON",
+   "feature": "data-purge",
+   "file": "common/features/data-purge/db/package_specs/xxfnd_purge_pkg.pks",
+   "type": "package spec"
+  },
   "xxfnd_qa_history_v": {
    "application": "COMMON",
    "feature": "information-requests",
@@ -1117,6 +1123,7 @@
   "xxfnd_approval_txns": [
    "xxfnd_approval_rule_pkg",
    "xxfnd_approval_txn_steps",
+   "xxfnd_purge_pkg",
    "xxfnd_rfi_pkg"
   ],
   "xxfnd_approval_type_attrs": [
@@ -1136,6 +1143,7 @@
    "xxfnd_approval_rule_pkg",
    "xxfnd_approval_rules",
    "xxfnd_approval_type_attrs",
+   "xxfnd_purge_pkg",
    "xxfnd_rfi_pkg"
   ],
   "xxfnd_assignment_values": [
@@ -1160,7 +1168,8 @@
    "xxcmp_doc_verifications",
    "xxfnd_application_pkg",
    "xxfnd_attach_pkg",
-   "xxfnd_attached_documents_v"
+   "xxfnd_attached_documents_v",
+   "xxfnd_purge_pkg"
   ],
   "xxfnd_attached_documents_v": [
    "apex:COMMON:pages/p00047-attachments.apx",
@@ -1192,6 +1201,7 @@
   "xxfnd_audit_log": [
    "apex:COMMON:pages/p00111-audit-log.apx",
    "xxfnd_audit_pkg",
+   "xxfnd_purge_pkg",
    "xxfnd_user_pkg"
   ],
   "xxfnd_audit_pkg": [
@@ -1204,6 +1214,7 @@
    "apex:COMMON:pages/p00045-communications.apx",
    "apex:COMMON:pages/p00046-e-mail.apx",
    "xxfnd_notify_pkg",
+   "xxfnd_purge_pkg",
    "xxfnd_share_pkg"
   ],
   "xxfnd_config_change_row": [
@@ -1431,6 +1442,7 @@
    "xxfnd_doc_category_usages",
    "xxfnd_document_categories_vl",
    "xxfnd_documents",
+   "xxfnd_purge_pkg",
    "xxfnd_setup_rows_v",
    "xxfnd_storage_config"
   ],
@@ -1459,14 +1471,16 @@
    "apex:COMMON:shared-components/lovs.apx"
   ],
   "xxfnd_document_files": [
-   "xxfnd_attach_pkg"
+   "xxfnd_attach_pkg",
+   "xxfnd_purge_pkg"
   ],
   "xxfnd_documents": [
    "xxfnd_attach_pkg",
    "xxfnd_attached_documents",
    "xxfnd_attached_documents_v",
    "xxfnd_document_files",
-   "xxfnd_document_versions_v"
+   "xxfnd_document_versions_v",
+   "xxfnd_purge_pkg"
   ],
   "xxfnd_dropped_objects": [
    "xxfnd_ddl_pkg"
@@ -1495,6 +1509,7 @@
    "xxfnd_notify_pkg",
    "xxfnd_onboard_pkg",
    "xxfnd_privilege_pkg",
+   "xxfnd_purge_pkg",
    "xxfnd_user_pkg",
    "xxfnd_vpd_pkg",
    "xxfnd_workflow_pkg"
@@ -1618,6 +1633,7 @@
    "xxfnd_lookup_values_lvl",
    "xxfnd_lookup_values_vl",
    "xxfnd_modules_v",
+   "xxfnd_purge_pkg",
    "xxfnd_rfi_pkg",
    "xxfnd_servers_v",
    "xxfnd_value_sets"
@@ -1664,6 +1680,7 @@
    "apex:COMMON:pages/p00043-notifications.apx",
    "apex:COMMON:pages/p00117-notification-log.apx",
    "xxfnd_notify_pkg",
+   "xxfnd_purge_pkg",
    "xxfnd_rfi_pkg"
   ],
   "xxfnd_notify_channels": [
@@ -1794,6 +1811,7 @@
    "apex:COMMON:shared-components/workflows/RFI.apx",
    "xxcmp_case_pkg",
    "xxcmp_request_pkg",
+   "xxfnd_purge_pkg",
    "xxfnd_qa_history_v",
    "xxfnd_rfi_pkg",
    "xxfnd_rfi_rounds",
@@ -3346,6 +3364,21 @@
   ],
   "xxfnd_privileges": [
    "xxfnd_features"
+  ],
+  "xxfnd_purge_pkg": [],
+  "xxfnd_purge_pkg (body)": [
+   "xxfnd_approval_txns",
+   "xxfnd_approval_types",
+   "xxfnd_attached_documents",
+   "xxfnd_audit_log",
+   "xxfnd_communications",
+   "xxfnd_document_categories",
+   "xxfnd_document_files",
+   "xxfnd_documents",
+   "xxfnd_error_pkg",
+   "xxfnd_lookup_values",
+   "xxfnd_notifications",
+   "xxfnd_rfis"
   ],
   "xxfnd_qa_history_v": [
    "xxfnd_rfi_rounds",

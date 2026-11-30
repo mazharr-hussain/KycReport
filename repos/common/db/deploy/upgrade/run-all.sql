@@ -259,5 +259,8 @@ set define off
 @@2570-41b-rfi-lookups-01-register-rfi-lookups.sql
 @@2580-41c-fusion-objects-removal-01-remove-fusion-objects.sql
 @@2590-41d-approval-groups-01-register-process-pages.sql
-@@2600-99-share-with-applications-last-01-xxfnd_share_pkg-grant_to_applications.sql
-@@2610-99z-hr-old-names-drop-01-drop_object-xxfnd_employees.sql
+@@2600-package-spec-xxfnd_purge_pkg.pks
+@@2610-package-body-xxfnd_purge_pkg.pkb
+@@2620-41f-data-purge-setting-01-register-purge-setting-and-messages.sql
+@@2630-99-share-with-applications-last-01-xxfnd_share_pkg-grant_to_applications.sql
+@@2640-99z-hr-old-names-drop-01-drop_object-xxfnd_employees.sql

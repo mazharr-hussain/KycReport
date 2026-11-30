@@ -1106,5 +1106,32 @@
   "units": [
    "common/db/scripts/41d-approval-groups/01-register-process-pages.sql"
   ]
+ },
+ {
+  "name": "41e Data purge package",
+  "file": "41e-data-purge.sql",
+  "install_sequence": 257,
+  "upgrade_sequence": 257,
+  "apps": [
+   "COMMON"
+  ],
+  "source_index": 115,
+  "units": [
+   "common/features/data-purge/db/package_specs/xxfnd_purge_pkg.pks",
+   "common/features/data-purge/db/package_bodies/xxfnd_purge_pkg.pkb"
+  ]
+ },
+ {
+  "name": "41f Data purge setting and messages",
+  "file": "41f-data-purge-setting.sql",
+  "install_sequence": 258,
+  "upgrade_sequence": 258,
+  "apps": [
+   "COMMON"
+  ],
+  "source_index": 116,
+  "units": [
+   "common/db/scripts/41f-data-purge-setting/01-register-purge-setting-and-messages.sql"
+  ]
  }
 ]
