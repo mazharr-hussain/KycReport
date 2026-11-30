@@ -2218,10 +2218,11 @@ page 0 (
             plsqlExpression:
                 ```plsql
                 :APP_PAGE_ID in (203, 205, 206) and :P0_REQUEST_ID is not null
+                and xxcmp_request_pkg.stage_bar_shown(:P0_REQUEST_ID) = 'Y'
                 ```
         }
         comments {
-            comments: Release 105 - the request's stages (Draft, Submitted, Under Review, In Approval, Approved / KYC Not Required / Rejected / Cancelled), current stage highlighted. Standard Wizard Progress list template.
+            comments: Release 112 (#329) - not shown while the request has no workflow transaction (new or Draft). Release 105 - the request's stages (Draft, Submitted, Under Review, In Approval, Approved / KYC Not Required / Rejected / Cancelled), current stage highlighted. Standard Wizard Progress list template.
         }
     )
 
@@ -2238,8 +2239,10 @@ page 0 (
                        xxfnd_ui_pkg.status_label('REQUEST', r.request_status) as status_label,
                        xxcmp_request_pkg.status_tone(r.request_status) as status_tone,
                        -- release 105: everyone sees KYC Required / Not Required; the score only Compliance (Cases - View)
-                       case xxcmp_request_pkg.kyc_required(r.request_id) when 'Yes' then 'KYC Required'
-                                                                          when 'No' then 'KYC Not Required' end as kyc_label,
+                       -- release 112 (#326): not shown when the status badge already says it (status Not Required)
+                       case when r.request_status <> 'NOT_REQUIRED' then
+                            case xxcmp_request_pkg.kyc_required(r.request_id) when 'Yes' then 'KYC Required'
+                                                                               when 'No' then 'KYC Not Required' end end as kyc_label,
                        case xxcmp_request_pkg.kyc_required(r.request_id) when 'No' then 'success' else 'warning' end as kyc_tone,
                        case when r.intake_score is not null and xxfnd_privilege_pkg.has_privilege('CASES', 'VIEW')
                             then 'Score ' || r.intake_score || case when r.intake_critical_flag = 'Y' then ' · critical answer' end
@@ -2929,7 +2932,7 @@ page 0 (
             language: plsql
             plsqlExpression:
                 ```plsql
-                :APP_PAGE_ID in (205, 206) and :P0_REQUEST_ID is not null
+                :APP_PAGE_ID in (201, 202, 203, 204, 205, 206) and :P0_REQUEST_ID is not null
                 ```
         }
         componentAppearance {
@@ -3080,7 +3083,8 @@ page 0 (
             language: plsql
             plsqlExpression:
                 ```plsql
-                :APP_PAGE_ID = 203 and xxcmp_request_pkg.is_editable(:P0_REQUEST_ID) = 'Y'
+                :APP_PAGE_ID in (201, 202, 203, 204) and :P0_REQUEST_ID is not null   -- release 112 (#325): on every create / edit step
+        and xxcmp_request_pkg.is_editable(:P0_REQUEST_ID) = 'Y'
         and xxfnd_attach_pkg.block_permission(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', 'INSERT') = 'Y'
                 ```
         }
