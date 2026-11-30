@@ -11,13 +11,13 @@ table - feature `alert-rules` - `kyc/features/alert-rules/db/tables/xxcmp_alert_
 table - feature `monitoring` - `kyc/features/monitoring/db/tables/xxcmp_alerts.sql`
 
 - **Uses**: xxcmp_alert_rules, xxcmp_cases, xxcmp_parties, xxcmp_requests
-- **Used by**: apex:KYC:pages/p00221-alerts.apx, apex:KYC:pages/p00222-reassessment.apx, apex:KYC:pages/p00225-alert-rules.apx, apex:KYC:pages/p00230-executive-dashboard.apx, xxcmp_monitor_pkg, xxcmp_party_pkg, xxcmp_watchlist_v
+- **Used by**: apex:KYC:pages/p00221-alerts.apx, apex:KYC:pages/p00222-reassessment.apx, apex:KYC:pages/p00225-alert-rules.apx, apex:KYC:pages/p00230-executive-dashboard.apx, xxcmp_monitor_pkg, xxcmp_party_pkg, xxcmp_purge_pkg, xxcmp_watchlist_v
 
 ## xxcmp_answer_options
 table - feature `kyc-rules` - `kyc/features/kyc-rules/db/tables/xxcmp_answer_options.sql`
 
 - **Uses**: xxcmp_questions, xxfnd_ddl_pkg [COMMON], xxfnd_lookup_values [COMMON]
-- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00161-questionnaire.apx, apex:KYC:pages/p00162-question.apx, apex:KYC:pages/p00202-create-request-questionnaire.apx, apex:KYC:pages/p00204-create-request-party-details.apx, apex:KYC:pages/p00211-case.apx, xxcmp_answer_options_mc, xxcmp_answer_options_ver, xxcmp_config_changes_v, xxcmp_request_answers, xxcmp_request_pkg
+- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00161-questionnaire.apx, apex:KYC:pages/p00162-question.apx, apex:KYC:pages/p00202-create-request-questionnaire.apx, apex:KYC:pages/p00204-create-request-party-details.apx, apex:KYC:pages/p00211-case.apx, xxcmp_answer_options_mc, xxcmp_answer_options_ver, xxcmp_config_changes_v, xxcmp_request_answers, xxcmp_request_pkg, xxcmp_test_data_pkg
 
 ## xxcmp_answer_options_mc
 trigger - feature `kyc-rules` - `kyc/features/kyc-rules/db/triggers/xxcmp_answer_options_mc.sql`
@@ -54,19 +54,19 @@ trigger - feature `kyc-rules` - `kyc/features/kyc-rules/db/triggers/xxcmp_attach
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_case_decisions.sql`
 
 - **Uses**: xxcmp_cases
-- **Used by**: apex:KYC:pages/p00217-compliance-report.apx, xxcmp_case_pkg, xxcmp_request_pkg
+- **Used by**: apex:KYC:pages/p00217-compliance-report.apx, xxcmp_case_pkg, xxcmp_purge_pkg, xxcmp_request_pkg
 
 ## xxcmp_case_funds
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_case_funds.sql`
 
 - **Uses**: xxcmp_cases, xxcmp_parties, xxfnd_ddl_pkg [COMMON]
-- **Used by**: apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00218-source-of-funds.apx, xxcmp_case_pkg
+- **Used by**: apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00218-source-of-funds.apx, xxcmp_case_pkg, xxcmp_purge_pkg
 
 ## xxcmp_case_notes
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_case_notes.sql`
 
 - **Uses**: xxcmp_cases, xxcmp_parties
-- **Used by**: apex:KYC:pages/p00211-case.apx, xxcmp_case_pkg, xxcmp_party_pkg, xxcmp_request_pkg
+- **Used by**: apex:KYC:pages/p00211-case.apx, xxcmp_case_pkg, xxcmp_party_pkg, xxcmp_purge_pkg, xxcmp_request_pkg
 
 ## xxcmp_case_number_s
 sequence - feature `cases` - `kyc/features/cases/db/sequences/xxcmp_case_number_s.sql`
@@ -78,19 +78,19 @@ package spec - feature `cases` - `kyc/features/cases/db/package_specs/xxcmp_case
 
 - **Uses**: xxcmp_history_tab
 - **Uses (body)**: xxcmp_approval_matrix, xxcmp_case_decisions, xxcmp_case_funds, xxcmp_case_notes, xxcmp_case_number_s, xxcmp_cases, xxcmp_doc_rule_pkg, xxcmp_doc_verifications, xxcmp_fiu_reports, xxcmp_history_row, xxcmp_history_tab, xxcmp_parties, xxcmp_party_contacts, xxcmp_party_pkg, xxcmp_party_relationships, xxcmp_questionnaires, xxcmp_questions, xxcmp_request_answers, xxcmp_request_pkg, xxcmp_requests, xxcmp_risk_pkg, xxcmp_screenings, xxfnd_application_pkg [COMMON], xxfnd_approval_rule_pkg [COMMON], xxfnd_approval_step_row [COMMON], xxfnd_attached_documents [COMMON], xxfnd_error_pkg [COMMON], xxfnd_lookup_pkg [COMMON], xxfnd_lookup_values [COMMON], xxfnd_privilege_pkg [COMMON], xxfnd_rfi_pkg [COMMON], xxfnd_rfis [COMMON], xxfnd_ui_pkg [COMMON], xxfnd_user_roles_v [COMMON], xxfnd_util_pkg [COMMON], xxfnd_vpd_pkg [COMMON], xxfnd_workflow_pkg [COMMON], xxhr_employees [COMMON]
-- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00205-kyc-request.apx, apex:KYC:pages/p00206-kyc-request-approval.apx, apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00213-screening.apx, apex:KYC:pages/p00216-create-case.apx, apex:KYC:pages/p00218-source-of-funds.apx, apex:KYC:pages/p00219-fiu-report.apx, apex:KYC:shared-components/lists.apx, apex:KYC:shared-components/lovs.apx, apex:KYC:shared-components/task-definitions/CASE-APPROVAL.apx, apex:KYC:shared-components/task-definitions/CASE-INVESTIGATION.apx, apex:KYC:shared-components/workflows/KYC-CASE.apx, xxcmp_party_pkg, xxcmp_request_pkg, xxcmp_watchlist_v
+- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00205-kyc-request.apx, apex:KYC:pages/p00206-kyc-request-approval.apx, apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00213-screening.apx, apex:KYC:pages/p00216-create-case.apx, apex:KYC:pages/p00218-source-of-funds.apx, apex:KYC:pages/p00219-fiu-report.apx, apex:KYC:shared-components/lists.apx, apex:KYC:shared-components/lovs.apx, apex:KYC:shared-components/task-definitions/CASE-APPROVAL.apx, apex:KYC:shared-components/task-definitions/CASE-INVESTIGATION.apx, apex:KYC:shared-components/workflows/KYC-CASE.apx, xxcmp_party_pkg, xxcmp_request_pkg, xxcmp_test_data_pkg, xxcmp_watchlist_v
 
 ## xxcmp_case_risk_scores
 table - feature `kyc-rules` - `kyc/features/kyc-rules/db/tables/xxcmp_case_risk_scores.sql`
 
 - **Uses**: xxcmp_cases, xxfnd_ddl_pkg [COMMON]
-- **Used by**: apex:KYC:pages/p00200-kyc-requests.apx, apex:KYC:pages/p00211-case.apx, xxcmp_risk_pkg
+- **Used by**: apex:KYC:pages/p00200-kyc-requests.apx, apex:KYC:pages/p00211-case.apx, xxcmp_purge_pkg, xxcmp_risk_pkg
 
 ## xxcmp_cases
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_cases.sql`
 
 - **Uses**: xxcmp_parties, xxcmp_requests
-- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00001-home.apx, apex:KYC:pages/p00200-kyc-requests.apx, apex:KYC:pages/p00210-cases.apx, apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00213-screening.apx, apex:KYC:pages/p00217-compliance-report.apx, apex:KYC:pages/p00222-reassessment.apx, apex:KYC:pages/p00230-executive-dashboard.apx, apex:KYC:shared-components/lists.apx, apex:KYC:shared-components/task-definitions/CASE-APPROVAL.apx, apex:KYC:shared-components/task-definitions/CASE-INVESTIGATION.apx, xxcmp_alerts, xxcmp_case_decisions, xxcmp_case_funds, xxcmp_case_notes, xxcmp_case_pkg, xxcmp_case_risk_scores, xxcmp_cases_dd, xxcmp_cases_lock, xxcmp_doc_verifications, xxcmp_fiu_reports, xxcmp_monitor_pkg, xxcmp_party_id_verifications, xxcmp_party_pkg, xxcmp_party_registry_checks, xxcmp_request_answers, xxcmp_request_pkg, xxcmp_request_ui_pkg, xxcmp_risk_pkg, xxcmp_screenings, xxcmp_ubo_determinations, xxcmp_watchlist_v
+- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00001-home.apx, apex:KYC:pages/p00200-kyc-requests.apx, apex:KYC:pages/p00210-cases.apx, apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00213-screening.apx, apex:KYC:pages/p00217-compliance-report.apx, apex:KYC:pages/p00222-reassessment.apx, apex:KYC:pages/p00230-executive-dashboard.apx, apex:KYC:shared-components/lists.apx, apex:KYC:shared-components/task-definitions/CASE-APPROVAL.apx, apex:KYC:shared-components/task-definitions/CASE-INVESTIGATION.apx, xxcmp_alerts, xxcmp_case_decisions, xxcmp_case_funds, xxcmp_case_notes, xxcmp_case_pkg, xxcmp_case_risk_scores, xxcmp_cases_dd, xxcmp_cases_lock, xxcmp_doc_verifications, xxcmp_fiu_reports, xxcmp_monitor_pkg, xxcmp_party_id_verifications, xxcmp_party_pkg, xxcmp_party_registry_checks, xxcmp_purge_pkg, xxcmp_request_answers, xxcmp_request_pkg, xxcmp_request_ui_pkg, xxcmp_risk_pkg, xxcmp_screenings, xxcmp_test_data_pkg, xxcmp_ubo_determinations, xxcmp_watchlist_v
 
 ## xxcmp_cases_dd
 trigger - feature `cases` - `kyc/features/cases/db/triggers/xxcmp_cases_dd.sql`
@@ -123,13 +123,13 @@ package spec - feature `kyc-rules` - `kyc/features/kyc-rules/db/package_specs/xx
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_doc_verifications.sql`
 
 - **Uses**: xxcmp_cases, xxfnd_attached_documents [COMMON]
-- **Used by**: apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00215-document-verification.apx, xxcmp_case_pkg
+- **Used by**: apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00215-document-verification.apx, xxcmp_case_pkg, xxcmp_purge_pkg
 
 ## xxcmp_fiu_reports
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_fiu_reports.sql`
 
 - **Uses**: xxcmp_cases, xxcmp_parties, xxfnd_ddl_pkg [COMMON]
-- **Used by**: apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00219-fiu-report.apx, xxcmp_case_pkg
+- **Used by**: apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00219-fiu-report.apx, xxcmp_case_pkg, xxcmp_purge_pkg
 
 ## xxcmp_history_row
 type - feature `kyc-requests` - `kyc/features/kyc-requests/db/types/xxcmp_history_row.sql`
@@ -152,7 +152,7 @@ package spec - feature `monitoring` - `kyc/features/monitoring/db/package_specs/
 table - feature `parties` - `kyc/features/parties/db/tables/xxcmp_parties.sql`
 
 - **Uses**: xxfnd_ddl_pkg [COMMON]
-- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00020-parties.apx, apex:KYC:pages/p00021-party.apx, apex:KYC:pages/p00023-party-relationship.apx, apex:KYC:pages/p00206-kyc-request-approval.apx, apex:KYC:pages/p00210-cases.apx, apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00213-screening.apx, apex:KYC:pages/p00216-create-case.apx, apex:KYC:pages/p00217-compliance-report.apx, apex:KYC:pages/p00221-alerts.apx, apex:KYC:pages/p00222-reassessment.apx, apex:KYC:shared-components/app-processes.apx, apex:KYC:shared-components/task-definitions/CASE-APPROVAL.apx, apex:KYC:shared-components/task-definitions/CASE-INVESTIGATION.apx, xxcmp_alerts, xxcmp_case_funds, xxcmp_case_notes, xxcmp_case_pkg, xxcmp_cases, xxcmp_fiu_reports, xxcmp_monitor_pkg, xxcmp_parties_num, xxcmp_party_contacts, xxcmp_party_id_verifications, xxcmp_party_pkg, xxcmp_party_registry_checks, xxcmp_party_relationships, xxcmp_request_pkg, xxcmp_requests, xxcmp_risk_pkg, xxcmp_screenings, xxcmp_ubo_determinations, xxcmp_watchlist_v
+- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00020-parties.apx, apex:KYC:pages/p00021-party.apx, apex:KYC:pages/p00023-party-relationship.apx, apex:KYC:pages/p00206-kyc-request-approval.apx, apex:KYC:pages/p00210-cases.apx, apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00213-screening.apx, apex:KYC:pages/p00216-create-case.apx, apex:KYC:pages/p00217-compliance-report.apx, apex:KYC:pages/p00221-alerts.apx, apex:KYC:pages/p00222-reassessment.apx, apex:KYC:shared-components/app-processes.apx, apex:KYC:shared-components/task-definitions/CASE-APPROVAL.apx, apex:KYC:shared-components/task-definitions/CASE-INVESTIGATION.apx, xxcmp_alerts, xxcmp_case_funds, xxcmp_case_notes, xxcmp_case_pkg, xxcmp_cases, xxcmp_fiu_reports, xxcmp_monitor_pkg, xxcmp_parties_num, xxcmp_party_contacts, xxcmp_party_id_verifications, xxcmp_party_pkg, xxcmp_party_registry_checks, xxcmp_party_relationships, xxcmp_purge_pkg, xxcmp_request_pkg, xxcmp_requests, xxcmp_risk_pkg, xxcmp_screenings, xxcmp_ubo_determinations, xxcmp_watchlist_v
 
 ## xxcmp_parties_num
 trigger - feature `parties` - `kyc/features/parties/db/triggers/xxcmp_parties_num.sql`
@@ -163,13 +163,13 @@ trigger - feature `parties` - `kyc/features/parties/db/triggers/xxcmp_parties_nu
 table - feature `parties` - `kyc/features/parties/db/tables/xxcmp_party_contacts.sql`
 
 - **Uses**: xxcmp_parties, xxfnd_ddl_pkg [COMMON]
-- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00020-parties.apx, apex:KYC:pages/p00022-party-contact.apx, xxcmp_case_pkg, xxcmp_party_pkg, xxcmp_request_pkg, xxcmp_rfis
+- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00020-parties.apx, apex:KYC:pages/p00022-party-contact.apx, xxcmp_case_pkg, xxcmp_party_pkg, xxcmp_purge_pkg, xxcmp_request_pkg, xxcmp_rfis
 
 ## xxcmp_party_id_verifications
 table - feature `parties` - `kyc/features/parties/db/tables/xxcmp_party_id_verifications.sql`
 
 - **Uses**: xxcmp_cases, xxcmp_parties, xxfnd_ddl_pkg [COMMON]
-- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00026-id-verification.apx, xxcmp_party_pkg
+- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00026-id-verification.apx, xxcmp_party_pkg, xxcmp_purge_pkg
 
 ## xxcmp_party_number_s
 sequence - feature `parties` - `kyc/features/parties/db/sequences/xxcmp_party_number_s.sql`
@@ -188,7 +188,7 @@ package spec - feature `parties` - `kyc/features/parties/db/package_specs/xxcmp_
 table - feature `parties` - `kyc/features/parties/db/tables/xxcmp_party_registry_checks.sql`
 
 - **Uses**: xxcmp_cases, xxcmp_parties, xxfnd_ddl_pkg [COMMON], xxfnd_integration_endpoints [COMMON]
-- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00027-registry-check.apx, xxcmp_party_pkg
+- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00027-registry-check.apx, xxcmp_party_pkg, xxcmp_purge_pkg
 
 ## xxcmp_party_rel_cycle
 trigger - feature `parties` - `kyc/features/parties/db/triggers/xxcmp_party_rel_cycle.sql`
@@ -199,7 +199,12 @@ trigger - feature `parties` - `kyc/features/parties/db/triggers/xxcmp_party_rel_
 table - feature `parties` - `kyc/features/parties/db/tables/xxcmp_party_relationships.sql`
 
 - **Uses**: xxcmp_parties, xxfnd_ddl_pkg [COMMON]
-- **Used by**: apex:KYC:pages/p00023-party-relationship.apx, xxcmp_case_pkg, xxcmp_party_pkg, xxcmp_party_rel_cycle, xxcmp_risk_pkg, xxcmp_ubo_determinations
+- **Used by**: apex:KYC:pages/p00023-party-relationship.apx, xxcmp_case_pkg, xxcmp_party_pkg, xxcmp_party_rel_cycle, xxcmp_purge_pkg, xxcmp_risk_pkg, xxcmp_ubo_determinations
+
+## xxcmp_purge_pkg
+package spec - feature `data-tools` - `kyc/features/data-tools/db/package_specs/xxcmp_purge_pkg.pks`
+
+- **Uses (body)**: xxcmp_alerts, xxcmp_case_decisions, xxcmp_case_funds, xxcmp_case_notes, xxcmp_case_risk_scores, xxcmp_cases, xxcmp_doc_verifications, xxcmp_fiu_reports, xxcmp_parties, xxcmp_party_contacts, xxcmp_party_id_verifications, xxcmp_party_registry_checks, xxcmp_party_relationships, xxcmp_request_answers, xxcmp_requests, xxcmp_rfis, xxcmp_screenings, xxcmp_ubo_determinations
 
 ## xxcmp_questionnaires
 table - feature `kyc-rules` - `kyc/features/kyc-rules/db/tables/xxcmp_questionnaires.sql`
@@ -211,13 +216,13 @@ table - feature `kyc-rules` - `kyc/features/kyc-rules/db/tables/xxcmp_questionna
 table - feature `kyc-rules` - `kyc/features/kyc-rules/db/tables/xxcmp_questions.sql`
 
 - **Uses**: xxcmp_questionnaires, xxfnd_ddl_pkg [COMMON], xxfnd_lookup_types [COMMON]
-- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00160-questionnaires.apx, apex:KYC:pages/p00161-questionnaire.apx, apex:KYC:pages/p00162-question.apx, apex:KYC:pages/p00202-create-request-questionnaire.apx, apex:KYC:pages/p00204-create-request-party-details.apx, apex:KYC:pages/p00211-case.apx, xxcmp_answer_options, xxcmp_answer_options_ver, xxcmp_case_pkg, xxcmp_config_changes_v, xxcmp_request_answers, xxcmp_request_pkg
+- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00160-questionnaires.apx, apex:KYC:pages/p00161-questionnaire.apx, apex:KYC:pages/p00162-question.apx, apex:KYC:pages/p00202-create-request-questionnaire.apx, apex:KYC:pages/p00204-create-request-party-details.apx, apex:KYC:pages/p00211-case.apx, xxcmp_answer_options, xxcmp_answer_options_ver, xxcmp_case_pkg, xxcmp_config_changes_v, xxcmp_request_answers, xxcmp_request_pkg, xxcmp_test_data_pkg
 
 ## xxcmp_request_answers
 table - feature `kyc-requests` - `kyc/features/kyc-requests/db/tables/xxcmp_request_answers.sql`
 
 - **Uses**: xxcmp_answer_options, xxcmp_cases, xxcmp_questions, xxcmp_requests
-- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00202-create-request-questionnaire.apx, apex:KYC:pages/p00204-create-request-party-details.apx, apex:KYC:pages/p00211-case.apx, xxcmp_case_pkg, xxcmp_request_pkg
+- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00202-create-request-questionnaire.apx, apex:KYC:pages/p00204-create-request-party-details.apx, apex:KYC:pages/p00211-case.apx, xxcmp_case_pkg, xxcmp_purge_pkg, xxcmp_request_pkg, xxcmp_test_data_pkg
 
 ## xxcmp_request_number_s
 sequence - feature `kyc-requests` - `kyc/features/kyc-requests/db/sequences/xxcmp_request_number_s.sql`
@@ -229,7 +234,7 @@ package spec - feature `kyc-requests` - `kyc/features/kyc-requests/db/package_sp
 
 - **Uses**: xxcmp_history_tab
 - **Uses (body)**: xxcmp_answer_options, xxcmp_case_decisions, xxcmp_case_notes, xxcmp_case_pkg, xxcmp_cases, xxcmp_doc_rule_pkg, xxcmp_history_row, xxcmp_history_tab, xxcmp_parties, xxcmp_party_contacts, xxcmp_party_pkg, xxcmp_questionnaires, xxcmp_questions, xxcmp_request_answers, xxcmp_request_number_s, xxcmp_requests, xxfnd_approval_rule_pkg [COMMON], xxfnd_approval_rules [COMMON], xxfnd_attach_pkg [COMMON], xxfnd_attached_documents_v [COMMON], xxfnd_document_categories [COMMON], xxfnd_error_pkg [COMMON], xxfnd_lookup_pkg [COMMON], xxfnd_privilege_pkg [COMMON], xxfnd_rfi_pkg [COMMON], xxfnd_rfis [COMMON], xxfnd_util_pkg [COMMON], xxfnd_vpd_pkg [COMMON], xxfnd_workflow_pkg [COMMON], xxhr_employees [COMMON], xxhr_organizations [COMMON]
-- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00200-kyc-requests.apx, apex:KYC:pages/p00201-create-request.apx, apex:KYC:pages/p00202-create-request-questionnaire.apx, apex:KYC:pages/p00203-create-request-submit.apx, apex:KYC:pages/p00204-create-request-party-details.apx, apex:KYC:pages/p00205-kyc-request.apx, apex:KYC:pages/p00206-kyc-request-approval.apx, apex:KYC:shared-components/task-definitions/COUNTERPARTY-MATCH.apx, apex:KYC:shared-components/task-definitions/DOC-CHECKLIST-REVIEW.apx, apex:KYC:shared-components/workflows/KYC-REQUEST.apx, xxcmp_case_pkg, xxcmp_monitor_pkg, xxcmp_party_pkg, xxcmp_request_ui_pkg
+- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00200-kyc-requests.apx, apex:KYC:pages/p00201-create-request.apx, apex:KYC:pages/p00202-create-request-questionnaire.apx, apex:KYC:pages/p00203-create-request-submit.apx, apex:KYC:pages/p00204-create-request-party-details.apx, apex:KYC:pages/p00205-kyc-request.apx, apex:KYC:pages/p00206-kyc-request-approval.apx, apex:KYC:shared-components/task-definitions/COUNTERPARTY-MATCH.apx, apex:KYC:shared-components/task-definitions/DOC-CHECKLIST-REVIEW.apx, apex:KYC:shared-components/workflows/KYC-REQUEST.apx, xxcmp_case_pkg, xxcmp_monitor_pkg, xxcmp_party_pkg, xxcmp_request_ui_pkg, xxcmp_test_data_pkg
 
 ## xxcmp_request_ui_pkg
 package spec - feature `kyc-requests` - `kyc/features/kyc-requests/db/package_specs/xxcmp_request_ui_pkg.pks`
@@ -241,7 +246,7 @@ package spec - feature `kyc-requests` - `kyc/features/kyc-requests/db/package_sp
 table - feature `kyc-requests` - `kyc/features/kyc-requests/db/tables/xxcmp_requests.sql`
 
 - **Uses**: xxcmp_parties, xxcmp_questionnaires
-- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00001-home.apx, apex:KYC:pages/p00020-parties.apx, apex:KYC:pages/p00200-kyc-requests.apx, apex:KYC:pages/p00201-create-request.apx, apex:KYC:pages/p00203-create-request-submit.apx, apex:KYC:pages/p00205-kyc-request.apx, apex:KYC:pages/p00206-kyc-request-approval.apx, apex:KYC:pages/p00210-cases.apx, apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00217-compliance-report.apx, apex:KYC:pages/p00221-alerts.apx, apex:KYC:pages/p00230-executive-dashboard.apx, apex:KYC:shared-components/app-processes.apx, apex:KYC:shared-components/build-options.apx, apex:KYC:shared-components/lists.apx, apex:KYC:shared-components/task-definitions/COUNTERPARTY-MATCH.apx, apex:KYC:shared-components/task-definitions/DOC-CHECKLIST-REVIEW.apx, xxcmp_alerts, xxcmp_case_pkg, xxcmp_cases, xxcmp_monitor_pkg, xxcmp_party_pkg, xxcmp_request_answers, xxcmp_request_pkg, xxcmp_request_ui_pkg, xxcmp_risk_pkg, xxcmp_watchlist_v
+- **Used by**: apex:KYC:pages/p00000-global-page.apx, apex:KYC:pages/p00001-home.apx, apex:KYC:pages/p00020-parties.apx, apex:KYC:pages/p00200-kyc-requests.apx, apex:KYC:pages/p00201-create-request.apx, apex:KYC:pages/p00203-create-request-submit.apx, apex:KYC:pages/p00205-kyc-request.apx, apex:KYC:pages/p00206-kyc-request-approval.apx, apex:KYC:pages/p00210-cases.apx, apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00217-compliance-report.apx, apex:KYC:pages/p00221-alerts.apx, apex:KYC:pages/p00230-executive-dashboard.apx, apex:KYC:shared-components/app-processes.apx, apex:KYC:shared-components/build-options.apx, apex:KYC:shared-components/lists.apx, apex:KYC:shared-components/task-definitions/COUNTERPARTY-MATCH.apx, apex:KYC:shared-components/task-definitions/DOC-CHECKLIST-REVIEW.apx, xxcmp_alerts, xxcmp_case_pkg, xxcmp_cases, xxcmp_monitor_pkg, xxcmp_party_pkg, xxcmp_purge_pkg, xxcmp_request_answers, xxcmp_request_pkg, xxcmp_request_ui_pkg, xxcmp_risk_pkg, xxcmp_test_data_pkg, xxcmp_watchlist_v
 
 ## xxcmp_rfi_number_s
 sequence - feature `cases` - `kyc/features/cases/db/sequences/xxcmp_rfi_number_s.sql`
@@ -253,7 +258,7 @@ sequence - feature `cases` - `kyc/features/cases/db/sequences/xxcmp_rfi_number_s
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_rfis.sql`
 
 - **Uses**: xxcmp_party_contacts, xxfnd_ddl_pkg [COMMON], xxfnd_document_entities [COMMON]
-- **Used by**: apex:KYC:pages/p00211-case.apx, apex:KYC:shared-components/app-processes.apx, xxcmp_rfis_num
+- **Used by**: apex:KYC:pages/p00211-case.apx, apex:KYC:shared-components/app-processes.apx, xxcmp_purge_pkg, xxcmp_rfis_num
 
 ## xxcmp_rfis_num
 trigger - feature `cases` - `kyc/features/cases/db/triggers/xxcmp_rfis_num.sql`
@@ -303,12 +308,18 @@ trigger - feature `kyc-rules` - `kyc/features/kyc-rules/db/triggers/xxcmp_risk_t
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_screenings.sql`
 
 - **Uses**: xxcmp_cases, xxcmp_parties
-- **Used by**: apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00213-screening.apx, apex:KYC:pages/p00217-compliance-report.apx, xxcmp_case_pkg, xxcmp_monitor_pkg, xxcmp_party_pkg, xxcmp_risk_pkg
+- **Used by**: apex:KYC:pages/p00211-case.apx, apex:KYC:pages/p00213-screening.apx, apex:KYC:pages/p00217-compliance-report.apx, xxcmp_case_pkg, xxcmp_monitor_pkg, xxcmp_party_pkg, xxcmp_purge_pkg, xxcmp_risk_pkg, xxcmp_test_data_pkg
+
+## xxcmp_test_data_pkg
+package spec - feature `data-tools` - `kyc/features/data-tools/db/package_specs/xxcmp_test_data_pkg.pks`
+
+- **Uses (body)**: xxcmp_answer_options, xxcmp_case_pkg, xxcmp_cases, xxcmp_questions, xxcmp_request_answers, xxcmp_request_pkg, xxcmp_requests, xxcmp_screenings, xxfnd_error_pkg [COMMON], xxfnd_user_roles_v [COMMON], xxfnd_vpd_pkg [COMMON], xxhr_organizations [COMMON]
 
 ## xxcmp_ubo_determinations
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_ubo_determinations.sql`
 
 - **Uses**: xxcmp_cases, xxcmp_parties, xxcmp_party_relationships
+- **Used by**: xxcmp_purge_pkg
 
 ## xxcmp_watchlist_v
 view - feature `monitoring` - `kyc/features/monitoring/db/views/xxcmp_watchlist_v.sql`

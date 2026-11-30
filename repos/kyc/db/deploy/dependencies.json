@@ -210,6 +210,12 @@
    "file": "kyc/features/parties/db/tables/xxcmp_party_relationships.sql",
    "type": "table"
   },
+  "xxcmp_purge_pkg": {
+   "application": "KYC",
+   "feature": "data-tools",
+   "file": "kyc/features/data-tools/db/package_specs/xxcmp_purge_pkg.pks",
+   "type": "package spec"
+  },
   "xxcmp_questionnaires": {
    "application": "KYC",
    "feature": "kyc-rules",
@@ -318,6 +324,12 @@
    "file": "kyc/features/cases/db/tables/xxcmp_screenings.sql",
    "type": "table"
   },
+  "xxcmp_test_data_pkg": {
+   "application": "KYC",
+   "feature": "data-tools",
+   "file": "kyc/features/data-tools/db/package_specs/xxcmp_test_data_pkg.pks",
+   "type": "package spec"
+  },
   "xxcmp_ubo_determinations": {
    "application": "KYC",
    "feature": "cases",
@@ -347,6 +359,7 @@
    "apex:KYC:pages/p00230-executive-dashboard.apx",
    "xxcmp_monitor_pkg",
    "xxcmp_party_pkg",
+   "xxcmp_purge_pkg",
    "xxcmp_watchlist_v"
   ],
   "xxcmp_answer_options": [
@@ -360,7 +373,8 @@
    "xxcmp_answer_options_ver",
    "xxcmp_config_changes_v",
    "xxcmp_request_answers",
-   "xxcmp_request_pkg"
+   "xxcmp_request_pkg",
+   "xxcmp_test_data_pkg"
   ],
   "xxcmp_approval_matrix": [
    "apex:KYC:pages/p00165-approval-matrix.apx",
@@ -376,17 +390,20 @@
   "xxcmp_case_decisions": [
    "apex:KYC:pages/p00217-compliance-report.apx",
    "xxcmp_case_pkg",
+   "xxcmp_purge_pkg",
    "xxcmp_request_pkg"
   ],
   "xxcmp_case_funds": [
    "apex:KYC:pages/p00211-case.apx",
    "apex:KYC:pages/p00218-source-of-funds.apx",
-   "xxcmp_case_pkg"
+   "xxcmp_case_pkg",
+   "xxcmp_purge_pkg"
   ],
   "xxcmp_case_notes": [
    "apex:KYC:pages/p00211-case.apx",
    "xxcmp_case_pkg",
    "xxcmp_party_pkg",
+   "xxcmp_purge_pkg",
    "xxcmp_request_pkg"
   ],
   "xxcmp_case_number_s": [
@@ -408,11 +425,13 @@
    "apex:KYC:shared-components/workflows/KYC-CASE.apx",
    "xxcmp_party_pkg",
    "xxcmp_request_pkg",
+   "xxcmp_test_data_pkg",
    "xxcmp_watchlist_v"
   ],
   "xxcmp_case_risk_scores": [
    "apex:KYC:pages/p00200-kyc-requests.apx",
    "apex:KYC:pages/p00211-case.apx",
+   "xxcmp_purge_pkg",
    "xxcmp_risk_pkg"
   ],
   "xxcmp_cases": [
@@ -442,11 +461,13 @@
    "xxcmp_party_id_verifications",
    "xxcmp_party_pkg",
    "xxcmp_party_registry_checks",
+   "xxcmp_purge_pkg",
    "xxcmp_request_answers",
    "xxcmp_request_pkg",
    "xxcmp_request_ui_pkg",
    "xxcmp_risk_pkg",
    "xxcmp_screenings",
+   "xxcmp_test_data_pkg",
    "xxcmp_ubo_determinations",
    "xxcmp_watchlist_v"
   ],
@@ -464,12 +485,14 @@
   "xxcmp_doc_verifications": [
    "apex:KYC:pages/p00211-case.apx",
    "apex:KYC:pages/p00215-document-verification.apx",
-   "xxcmp_case_pkg"
+   "xxcmp_case_pkg",
+   "xxcmp_purge_pkg"
   ],
   "xxcmp_fiu_reports": [
    "apex:KYC:pages/p00211-case.apx",
    "apex:KYC:pages/p00219-fiu-report.apx",
-   "xxcmp_case_pkg"
+   "xxcmp_case_pkg",
+   "xxcmp_purge_pkg"
   ],
   "xxcmp_history_row": [
    "xxcmp_case_pkg",
@@ -513,6 +536,7 @@
    "xxcmp_party_pkg",
    "xxcmp_party_registry_checks",
    "xxcmp_party_relationships",
+   "xxcmp_purge_pkg",
    "xxcmp_request_pkg",
    "xxcmp_requests",
    "xxcmp_risk_pkg",
@@ -526,13 +550,15 @@
    "apex:KYC:pages/p00022-party-contact.apx",
    "xxcmp_case_pkg",
    "xxcmp_party_pkg",
+   "xxcmp_purge_pkg",
    "xxcmp_request_pkg",
    "xxcmp_rfis"
   ],
   "xxcmp_party_id_verifications": [
    "apex:KYC:pages/p00000-global-page.apx",
    "apex:KYC:pages/p00026-id-verification.apx",
-   "xxcmp_party_pkg"
+   "xxcmp_party_pkg",
+   "xxcmp_purge_pkg"
   ],
   "xxcmp_party_number_s": [
    "xxcmp_parties_num"
@@ -557,13 +583,15 @@
   "xxcmp_party_registry_checks": [
    "apex:KYC:pages/p00000-global-page.apx",
    "apex:KYC:pages/p00027-registry-check.apx",
-   "xxcmp_party_pkg"
+   "xxcmp_party_pkg",
+   "xxcmp_purge_pkg"
   ],
   "xxcmp_party_relationships": [
    "apex:KYC:pages/p00023-party-relationship.apx",
    "xxcmp_case_pkg",
    "xxcmp_party_pkg",
    "xxcmp_party_rel_cycle",
+   "xxcmp_purge_pkg",
    "xxcmp_risk_pkg",
    "xxcmp_ubo_determinations"
   ],
@@ -590,7 +618,8 @@
    "xxcmp_case_pkg",
    "xxcmp_config_changes_v",
    "xxcmp_request_answers",
-   "xxcmp_request_pkg"
+   "xxcmp_request_pkg",
+   "xxcmp_test_data_pkg"
   ],
   "xxcmp_request_answers": [
    "apex:KYC:pages/p00000-global-page.apx",
@@ -598,7 +627,9 @@
    "apex:KYC:pages/p00204-create-request-party-details.apx",
    "apex:KYC:pages/p00211-case.apx",
    "xxcmp_case_pkg",
-   "xxcmp_request_pkg"
+   "xxcmp_purge_pkg",
+   "xxcmp_request_pkg",
+   "xxcmp_test_data_pkg"
   ],
   "xxcmp_request_number_s": [
    "xxcmp_request_pkg"
@@ -618,7 +649,8 @@
    "xxcmp_case_pkg",
    "xxcmp_monitor_pkg",
    "xxcmp_party_pkg",
-   "xxcmp_request_ui_pkg"
+   "xxcmp_request_ui_pkg",
+   "xxcmp_test_data_pkg"
   ],
   "xxcmp_request_ui_pkg": [
    "apex:KYC:pages/p00000-global-page.apx"
@@ -647,10 +679,12 @@
    "xxcmp_cases",
    "xxcmp_monitor_pkg",
    "xxcmp_party_pkg",
+   "xxcmp_purge_pkg",
    "xxcmp_request_answers",
    "xxcmp_request_pkg",
    "xxcmp_request_ui_pkg",
    "xxcmp_risk_pkg",
+   "xxcmp_test_data_pkg",
    "xxcmp_watchlist_v"
   ],
   "xxcmp_rfi_number_s": [
@@ -659,6 +693,7 @@
   "xxcmp_rfis": [
    "apex:KYC:pages/p00211-case.apx",
    "apex:KYC:shared-components/app-processes.apx",
+   "xxcmp_purge_pkg",
    "xxcmp_rfis_num"
   ],
   "xxcmp_risk_countries": [
@@ -692,7 +727,12 @@
    "xxcmp_case_pkg",
    "xxcmp_monitor_pkg",
    "xxcmp_party_pkg",
-   "xxcmp_risk_pkg"
+   "xxcmp_purge_pkg",
+   "xxcmp_risk_pkg",
+   "xxcmp_test_data_pkg"
+  ],
+  "xxcmp_ubo_determinations": [
+   "xxcmp_purge_pkg"
   ],
   "xxcmp_watchlist_v": [
    "apex:KYC:pages/p00220-monitoring-watchlist.apx",
@@ -1303,6 +1343,27 @@
    "xxcmp_parties",
    "xxfnd_ddl_pkg"
   ],
+  "xxcmp_purge_pkg": [],
+  "xxcmp_purge_pkg (body)": [
+   "xxcmp_alerts",
+   "xxcmp_case_decisions",
+   "xxcmp_case_funds",
+   "xxcmp_case_notes",
+   "xxcmp_case_risk_scores",
+   "xxcmp_cases",
+   "xxcmp_doc_verifications",
+   "xxcmp_fiu_reports",
+   "xxcmp_parties",
+   "xxcmp_party_contacts",
+   "xxcmp_party_id_verifications",
+   "xxcmp_party_registry_checks",
+   "xxcmp_party_relationships",
+   "xxcmp_request_answers",
+   "xxcmp_requests",
+   "xxcmp_rfis",
+   "xxcmp_screenings",
+   "xxcmp_ubo_determinations"
+  ],
   "xxcmp_questionnaires": [
    "xxfnd_ddl_pkg"
   ],
@@ -1420,6 +1481,21 @@
   "xxcmp_screenings": [
    "xxcmp_cases",
    "xxcmp_parties"
+  ],
+  "xxcmp_test_data_pkg": [],
+  "xxcmp_test_data_pkg (body)": [
+   "xxcmp_answer_options",
+   "xxcmp_case_pkg",
+   "xxcmp_cases",
+   "xxcmp_questions",
+   "xxcmp_request_answers",
+   "xxcmp_request_pkg",
+   "xxcmp_requests",
+   "xxcmp_screenings",
+   "xxfnd_error_pkg",
+   "xxfnd_user_roles_v",
+   "xxfnd_vpd_pkg",
+   "xxhr_organizations"
   ],
   "xxcmp_ubo_determinations": [
    "xxcmp_cases",

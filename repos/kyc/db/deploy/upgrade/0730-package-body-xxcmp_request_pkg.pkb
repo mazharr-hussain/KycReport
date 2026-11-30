@@ -1349,7 +1349,12 @@ create or replace package body xxcmp_request_pkg as
         end loop;
         if l_req.request_status in ('DRAFT', 'SUBMITTED', 'INFO_NEEDED') then
             for p in (select position, step_name, approver_type, role_code, user_name, step_state
-                        from table(xxfnd_approval_rule_pkg.steps(c_type, to_char(p_request_id), l_attrs))
+                        from table(xxfnd_approval_rule_pkg.steps(c_type,
+                                                 -- KYC 113: a request whose path has not started previews its rule's steps; it never
+                                                 -- reads a leftover approval of an older request that had the same number
+                                                 -- (a database whose KYC tables were installed again keeps COMMON's rows)
+                                                 case when l_req.approval_path_name is not null then to_char(p_request_id) end,
+                                                 l_attrs))
                        where step_state in ('EXPECTED', 'CURRENT', 'WAITING')
                        order by position) loop
                 l_owners := null;
