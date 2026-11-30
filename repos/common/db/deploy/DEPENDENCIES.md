@@ -154,7 +154,7 @@ package spec - feature `attachments` - `common/features/attachments/db/package_s
 
 - **Uses**: xxfnd_storage_config
 - **Uses (body)**: xxfnd_app_storage_v, xxfnd_application_pkg, xxfnd_applications, xxfnd_attached_documents, xxfnd_attachment_blk_entities, xxfnd_attachment_blocks, xxfnd_attachment_functions, xxfnd_doc_category_usages, xxfnd_document_categories, xxfnd_document_entities, xxfnd_document_files, xxfnd_documents, xxfnd_entity_containers, xxfnd_error_pkg, xxfnd_integration_pkg, xxfnd_servers, xxfnd_storage_config, xxfnd_util_pkg, xxfnd_vpd_pkg
-- **Used by**: apex:COMMON:pages/p00047-attachments.apx, apex:COMMON:pages/p00048-document.apx, apex:COMMON:pages/p00131-document-entity.apx, apex:COMMON:pages/p00137-storage-rule.apx, xxcmp_party_pkg [KYC], xxfnd_application_pkg, xxfnd_notify_pkg
+- **Used by**: apex:COMMON:pages/p00047-attachments.apx, apex:COMMON:pages/p00048-document.apx, apex:COMMON:pages/p00131-document-entity.apx, apex:COMMON:pages/p00137-storage-rule.apx, xxcmp_party_pkg [KYC], xxcmp_request_pkg [KYC], xxfnd_application_pkg, xxfnd_notify_pkg
 
 ## xxfnd_attached_documents
 table - feature `attachments` - `common/features/attachments/db/tables/xxfnd_attached_documents.sql`

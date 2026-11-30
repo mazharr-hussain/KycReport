@@ -1149,6 +1149,7 @@
    "apex:COMMON:pages/p00131-document-entity.apx",
    "apex:COMMON:pages/p00137-storage-rule.apx",
    "xxcmp_party_pkg",
+   "xxcmp_request_pkg",
    "xxfnd_application_pkg",
    "xxfnd_notify_pkg"
   ],
