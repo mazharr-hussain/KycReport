@@ -200,7 +200,7 @@ begin
         select case_status into l_st from xxcmp_cases where case_id = l_c;
         ok('submitting twice changes nothing (' || l_st || ')', l_st = 'PENDING_APPROVAL');
         select meaning into l_st from xxfnd_lookup_values where lookup_type = 'KYC_REQUEST_STATUS' and lookup_code = 'INFO_NEEDED';
-        ok('request status INFO_NEEDED reads ' || l_st, l_st = 'Pending Information');
+        ok('request status INFO_NEEDED reads ' || l_st, l_st = 'Awaiting Information');
         xxfnd_vpd_pkg.end_trusted;
         rollback;
     exception

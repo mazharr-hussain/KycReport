@@ -174,7 +174,7 @@ begin
     ---------------------------------------------------------------- Information Needed and back
     xxcmp_request_pkg.info_requested(l_req);
     ok('Information Needed: ' || xxcmp_request_pkg.stage(l_req) || ', with ' || xxcmp_request_pkg.pending_with(l_req),
-       xxcmp_request_pkg.stage(l_req) = 'Pending Information' and xxcmp_request_pkg.pending_with(l_req) = 'TKYC_REQ1');
+       xxcmp_request_pkg.stage(l_req) = 'Awaiting Information' and xxcmp_request_pkg.pending_with(l_req) = 'TKYC_REQ1');
     ok('the requester may edit it while Information Needed', xxcmp_request_pkg.is_editable(l_req) = 'Y'
        and xxcmp_request_pkg.party_editable(l_req) = 'Y');
     begin

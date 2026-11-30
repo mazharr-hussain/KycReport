@@ -442,5 +442,15 @@
    "kyc/db/scripts/16z-request-stages/03-update-xxcmp_requests.sql",
    "kyc/db/scripts/16z-request-stages/04-add_constraint-xxcmp_requests_ck3.sql"
   ]
+ },
+ {
+  "name": "18l Request status labels",
+  "file": "18l-status-labels.sql",
+  "install_sequence": 198,
+  "upgrade_sequence": 158,
+  "source_index": 113,
+  "units": [
+   "kyc/db/scripts/18l-status-labels/01-xxfnd_lookup_pkg-update_lookup_value.sql"
+  ]
  }
 ]

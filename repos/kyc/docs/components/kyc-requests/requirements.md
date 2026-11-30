@@ -20,3 +20,10 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 - **Where:** KYC Requests (200) shows a Cancel action on the requester's own Submitted, Under Review or In Approval requests (Draft and Information Needed cancel on the edit screen, as before), with a confirmation.
 - **What happens:** the request's workflow and tasks end; its open case (investigation, pending approval or pending information) is cancelled with its workflow and approval (`XXCMP_CASE_PKG.CANCEL_CASE`) and the request follows its case to Cancelled; a Pending party only this request uses is Cancelled.
 
+
+## KYC 110 - request list review (I-121)
+- **Columns:** Request ID, Counterparty Name, Counterparty Type, Requested By, Current Request Status, Awaiting Action From, KYC Risk Score, Age (Days), Last Updated, Case Reference, Action, Cancel; the list opens newest request first.
+- **Age (Days):** days since the last workflow action while the request is open.
+- **KYC Risk Score:** the case's risk score, shown only once the case is concluded (Approved or Rejected) and only to users who see cases.
+- **Status labels and colours:** Under Review is In Review (blue), Pending Information is Awaiting Information (amber), Draft gray, Approved green, Rejected red, KYC Not Required purple.
+- **Create button:** Create KYC Report Request.

@@ -995,7 +995,8 @@ create or replace package body xxcmp_request_pkg as
     begin
         return case when p_status in ('SUBMITTED', 'UNDER_REVIEW', 'IN_APPROVAL', 'IN_PROGRESS') then 'info'
                     when p_status = 'INFO_NEEDED' then 'warning'
-                    when p_status in ('APPROVED', 'NOT_REQUIRED') then 'success'
+                    when p_status = 'APPROVED' then 'success'
+                    when p_status = 'NOT_REQUIRED' then 'exempt'      -- KYC 110 (I-121): purple
                     when p_status = 'REJECTED' then 'danger'
                     else 'neutral' end;
     end status_tone;

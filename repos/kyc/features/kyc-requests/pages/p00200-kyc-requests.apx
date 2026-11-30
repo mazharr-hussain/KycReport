@@ -91,6 +91,15 @@ page 200 (
                                -- release 99: the Home tiles open the list on Open / Closed
                                case when r.request_status in ('DRAFT', 'SUBMITTED', 'UNDER_REVIEW', 'IN_APPROVAL', 'INFO_NEEDED') then 'Open' else 'Closed' end as open_closed,
                                r.submitted_date,
+                               -- KYC 110 (I-121): days since the last workflow action while the request is open
+                               case when r.request_status in ('DRAFT', 'SUBMITTED', 'UNDER_REVIEW', 'IN_APPROVAL', 'INFO_NEEDED')
+                                    then trunc(sysdate) - trunc(r.last_action_date) end as age_days,
+                               -- KYC 110 (I-121): the case's risk score, only once the report is concluded and only for
+                               -- the users who see cases (the requester does not see the score)
+                               (select sum(s.points) from xxcmp_case_risk_scores s
+                                  join xxcmp_cases c2 on c2.case_id = s.case_id
+                                 where c2.request_id = r.request_id and c2.case_status in ('APPROVED', 'REJECTED')
+                                   and xxfnd_privilege_pkg.has_privilege('CASES', 'VIEW')) as risk_score,
                                (select c.case_number from xxcmp_cases c where c.request_id = r.request_id) as case_number,
                                (select c.case_id from xxcmp_cases c where c.request_id = r.request_id) as case_id,
                                r.created_by, r.creation_date, r.last_updated_by, r.last_update_date
@@ -141,7 +150,7 @@ page 200 (
         column REQUEST_NUMBER (
             type: plainText
             heading {
-                heading: Request
+                heading: Request ID
             }
             layout {
                 sequence: 20
@@ -160,7 +169,7 @@ page 200 (
         column BUSINESS_RELATIONSHIP (
             type: plainText
             heading {
-                heading: Relationship
+                heading: Counterparty Type
             }
             layout {
                 sequence: 35
@@ -173,7 +182,7 @@ page 200 (
         column PARTY_NAME (
             type: plainText
             heading {
-                heading: Counterparty
+                heading: Counterparty Name
             }
             layout {
                 sequence: 30
@@ -199,7 +208,7 @@ page 200 (
         column STAGE (
             type: plainText
             heading {
-                heading: Status
+                heading: Current Request Status
             }
             layout {
                 sequence: 50
@@ -232,7 +241,7 @@ page 200 (
         column PENDING_WITH (
             type: plainText
             heading {
-                heading: Pending With
+                heading: Awaiting Action From
             }
             layout {
                 sequence: 66
@@ -252,7 +261,7 @@ page 200 (
         column LAST_ACTION_DATE (
             type: plainText
             heading {
-                heading: Action Date
+                heading: Last Updated
             }
             layout {
                 sequence: 68
@@ -356,7 +365,7 @@ page 200 (
         column CASE_NUMBER (
             type: plainText
             heading {
-                heading: Case
+                heading: Case Reference
             }
             layout {
                 sequence: 110
@@ -407,6 +416,32 @@ page 200 (
             }
             source {
                 dataType: STRING
+            }
+        )
+
+        column AGE_DAYS (
+            type: plainText
+            heading {
+                heading: Age (Days)
+            }
+            layout {
+                sequence: 69
+            }
+            source {
+                dataType: NUMBER
+            }
+        )
+
+        column RISK_SCORE (
+            type: plainText
+            heading {
+                heading: KYC Risk Score
+            }
+            layout {
+                sequence: 67
+            }
+            source {
+                dataType: NUMBER
             }
         )
 
@@ -581,71 +616,71 @@ page 200 (
             view {
                 default: report
             }
-
             displayColumn REQUEST_NUMBER (
                 layout {
                     sequence: 1
                 }
             )
-
-            displayColumn BUSINESS_RELATIONSHIP (
-                layout {
-                    sequence: 2
-                }
-            )
-
             displayColumn PARTY_NAME (
                 layout {
                     sequence: 2
                 }
             )
-
-            displayColumn STAGE (
+            displayColumn BUSINESS_RELATIONSHIP (
                 layout {
                     sequence: 3
                 }
             )
-
-
-            displayColumn PENDING_WITH (
+            displayColumn REQUESTER_USER_NAME (
+                layout {
+                    sequence: 4
+                }
+            )
+            displayColumn STAGE (
                 layout {
                     sequence: 5
                 }
             )
-
-            displayColumn LAST_ACTION_DATE (
+            displayColumn PENDING_WITH (
                 layout {
                     sequence: 6
                 }
             )
-
-
-
-            displayColumn CASE_NUMBER (
+            displayColumn RISK_SCORE (
+                layout {
+                    sequence: 7
+                }
+            )
+            displayColumn AGE_DAYS (
+                layout {
+                    sequence: 8
+                }
+            )
+            displayColumn LAST_ACTION_DATE (
                 layout {
                     sequence: 9
                 }
             )
-
-            displayColumn EDIT (
+            displayColumn CASE_NUMBER (
                 layout {
                     sequence: 10
                 }
             )
-
-            displayColumn CANCEL_ACTION (
+            displayColumn EDIT (
                 layout {
                     sequence: 11
                 }
             )
-
+            displayColumn CANCEL_ACTION (
+                layout {
+                    sequence: 12
+                }
+            )
         )
-
     )
-
     button create (
         buttonName: CREATE
-        label: Create Request
+        label: Create KYC Report Request
         layout {
             sequence: 10
             region: @breadcrumb
