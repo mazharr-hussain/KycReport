@@ -198,6 +198,8 @@ create or replace package xxcmp_request_pkg authid definer as
 
     -- Status as shown to users (lookup KYC_REQUEST_STATUS).
     function stage(p_request_id in number) return varchar2;
+    -- Y when the request stages bar is shown: not while the request has no workflow transaction (new or Draft). Release 112 (#329).
+    function stage_bar_shown(p_request_id in number) return varchar2;
     -- KYC Required: Yes when the approval workflow runs (Compliance review), No when approved automatically.
     function kyc_required(p_request_id in number) return varchar2;
     -- Who must act now: the requester (Draft, Information Needed), the Compliance user holding the task or

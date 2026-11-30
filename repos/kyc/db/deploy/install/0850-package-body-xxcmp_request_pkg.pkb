@@ -1195,6 +1195,14 @@ create or replace package body xxcmp_request_pkg as
             return null;
     end stage;
 
+    function stage_bar_shown(p_request_id in number) return varchar2 is
+    begin
+        return case when get_request(p_request_id).request_status = 'DRAFT' then 'N' else 'Y' end;
+    exception
+        when no_data_found then
+            return 'N';
+    end stage_bar_shown;
+
     function kyc_required(p_request_id in number) return varchar2 is
         l_outcome xxcmp_requests.intake_outcome%type;
     begin
