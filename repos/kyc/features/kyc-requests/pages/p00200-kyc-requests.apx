@@ -391,8 +391,6 @@ page 200 (
             }
         )
 
-        -- release 110 (I-122): one Actions column - Edit / Withdraw or the information Compliance asked for, and
-        -- Cancel KYC Report Request, where they apply
         column EDIT (
             type: plainText
             heading {
