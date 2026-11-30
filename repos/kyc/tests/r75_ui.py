@@ -79,11 +79,11 @@ begin
                'R75UI' || to_char(systimestamp, 'HH24MISSFF3'), 'LLC', null,
                'contact@example.com', '+971 4 000 0000', null, null, 'PROCUREMENT', 'Release 75 browser test',
                p_registration_type => 'COMMERCIAL_REGISTRATION', p_business_relationship => 'VENDOR');
-    answer('regulated stock exchange', 'No');
-    answer('country of incorporation', 'Medium-risk jurisdiction');
-    answer('transaction volume', 'Above 10 million');
-    answer('politically exposed', 'No');
-    answer('cash-intensive', 'Yes');
+    answer('Country of Origin', 'Outside Qatar');   -- KYC 111: the five questions, total 12 (KYC required)
+    answer('Ownership Structure', 'Non-Qatari / Foreign-Owned Legal Entity');
+    answer('Business Relationship Type', 'Goods Suppliers / Contractors');
+    answer('Financial Exposure', 'Above QAR 10,000,000');
+    answer('related-party', 'No');
     xxcmp_request_pkg.submit(l_req);
     commit;
     select request_number into l_no from xxcmp_requests where request_id = l_req;

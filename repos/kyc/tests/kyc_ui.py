@@ -134,8 +134,10 @@ with sync_playwright() as p:
     click(pg, 'Next')
     ok(f'party details -> questionnaire ({pg.title()})', 'Questionnaire' in pg.title() and not errors(pg))
     req = db(f"select request_id from xxcmp_requests where party_name = '{NAME}'")[0]
-    answers = {'regulated stock exchange': 'No', 'country of incorporation': 'Medium-risk jurisdiction',
-               'transaction volume': 'Above 10 million', 'politically exposed': 'No', 'cash-intensive': 'Yes'}
+    # KYC 111: the five questions, total 12 (KYC required)
+    answers = {'Country of Origin': 'Outside Qatar', 'Ownership Structure': 'Non-Qatari / Foreign-Owned Legal Entity',
+               'Business Relationship Type': 'Goods Suppliers / Contractors',
+               'Financial Exposure': 'Above QAR 10,000,000', 'related-party': 'No'}
     opts = {}
     for frag, label in answers.items():
         opts[frag] = db(f"""select o.answer_option_id from xxcmp_answer_options o join xxcmp_questions q on q.question_id = o.question_id

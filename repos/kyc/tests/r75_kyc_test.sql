@@ -69,12 +69,11 @@ begin
                'contact@example.com', '+971 4 000 0000', null, null, dept('PROCUREMENT'), 'Release 75 assignment test',
                p_registration_type => 'COMMERCIAL_REGISTRATION', p_business_relationship => 'VENDOR',
                    p_requesting_country => 'AE');   -- KYC 105: required
-    answer(l_req, 'regulated stock exchange', 'No');
-    answer(l_req, 'country of incorporation', 'Medium-risk jurisdiction');
-    answer(l_req, 'transaction volume', 'Above 10 million');
-    answer(l_req, 'politically exposed', 'No');
-    answer(l_req, 'cash-intensive', 'Yes');
-    answer(l_req, 'ownership structure', 'Foreign Owned Entity');   -- KYC 99: required gate question
+    answer(l_req, 'Country of Origin', 'Outside Qatar');   -- KYC 111: five questions, total 12 (KYC required)
+    answer(l_req, 'Ownership Structure', 'Non-Qatari / Foreign-Owned Legal Entity');
+    answer(l_req, 'Business Relationship Type', 'Goods Suppliers / Contractors');
+    answer(l_req, 'Financial Exposure', 'Above QAR 10,000,000');
+    answer(l_req, 'related-party', 'No');
     xxcmp_request_pkg.submit(l_req);
     commit;
     wait_for('select count(*) from apex_tasks where task_def_static_id = ''DOC_CHECKLIST_REVIEW'' and detail_pk = ''' || l_req || '''');

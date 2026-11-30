@@ -50,12 +50,11 @@ declare
                    'contact@example.com', '+971 4 000 0000', null, null, dept('PROCUREMENT'), 'Release 76 approval rules test',
                    p_registration_type => 'COMMERCIAL_REGISTRATION', p_business_relationship => 'VENDOR',
                    p_requesting_country => 'AE');   -- KYC 105: required
-        answer('regulated stock exchange', 'No');
-        answer('country of incorporation', 'Medium-risk jurisdiction');
-        answer('transaction volume', 'Above 10 million');
-        answer('politically exposed', 'No');
-        answer('cash-intensive', 'Yes');
-        answer('ownership structure', 'Foreign Owned Entity');   -- KYC 99: required gate question
+        answer('Country of Origin', 'Outside Qatar');   -- KYC 111: five questions, total 12 (KYC required)
+        answer('Ownership Structure', 'Non-Qatari / Foreign-Owned Legal Entity');
+        answer('Business Relationship Type', 'Goods Suppliers / Contractors');
+        answer('Financial Exposure', 'Above QAR 10,000,000');
+        answer('related-party', 'No');
     end;
     -- the submit runs as the requester (REQ1, with REQ1's data security); the error message, or null
     function submit_message return varchar2 is

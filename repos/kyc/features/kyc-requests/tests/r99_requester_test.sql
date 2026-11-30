@@ -54,15 +54,21 @@ begin
        xxcmp_party_pkg.party_error(null, 'PERSON', 'R99 ' || l_tag, 'AE', 'ID-' || l_tag, null, null, null, null,
                                    p_request_form => 'Y') = 'Choose the ID type of the ID number.');
 
-    ---------------------------------------------------------------- the ownership question (18k)
+    ---------------------------------------------------------------- the five intake questions (18n, KYC 111)
     select count(*) into l_cnt from xxcmp_questions
-     where questionnaire_code = 'CORPORATE' and question_text = 'Business counterparty ownership structure type'
-       and gate_question_flag = 'Y';
-    ok('the ownership structure question is a gate of the corporate questionnaire', l_cnt = 1);
+     where questionnaire_code in ('CORPORATE', 'INDIVIDUAL') and enabled_flag = 'Y' and gate_question_flag = 'N'
+       and question_text in ('Country of Origin', 'Third Party Type / Geographic Origin and Ownership Structure',
+                             'Third Party Business Relationship Type',
+                             'Contractual Financial Exposure (contract value in QAR or equivalent foreign currency)',
+                             'Has a positive related-party relationship been disclosed?');
+    ok('both requester questionnaires ask the five questions (10 rows)', l_cnt = 10);
     select count(*) into l_cnt from xxcmp_answer_options o join xxcmp_questions q on q.question_id = o.question_id
-     where q.question_text = 'Business counterparty ownership structure type' and o.risk_points = 0
-       and o.waiver_qualifying_flag = 'N' and o.approval_status = 'APPROVED';
-    ok('its 6 answers carry no risk points and waive nothing until the administrator decides', l_cnt = 6);
+     where q.questionnaire_code = 'CORPORATE' and q.question_text = 'Third Party Type / Geographic Origin and Ownership Structure'
+       and o.approval_status = 'APPROVED';
+    ok('the ownership question has its 6 approved answers', l_cnt = 6);
+    select count(*) into l_cnt from xxcmp_questionnaires
+     where questionnaire_code in ('CORPORATE', 'INDIVIDUAL') and low_risk_max_score = 7;
+    ok('KYC is not required up to a score of 7 (8 or more = required)', l_cnt = 2);
 
     ---------------------------------------------------------------- the risk screening on step 1
     xxcmp_request_pkg.save_request(l_req, 'NEW', null, 'ORGANIZATION', 'R99 Draft ' || l_tag, 'AE', 'R99D-' || l_tag,
@@ -72,7 +78,7 @@ begin
     ok('an answer to a question the request does not have is left out', true);
     xxcmp_request_pkg.save_screening(l_req, answers(l_req, 'Y'));
     l_out := xxcmp_request_pkg.screening_outcome(l_req);
-    ok('the listed / government gate answered Yes: KYC not required (' || l_out || ')', l_out = 'NOT_REQUIRED');
+    ok('the lowest answers (score 3): KYC not required (' || l_out || ')', l_out = 'AUTO_APPROVED');   -- KYC 111: the score decides
     ok('no business relationship or justification asked then',
        xxcmp_request_pkg.request_error(l_req, 'NEW', null, 'ORGANIZATION', 'R99 Draft ' || l_tag, 'AE', 'R99D-' || l_tag,
                                        'PRIVATE_COMPANY', null, null, null, null) is null
