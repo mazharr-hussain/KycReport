@@ -288,7 +288,7 @@ page 200 (
         column RISK_SCORE (
             type: plainText
             heading {
-                heading: Risk Score
+                heading: Report Risk Scoring
             }
             layout {
                 sequence: 70

@@ -43,5 +43,6 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 - **Request documents (#325):** Add Document and the Request Documents list are on every create / edit step (201-204 once the request is saved) and on 205 / 206, for the requester while the request is Draft, Information Needed or Rejected. When Compliance asks for documents the requester adds them on the review step (203) and answers there.
 - **Stages bar (#329):** not shown while the request has no workflow transaction (new or Draft); shown for every other status.
 - **Header badge (#326):** a request with status KYC Not Required shows one badge, not two.
-- **List columns (#330):** KYC Risk Score, Age (Days) and Last Action Comments are in the default view of the request list.
+- **List columns (#330):** Report Risk Scoring, Age (Days) and Last Action Comments are in the default view of the request list.
 - **Install (#322):** the status-label and information-request-type scripts (18l, 18m) run in install mode so an install from App Builder works.
+- **Report Risk Scoring (#332):** the list column is named Report Risk Scoring; it is filled only for concluded reports (case Approved or Rejected) and only for users who see cases. Requested By stays.

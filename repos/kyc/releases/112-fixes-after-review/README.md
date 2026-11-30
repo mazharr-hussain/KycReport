@@ -8,7 +8,8 @@ On top of KYC 111.
 | #325 | Request Documents (list and Add Document) on every create / edit step and on the request and approval screens. Before, the list was only on 205 / 206 and the button never showed. |
 | #326 | The request header shows one badge, not two, for KYC Not Required. |
 | #329 | The stages bar is hidden for a new or Draft request (`XXCMP_REQUEST_PKG.STAGE_BAR_SHOWN`) and shown for every other status. |
-| #330 | KYC Risk Score, Age (Days) and Last Action Comments have column definitions, so they are in the default view of the request list. |
+| #330 | Report Risk Scoring, Age (Days) and Last Action Comments have column definitions, so they are in the default view of the request list. |
+| #332 | The list's risk column is named Report Risk Scoring (concluded reports only, as before); Requested By stays. |
 
 Not in this release: the purge and sample-data packages (#327, #328) - they follow the manual tests.
 
