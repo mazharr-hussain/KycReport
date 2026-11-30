@@ -59,11 +59,19 @@ page 200 (
                        -- Withdraw (waiting for approval: back to Draft)
                        -- release 105: no Edit once a case exists (its questions are answered on 206); Withdraw while Submitted
                        case when upper(q.requester_user_name) <> upper(:APP_USER) then null
+                            -- release 110 (I-122): Awaiting Information - Documents goes to the documents region and Clarification to
+                            -- the response region of the review page (203); Update information opens the request like Edit
+                            when q.request_status = 'INFO_NEEDED' and q.info_request_type = 'DOCUMENTS' and q.case_number is null
+                            then apex_page.get_url(p_page => 203, p_items => 'P203_REQUEST_ID', p_values => to_char(q.request_id), p_clear_cache => '201,202,203,204') || '#request_attachments'
+                            when q.request_status = 'INFO_NEEDED' and q.info_request_type = 'CLARIFICATION' and q.case_number is null
+                            then apex_page.get_url(p_page => 203, p_items => 'P203_REQUEST_ID', p_values => to_char(q.request_id), p_clear_cache => '201,202,203,204') || '#respond'
                             when q.request_status in ('DRAFT', 'INFO_NEEDED', 'REJECTED') and q.case_number is null
                             then apex_page.get_url(p_page => 201, p_items => 'P201_REQUEST_ID', p_values => to_char(q.request_id), p_clear_cache => '201,202,203,204')
                             when q.request_status = 'SUBMITTED' and q.case_number is null then '#'
                        end as edit_url,
                        case when upper(q.requester_user_name) <> upper(:APP_USER) then null
+                            when q.request_status = 'INFO_NEEDED' and q.info_request_type is not null and q.case_number is null
+                            then xxfnd_lookup_pkg.lookup_meaning('KYC_INFO_REQUEST_TYPE', q.info_request_type)   -- release 110 (I-122)
                             when q.request_status in ('DRAFT', 'INFO_NEEDED', 'REJECTED') and q.case_number is null then 'Edit'
                             when q.request_status = 'SUBMITTED' and q.case_number is null then 'Withdraw'
                        end as edit,
@@ -89,6 +97,7 @@ page 200 (
                                         xxfnd_lookup_pkg.lookup_meaning('REQUESTING_DEPARTMENT', r.requesting_department)) as department,
                                r.requester_user_name,
                                r.request_status,
+                               r.info_request_type,                          -- KYC 110 (I-122): what Compliance asked for
                                -- release 99: the Home tiles open the list on Open / Closed
                                case when r.request_status in ('DRAFT', 'SUBMITTED', 'UNDER_REVIEW', 'IN_APPROVAL', 'INFO_NEEDED') then 'Open' else 'Closed' end as open_closed,
                                r.submitted_date,
@@ -382,10 +391,12 @@ page 200 (
             }
         )
 
+        -- release 110 (I-122): one Actions column - Edit / Withdraw or the information Compliance asked for, and
+        -- Cancel KYC Report Request, where they apply
         column EDIT (
             type: plainText
             heading {
-                heading: Action
+                heading: Actions
             }
             layout {
                 sequence: 115
@@ -393,7 +404,7 @@ page 200 (
             columnFormatting {
                 htmlExpression:
                     ```html
-                    <a href="#EDIT_URL#" class="kyc-row-action" data-id="#REQUEST_ID#" data-action="#EDIT#">#EDIT#</a>
+                    {if EDIT/}<a href="#EDIT_URL#" class="kyc-row-action" data-id="#REQUEST_ID#" data-action="#EDIT#">#EDIT#</a>{endif/}{if EDIT/}{if CANCEL_ACTION/} | {endif/}{endif/}{if CANCEL_ACTION/}<a href="#" class="kyc-row-action" data-id="#REQUEST_ID#" data-action="#CANCEL_ACTION#">Cancel KYC Report Request</a>{endif/}
                     ```
             }
             source {
@@ -402,60 +413,15 @@ page 200 (
         )
 
         column CANCEL_ACTION (
-            type: plainText
+            type: hidden
             heading {
                 heading: Cancel
             }
             layout {
                 sequence: 116
             }
-            columnFormatting {
-                htmlExpression:
-                    ```html
-                    <a href="#" class="kyc-row-action" data-id="#REQUEST_ID#" data-action="#CANCEL_ACTION#">#CANCEL_ACTION#</a>
-                    ```
-            }
             source {
                 dataType: STRING
-            }
-        )
-
-        column LAST_ACTION_COMMENT (
-            type: plainText
-            heading {
-                heading: Last Action Comments
-            }
-            layout {
-                sequence: 69
-            }
-            source {
-                dataType: STRING
-            }
-        )
-
-        column AGE_DAYS (
-            type: plainText
-            heading {
-                heading: Age (Days)
-            }
-            layout {
-                sequence: 69
-            }
-            source {
-                dataType: NUMBER
-            }
-        )
-
-        column RISK_SCORE (
-            type: plainText
-            heading {
-                heading: KYC Risk Score
-            }
-            layout {
-                sequence: 67
-            }
-            source {
-                dataType: NUMBER
             }
         )
 
@@ -688,11 +654,6 @@ page 200 (
             displayColumn EDIT (
                 layout {
                     sequence: 12
-                }
-            )
-            displayColumn CANCEL_ACTION (
-                layout {
-                    sequence: 13
                 }
             )
         )

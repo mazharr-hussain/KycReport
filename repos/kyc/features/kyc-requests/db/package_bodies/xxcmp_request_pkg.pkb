@@ -959,6 +959,20 @@ create or replace package body xxcmp_request_pkg as
             raise;
     end copy_documents_to_party;
 
+    procedure set_info_request_type(p_request_id in number, p_type in varchar2) is
+    begin
+        if p_type is null or p_type not in ('DOCUMENTS', 'CLARIFICATION', 'UPDATE') then
+            xxfnd_error_pkg.raise_error('KYC_INFO_TYPE_REQUIRED');
+        end if;
+        xxfnd_vpd_pkg.begin_trusted;       -- the approver does not own the request
+        update xxcmp_requests set info_request_type = p_type where request_id = p_request_id;
+        xxfnd_vpd_pkg.end_trusted;
+    exception
+        when others then
+            xxfnd_vpd_pkg.end_trusted;
+            raise;
+    end set_info_request_type;
+
     procedure close_without_case(p_request_id in number) is
     begin
         -- release 105: KYC not required (or auto-approved) closes the request as KYC Not Required

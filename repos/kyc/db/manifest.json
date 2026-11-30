@@ -440,7 +440,9 @@
    "kyc/db/scripts/16z-request-stages/01-add_column-xxcmp_requests.sql",
    "kyc/db/scripts/16z-request-stages/02-drop_constraint-xxcmp_requests_ck3.sql",
    "kyc/db/scripts/16z-request-stages/03-update-xxcmp_requests.sql",
-   "kyc/db/scripts/16z-request-stages/04-add_constraint-xxcmp_requests_ck3.sql"
+   "kyc/db/scripts/16z-request-stages/04-add_constraint-xxcmp_requests_ck3.sql",
+   "kyc/db/scripts/16z-request-stages/05-add_column-xxcmp_requests-info_request_type.sql",
+   "kyc/db/scripts/16z-request-stages/06-add_constraint-xxcmp_requests_ck4.sql"
   ]
  },
  {
@@ -451,6 +453,16 @@
   "source_index": 113,
   "units": [
    "kyc/db/scripts/18l-status-labels/01-xxfnd_lookup_pkg-update_lookup_value.sql"
+  ]
+ },
+ {
+  "name": "18m Information request types",
+  "file": "18m-info-request-types.sql",
+  "install_sequence": 199,
+  "upgrade_sequence": 159,
+  "source_index": 114,
+  "units": [
+   "kyc/db/scripts/18m-info-request-types/01-xxfnd_lookup_pkg-register_lookup_value.sql"
   ]
  }
 ]

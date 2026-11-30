@@ -34,3 +34,7 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 - **Checks:** the mandatory documents check at submit, the document checklist, and the case's mandatory document verification count the request's documents and the party's.
 - **When approved:** once the request is Approved (its case approved), or closed as KYC Not Required, all the request's documents are copied to the party (COMMON's attachment copy: the stored files are shared). The request keeps its own list.
 - **Rejected or cancelled:** the documents stay with the request and never reach the party.
+
+## KYC 110 - one Actions column and the information asked for (I-122)
+- **Approval screen (206):** Request Information asks what the requester must provide: Documents, Clarification or an update to the information (required), together with the comment.
+- **Request list:** one Actions column. Edit / Withdraw and Cancel KYC Report Request as before. While the request is Awaiting Information it shows what Compliance asked for: Additional Documents Requested (opens the documents region of the review page, with Add Document), Additional Clarification Requested (opens the response region, where the requester comments and responds) or Update to Information Request (opens the request like Edit).

@@ -112,11 +112,26 @@ begin
             ok('assign with a foreign task is refused: ' || sqlerrm, true);
     end;
     ok('bulk assign without tasks assigns nothing', xxcmp_request_pkg.assign_requests(l_a || ':' || l_b, 'REQ1') = 0);
+    -- KYC 110 (I-122, #313): the kind of information Compliance asks for is one of three and is kept on the request
+    begin
+        xxcmp_request_pkg.set_info_request_type(l_a, 'OTHER');
+        ok('an information request type outside the three is refused', false);
+    exception
+        when others then
+            ok('an information request type outside the three is refused: ' || sqlcode, sqlcode = -20720);
+    end;
+    xxcmp_request_pkg.set_info_request_type(l_a, 'DOCUMENTS');
+    select info_request_type into l_st from xxcmp_requests where request_id = l_a;
+    ok('the information request type is kept on the request', l_st = 'DOCUMENTS');
+    ok('its action reads as the lookup meaning',
+       xxfnd_lookup_pkg.lookup_meaning('KYC_INFO_REQUEST_TYPE', l_st) = 'Additional Documents Requested');
+
     rollback;
     apex_session.delete_session;
 exception
     when others then
         rollback;
         dbms_output.put_line('FAIL ' || sqlerrm);
+
 end;
 /

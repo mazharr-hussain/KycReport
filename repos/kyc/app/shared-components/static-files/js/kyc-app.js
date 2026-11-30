@@ -207,6 +207,8 @@ window.kycQuestionnaire = (function ($) {
         $("#" + pageItem("ADD_USER") + "_CONTAINER").toggle(m[1] === "ADD_APPROVER");
         // release 105: Assign picks the contributor (stage 1)
         $("#" + pageItem("ASSIGN_TO") + "_CONTAINER").toggle(m[1] === "ASSIGN");
+        // release 110 (I-122): Request Information says what the requester must provide
+        $("#" + pageItem("INFO_TYPE") + "_CONTAINER").toggle(m[1] === "REQUEST_INFO");
         // release 74: Submit Information shows the approver's question
         $("#" + pageItem("INFO_QUESTION") + "_CONTAINER").toggle(m[1] === "SUBMIT_INFO");
         apex.message.clearErrors();
@@ -221,6 +223,12 @@ window.kycQuestionnaire = (function ($) {
             apex.message.clearErrors();
             apex.message.showErrors([{ type: "error", location: "inline", pageItem: pageItem("ADD_USER"),
                                        message: "Choose the approver to add.", unsafe: false }]);
+            return;
+        }
+        if ($v(pageItem("DECISION")) === "REQUEST_INFO" && $.trim($v(pageItem("INFO_TYPE"))) === "") {
+            apex.message.clearErrors();
+            apex.message.showErrors([{ type: "error", location: "inline", pageItem: pageItem("INFO_TYPE"),
+                                       message: "Choose what you need from the requester.", unsafe: false }]);
             return;
         }
         if ($v(pageItem("DECISION")) === "ASSIGN" && $.trim($v(pageItem("ASSIGN_TO"))) === "") {

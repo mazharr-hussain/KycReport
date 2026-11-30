@@ -167,6 +167,11 @@ create or replace package xxcmp_request_pkg authid definer as
     -- case approved) or closed as KYC Not Required, they are copied to the party (COMMON's XXFND_ATTACH_PKG.COPY_ATTACHMENTS:
     -- the stored files are shared, the request keeps its own list). A rejected or cancelled request copies nothing.
     procedure copy_documents_to_party(p_request_id in number);
+
+    -- KYC 110 (I-122, #313): what Compliance asked the requester for when it pressed Request Information on the approval
+    -- screen: DOCUMENTS, CLARIFICATION or UPDATE (lookup KYC_INFO_REQUEST_TYPE). The request list shows the matching action
+    -- while the request is Awaiting Information. Another value is refused.
+    procedure set_info_request_type(p_request_id in number, p_type in varchar2);
     function status_tone(p_status in varchar2) return varchar2;
     -- Release 105: the message shown to the requester after Submit - KYC not required (the request is closed as KYC
     -- Not Required) or submitted for the KYC report.
