@@ -8,6 +8,7 @@ declare
     l_case   number;
     l_party  number;
     l_n      number;
+    l_before number;
     l_score  number;
     l_tier   varchar2(30);
     l_txt    varchar2(4000);
@@ -52,10 +53,13 @@ begin
     l_json := xxcmp_risk_pkg.impact_json;
     ok('impact preview lists the case', dbms_lob.instr(l_json, '"case_id":' || l_case) > 0);
     ok('pending changes reported', xxcmp_risk_pkg.has_pending_changes = 'Y');
+    -- KYC 113: an open task left by an earlier (cancelled or failed) run on the same database is not this run's
+    select count(*) into l_before from apex_tasks where task_def_static_id = 'CONFIG_CHANGE' and detail_pk = 'XXCMP_RISK_FACTOR_SET:KYC'
+       and state_code in ('UNASSIGNED', 'ASSIGNED');
     xxcmp_risk_pkg.submit_changes;
     select count(*) into l_n from apex_tasks where task_def_static_id = 'CONFIG_CHANGE' and detail_pk = 'XXCMP_RISK_FACTOR_SET:KYC'
        and state_code in ('UNASSIGNED', 'ASSIGNED');
-    ok('submitted: one approval task for the factors', l_n = 1);
+    ok('submitted: one approval task for the factors', l_n - l_before = 1);
     begin
         xxfnd_approval_pkg.approve_change('XXCMP_RISK_FACTOR_SET:KYC');
         ok('the maker cannot approve their own change', false);

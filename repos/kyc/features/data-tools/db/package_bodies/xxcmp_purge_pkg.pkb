@@ -25,7 +25,8 @@ create or replace package body xxcmp_purge_pkg as
         delete from xxcmp_case_notes;               say('case notes', sql%rowcount);
         delete from xxcmp_case_funds;               say('case funds', sql%rowcount);
         delete from xxcmp_fiu_reports;              say('FIU reports', sql%rowcount);
-        delete from xxcmp_ubo_determinations;       say('UBO determinations', sql%rowcount);
+        -- retired table (release 92): its rows stay until now; dynamic, so that no package depends on it (kyc92_retire_test)
+        execute immediate 'delete from xxcmp_ubo_determinations';   say('UBO determinations (retired table)', sql%rowcount);
         delete from xxcmp_screenings;               say('screenings', sql%rowcount);
         delete from xxcmp_case_risk_scores;         say('case risk scores', sql%rowcount);
         delete from xxcmp_rfis;                     say('case RFIs (KYC history)', sql%rowcount);
