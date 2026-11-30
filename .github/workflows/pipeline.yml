@@ -740,6 +740,7 @@ jobs:
       contents: write        # draft GitHub Release of the tested zip; 9.2 merge and release
       pull-requests: write   # 9.2 ready for review, merge, PR comment
       issues: write          # 9.2 issues for the existing findings
+      checks: write          # 9.2a the check of the carried commit (no second run)
     env:
       APP_DIR: ${{ needs.offline.outputs.app_dir }}   # the application the database jobs deploy: repos/<app> (app parameter, I-106)
       COMMON: ${{ needs.offline.outputs.db }}   # the database jobs ran: their results gate, and 9.1 / 9.3 export the app
@@ -872,9 +873,10 @@ jobs:
         id: carry
         if: github.event_name == 'pull_request' && env.DEPENDABOT != 'true' && env.FULL_VALIDATION == 'true'
         env:
-          # a person's token: its push starts the pipeline again on the new head (the workflow token's would not, and
-          # the required check would never report); the next run reuses the deployed database and merges
+          # a person's token for the push (the workflow token cannot push a commit that changes workflow files);
+          # the check of the carried commit is recorded with the workflow token, so it is a GitHub Actions check
           GH_TOKEN: ${{ secrets.ADD_TO_PROJECT_PAT }}
+          CHECK_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           BRANCH: ${{ github.event.pull_request.head.ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -884,16 +886,37 @@ jobs:
             echo "::warning::secret ADD_TO_PROJECT_PAT is missing - the generated files are not carried (merged without them)"
             echo "result=nothing" >> "$GITHUB_OUTPUT"; exit 0
           fi
+          # No second run: the carried commit holds only generated files and its parent (the tested head) passed every
+          # job, so its message says [skip ci] and this job records the required check on it itself. That is tried
+          # first on the tested head (a probe); when the workflow token cannot create checks, the commit carries no
+          # [skip ci] and the pipeline runs once more on it, as before (it reuses the deployed database and merges).
+          if GH_TOKEN="$CHECK_TOKEN" gh api "repos/$GH_REPO/check-runs" -X POST -f name="9.2a check probe" \
+               -f head_sha="$HEAD_SHA" -f status=completed -f conclusion=neutral \
+               -f 'output[title]=probe' -f 'output[summary]=can this job record a check' > /dev/null 2>&1; then
+            export SKIP_CI=1
+          else
+            echo "::warning::the workflow token cannot create checks - the carried commit starts a second run"
+          fi
           bash repos/common/deployment/release/carry.sh "$BRANCH" "$HEAD_SHA" "$RUNNER_TEMP/carry.txt"
           echo "result=$(cat "$RUNNER_TEMP/carry.txt")" >> "$GITHUB_OUTPUT"
           if [ "$(cat "$RUNNER_TEMP/carry.txt")" = carried ]; then
-            echo "Passed. The generated files were added to the PR as one commit (9.2a): the pipeline runs once more on it (the database is reused) and merges then." | tee "$RUNNER_TEMP/merge.txt" >> "$GITHUB_STEP_SUMMARY"
+            new=$(cat "$RUNNER_TEMP/carry.txt.sha")
+            if [ -n "${SKIP_CI:-}" ]; then
+              GH_TOKEN="$CHECK_TOKEN" gh api "repos/$GH_REPO/check-runs" -X POST -f name="9 Finalize the PR" \
+                -f head_sha="$new" -f status=completed -f conclusion=success \
+                -f "output[title]=Passed on the tested commit ${HEAD_SHA:0:7}" \
+                -f "output[summary]=Only generated files were added (step 9.2a): every job passed on the tested commit, so no second run is needed."
+              echo "sha=$new" >> "$GITHUB_OUTPUT"
+              echo "The generated files were added to the PR as one commit (9.2a, ${new:0:7}); no second run - the check was recorded on it and the PR merges." | tee "$RUNNER_TEMP/merge.txt" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "Passed. The generated files were added to the PR as one commit (9.2a): the pipeline runs once more on it (the database is reused) and merges then." | tee "$RUNNER_TEMP/merge.txt" >> "$GITHUB_STEP_SUMMARY"
+            fi
           fi
       - name: 9.2b Merge the PR (auto-merge; the release stays a draft, I-091)
         id: merge
         if: >-
           github.event_name == 'pull_request' && env.DEPENDABOT != 'true' && env.FULL_VALIDATION == 'true' &&
-          steps.carry.outputs.result != 'carried'
+          (steps.carry.outputs.result != 'carried' || steps.carry.outputs.sha != '')
         env:
           # a person's token (PIPELINE_MERGE_TOKEN, else ADD_TO_PROJECT_PAT): auto-merge turned on as that person makes
           # GitHub's merge a person's merge, so the PR's "Fixes #n" issues close by themselves (I-087) - with the
@@ -901,9 +924,10 @@ jobs:
           GH_TOKEN: ${{ secrets.PIPELINE_MERGE_TOKEN || secrets.ADD_TO_PROJECT_PAT || github.token }}
           FALLBACK_TOKEN: ${{ github.token }}   # when GitHub refuses the person's token (e.g. no workflow scope)
           GH_REPO: ${{ github.repository }}
+          MERGE_SHA: ${{ steps.carry.outputs.sha || github.event.pull_request.head.sha }}   # the carried commit when 9.2a made one
         run: |
           bash repos/common/deployment/release/merge.sh "${{ github.event.pull_request.number }}" \
-            "${{ github.event.pull_request.head.sha }}" "$RUNNER_TEMP/merge.txt"
+            "$MERGE_SHA" "$RUNNER_TEMP/merge.txt"
       - name: 9.2c Report on the PR - passed, merge result, warnings, notices, issues logged
         if: github.event_name == 'pull_request' && env.DEPENDABOT != 'true' && (success() || steps.merge.outcome == 'failure' || steps.carry.outcome == 'failure')
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
