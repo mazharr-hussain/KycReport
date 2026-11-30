@@ -63,8 +63,9 @@ begin
     apex_session.create_session(l_app, 1, 'OFFICER1');
     xxfnd_rfi_pkg.resolve(l_rfi, 'RESOLVED', 'Complete');
     select count(*) into l_n from xxfnd_rfi_rounds where rfi_id = l_rfi and response_text is not null;
-    ok('two rounds answered, then resolved', l_n = 2
-       and xxfnd_rfi_pkg.open_count('XXCMP_CASES', to_char(l_case)) = 0);
+    select rfi_status into l_status from xxfnd_rfis where rfi_id = l_rfi;
+    -- KYC 111: this RFI is resolved (the case can hold other open RFIs of the earlier tests on a fresh database)
+    ok('two rounds answered, then resolved', l_n = 2 and l_status = 'RESOLVED');
     select count(*) into l_n from xxfnd_rfi_rounds where rfi_id = l_rfi and review_outcome = 'ASKED_AGAIN';
     ok('round 1 recorded as asked again', l_n = 1);
 
