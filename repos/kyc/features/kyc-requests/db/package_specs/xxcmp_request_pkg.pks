@@ -163,7 +163,7 @@ create or replace package xxcmp_request_pkg authid definer as
     procedure case_changed(p_request_id in number, p_case_status in varchar2);
     -- Release 105: the badge tone of a request status (info / warning / success / danger / neutral). The request's own
     -- rule: COMMON's XXFND_UI_PKG.STATUS_TONE('REQUEST') does not know the stages (listed in COMMON-ISSUES).
-    -- KYC 111 (I-125, #317): the documents attached to the request are the request's own; when the request is Approved (its
+    -- KYC 110 (I-125, #317): the documents attached to the request are the request's own; when the request is Approved (its
     -- case approved) or closed as KYC Not Required, they are copied to the party (COMMON's XXFND_ATTACH_PKG.COPY_ATTACHMENTS:
     -- the stored files are shared, the request keeps its own list). A rejected or cancelled request copies nothing.
     procedure copy_documents_to_party(p_request_id in number);

@@ -968,7 +968,7 @@ create or replace package body xxcmp_request_pkg as
          where request_id = p_request_id;
         xxfnd_vpd_pkg.end_trusted;
         approve_party(p_request_id);
-        copy_documents_to_party(p_request_id);      -- KYC 111 (I-125): the party keeps the request's documents
+        copy_documents_to_party(p_request_id);      -- KYC 110 (I-125): the party keeps the request's documents
     exception
         when others then
             xxfnd_vpd_pkg.end_trusted;
@@ -1002,7 +1002,7 @@ create or replace package body xxcmp_request_pkg as
          where request_id = p_request_id;
         xxfnd_vpd_pkg.end_trusted;
         if l_status = 'APPROVED' then
-            copy_documents_to_party(p_request_id);      -- KYC 111 (I-125): request and case approved - the party keeps the documents
+            copy_documents_to_party(p_request_id);      -- KYC 110 (I-125): request and case approved - the party keeps the documents
         end if;
     exception
         when others then

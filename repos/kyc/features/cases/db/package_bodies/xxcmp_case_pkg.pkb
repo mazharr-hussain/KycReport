@@ -464,7 +464,7 @@ create or replace package body xxcmp_case_pkg as
                    from xxfnd_attached_documents ad
                    join xxcmp_doc_verifications v on v.attached_document_id = ad.attached_document_id
                   where ((ad.entity_name = 'XXCMP_PARTIES' and ad.pk1_value = to_char(l_case.party_id))
-                      or (ad.entity_name = 'XXCMP_REQUESTS' and ad.pk1_value = to_char(l_case.request_id)))   -- KYC 111: the request's documents
+                      or (ad.entity_name = 'XXCMP_REQUESTS' and ad.pk1_value = to_char(l_case.request_id)))   -- KYC 110: the request's documents
                     and ad.category_code = m.column_value
                     and v.case_id = p_case_id and v.verification_status = 'VERIFIED');
         if l_missing > 0 then
@@ -763,7 +763,7 @@ create or replace package body xxcmp_case_pkg as
                            from xxfnd_attached_documents ad
                            join xxcmp_doc_verifications v on v.attached_document_id = ad.attached_document_id
                           where ((ad.entity_name = 'XXCMP_PARTIES' and ad.pk1_value = to_char(l_case.party_id))
-                              or (ad.entity_name = 'XXCMP_REQUESTS' and ad.pk1_value = to_char(l_case.request_id)))   -- KYC 111: the request's documents
+                              or (ad.entity_name = 'XXCMP_REQUESTS' and ad.pk1_value = to_char(l_case.request_id)))   -- KYC 110: the request's documents
                             and ad.category_code = m.column_value
                             and v.case_id = p_case_id and v.verification_status = 'VERIFIED');
                 return case when l_count = 0 then 'DONE' else 'TODO' end;

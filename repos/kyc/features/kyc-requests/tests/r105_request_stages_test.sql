@@ -58,7 +58,7 @@ begin
     ok('case submitted for approval = In Approval', status(l_a) = 'IN_APPROVAL');
     xxcmp_request_pkg.case_changed(l_a, 'PENDING_INFORMATION');
     ok('case question = Information Needed', status(l_a) = 'INFO_NEEDED');
-    -- KYC 111 (I-125): the documents attached to a request are the request's; when it is approved they are copied to the party
+    -- KYC 110 (I-125): the documents attached to a request are the request's; when it is approved they are copied to the party
     l_doc := xxfnd_attach_pkg.add_text('XXCMP_REQUESTS', to_char(l_a), 'WEB_LINK', 'WEB_PAGE', 'R111 approved ' || l_tag,
                                        p_url => 'https://example.com/approved');
     l_doc := xxfnd_attach_pkg.add_text('XXCMP_REQUESTS', to_char(l_b), 'WEB_LINK', 'WEB_PAGE', 'R111 rejected ' || l_tag,

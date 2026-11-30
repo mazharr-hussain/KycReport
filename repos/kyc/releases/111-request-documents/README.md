@@ -1,4 +1,4 @@
-# KYC 111 - request documents
+# KYC 110 - request documents
 
 On top of KYC 110.
 
