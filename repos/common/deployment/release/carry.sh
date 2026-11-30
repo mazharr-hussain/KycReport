@@ -3,11 +3,13 @@
 # pushed to main by itself; I-084):
 #   - SOURCE-MAP.json in step with the files (checks/source_map.py), then the application's build: db/deploy (install / upgrade
 #     scripts, dependency map) and docs/components/*/technical.md
-# When something differs, one commit is pushed to the PR branch with a person's token (GH_TOKEN), so the pipeline runs
-# again on it: the version fingerprint is the same (job 1 builds these files anyway), so that run reuses the deployed
-# database and merges. A head that is already such a commit is not carried again (no loop).
-# Usage: carry.sh <pr branch> <tested head sha> <out file>   (env GH_TOKEN, GH_REPO; run from the repository root)
-# Writes "carried" or "nothing" to <out file>; exit 1 when the push fails.
+# When something differs, one commit is pushed to the PR branch with a person's token (GH_TOKEN). With SKIP_CI=1 its
+# message carries "[skip ci]": no second run starts, and the pipeline records its own check on that commit and merges
+# it (workflow step 9.2a / 9.2b: nothing but generated files changed, and the tested commit is its parent). Without
+# SKIP_CI the pipeline runs again on it (the version fingerprint is the same, so that run reuses the deployed
+# database and merges). A head that is already such a commit is not carried again (no loop).
+# Usage: carry.sh <pr branch> <tested head sha> <out file>   (env GH_TOKEN, GH_REPO, SKIP_CI; run from the repository root)
+# Writes "carried" or "nothing" to <out file> (and the new head's sha to <out file>.sha when carried); exit 1 when the push fails.
 set -euo pipefail
 branch=${1:?pr branch}; sha=${2:?head sha}; out=${3:?out file}
 root=$(pwd); wt=$(mktemp -d)
@@ -32,8 +34,9 @@ if git diff --cached --quiet; then
 else
   git diff --cached --stat | tail -1
   git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-      commit -q -m "$mark (step 9.2a, tested ${sha:0:7})"
+      commit -q -m "$mark (step 9.2a, tested ${sha:0:7})${SKIP_CI:+ [skip ci]}"
   git -c http.extraheader="$auth" push -q origin "HEAD:refs/heads/$branch"
+  git rev-parse HEAD > "$out.sha"
   echo carried > "$out"; echo "carried to $branch: $(git log -1 --format=%h)"
 fi
 cd "$root"; git worktree remove --force "$wt"
