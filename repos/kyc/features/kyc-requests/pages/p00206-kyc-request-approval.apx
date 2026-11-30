@@ -1013,7 +1013,7 @@ page 206 (
     pageItem P206_INFO_TYPE (
         type: selectList
         label {
-            label: Information Needed
+            label: Requester Must Provide
             alignment: left
         }
         lov {
@@ -1033,7 +1033,7 @@ page 206 (
             templateOptions: #DEFAULT#
         }
         help {
-            helpText: Release 110 (I-122): what the requester must provide - documents, a clarification or an update to the request. The requester's list shows the matching action.
+            helpText: Release 110 (I-122), 113 (#334): what the requester must provide - documents, a clarification or an update to the request - when information is requested or the request is rejected. The requester's list shows the matching action. Default: Additional Documents for Request Information, Update to Information Request for Reject.
         }
     )
 
@@ -1264,7 +1264,7 @@ page 206 (
             language: plsql
             plsqlExpression:
                 ```plsql
-                :REQUEST = 'CONFIRM' and :P206_DECISION = 'REQUEST_INFO'
+                :REQUEST = 'CONFIRM' and :P206_DECISION in ('REQUEST_INFO', 'REJECT')
                 ```
         }
     )
@@ -1481,6 +1481,7 @@ page 206 (
             language: plsql
             plsqlCode:
                 ```plsql
+                xxcmp_request_pkg.set_info_request_type(:P206_REQUEST_ID, :P206_INFO_TYPE);   -- release 113 (#334): what the requester does next
                 apex_human_task.reject_task(p_task_id => :P206_TASK_ID, p_autoclaim => true);
                 ```
         }
