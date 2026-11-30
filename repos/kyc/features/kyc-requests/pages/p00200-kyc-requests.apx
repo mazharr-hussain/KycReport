@@ -82,6 +82,7 @@ page 200 (
                                xxcmp_request_pkg.kyc_required(r.request_id) as kyc_required,
                                xxcmp_request_pkg.pending_with(r.request_id) as pending_with,
                                r.last_action_date,
+                               xxcmp_request_pkg.last_action_comment(r.request_id) as last_action_comment,   -- KYC 110 (I-124)
                                xxfnd_lookup_pkg.lookup_meaning('KYC_INTAKE_OUTCOME', r.intake_outcome) as intake_outcome,
                                r.intake_score,
                                coalesce(xxcmp_request_pkg.department_name(r.requesting_department_id),   -- release 96
@@ -419,6 +420,19 @@ page 200 (
             }
         )
 
+        column LAST_ACTION_COMMENT (
+            type: plainText
+            heading {
+                heading: Last Action Comments
+            }
+            layout {
+                sequence: 69
+            }
+            source {
+                dataType: STRING
+            }
+        )
+
         column AGE_DAYS (
             type: plainText
             heading {
@@ -661,19 +675,24 @@ page 200 (
                     sequence: 9
                 }
             )
-            displayColumn CASE_NUMBER (
+            displayColumn LAST_ACTION_COMMENT (
                 layout {
                     sequence: 10
                 }
             )
-            displayColumn EDIT (
+            displayColumn CASE_NUMBER (
                 layout {
                     sequence: 11
                 }
             )
-            displayColumn CANCEL_ACTION (
+            displayColumn EDIT (
                 layout {
                     sequence: 12
+                }
+            )
+            displayColumn CANCEL_ACTION (
+                layout {
+                    sequence: 13
                 }
             )
         )

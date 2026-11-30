@@ -1115,6 +1115,20 @@ create or replace package body xxcmp_request_pkg as
             raise;
     end reject;
 
+    function last_action_comment(p_request_id in number) return varchar2 is
+        l_comment varchar2(4000);
+    begin
+        select max(comments) keep (dense_rank last order by action_date)
+          into l_comment
+          from table(history_rows(p_request_id))
+         where comments is not null;
+        return substr(l_comment, 1, 300);
+    exception
+        when others then
+            -- a column of a list: a request whose history cannot be read shows no comment instead of stopping the list
+            return null;
+    end last_action_comment;
+
     function stage(p_request_id in number) return varchar2 is
     begin
         return xxfnd_lookup_pkg.lookup_meaning('KYC_REQUEST_STATUS', get_request(p_request_id).request_status);
