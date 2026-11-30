@@ -5,6 +5,7 @@ create or replace package body xxcmp_request_ui_pkg as
         l_rows json_array_t := json_array_t();
         l_seq  pls_integer := 0;
         l_case xxcmp_cases%rowtype;
+        r      xxcmp_requests%rowtype;
 
         procedure fld(p_group in varchar2, p_label in varchar2, p_value in varchar2, p_tone in varchar2 default null,
                       p_url in varchar2 default null, p_user in varchar2 default null) is
@@ -23,9 +24,10 @@ create or replace package body xxcmp_request_ui_pkg as
             end if;
         end fld;
     begin
-        for r in (select * from xxcmp_requests where request_id = p_request_id) loop     -- data security applies
-            for c in (select * from xxcmp_cases where request_id = r.request_id) loop
-                l_case := c;
+        for k in (select request_id from xxcmp_requests where request_id = p_request_id) loop     -- data security applies
+            select * into r from xxcmp_requests where request_id = k.request_id;
+            for c in (select case_id from xxcmp_cases where request_id = r.request_id) loop
+                select * into l_case from xxcmp_cases where case_id = c.case_id;
             end loop;
             fld('Details', 'Request type', xxfnd_lookup_pkg.lookup_meaning('KYC_REQUEST_TYPE', r.request_type));
             fld('Details', 'Business relationship', xxfnd_lookup_pkg.lookup_meaning('BUSINESS_RELATIONSHIP', r.business_relationship));
