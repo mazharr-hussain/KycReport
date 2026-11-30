@@ -38,3 +38,10 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 ## KYC 110 - one Actions column and the information asked for (I-122)
 - **Approval screen (206):** Request Information asks what the requester must provide: Documents, Clarification or an update to the information (required), together with the comment.
 - **Request list:** one Actions column. Edit / Withdraw and Cancel KYC Report Request as before. While the request is Awaiting Information it shows what Compliance asked for: Additional Documents Requested (opens the documents region of the review page, with Add Document), Additional Clarification Requested (opens the response region, where the requester comments and responds) or Update to Information Request (opens the request like Edit).
+
+## KYC 112 - fixes after the business review
+- **Request documents (#325):** Add Document and the Request Documents list are on every create / edit step (201-204 once the request is saved) and on 205 / 206, for the requester while the request is Draft, Information Needed or Rejected. When Compliance asks for documents the requester adds them on the review step (203) and answers there.
+- **Stages bar (#329):** not shown while the request has no workflow transaction (new or Draft); shown for every other status.
+- **Header badge (#326):** a request with status KYC Not Required shows one badge, not two.
+- **List columns (#330):** KYC Risk Score, Age (Days) and Last Action Comments are in the default view of the request list.
+- **Install (#322):** the status-label and information-request-type scripts (18l, 18m) run in install mode so an install from App Builder works.
