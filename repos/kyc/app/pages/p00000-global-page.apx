@@ -2009,7 +2009,7 @@ page 0 (
             language: plsql
             plsqlExpression:
                 ```plsql
-                (:APP_PAGE_ID in (21, 25, 203, 205, 206, 211) and (:APP_PAGE_ID <> 211 or :P211_SECTION in ('DOCUMENTS', 'REVIEW'))) and :P0_SUMMARY_PARTY_ID is not null
+                (:APP_PAGE_ID in (21, 25, 205, 206, 211) and (:APP_PAGE_ID <> 211 or :P211_SECTION in ('DOCUMENTS', 'REVIEW'))) and :P0_SUMMARY_PARTY_ID is not null
                 ```
         }
         componentAppearance {
@@ -2160,7 +2160,7 @@ page 0 (
             language: plsql
             plsqlExpression:
                 ```plsql
-                (:APP_PAGE_ID in (25, 203) or (:APP_PAGE_ID = 211 and :P211_SECTION <> 'REVIEW' and xxcmp_case_pkg.is_editable(:P211_CASE_ID) = 'Y')) and xxcmp_party_pkg.can_edit_details(:P0_SUMMARY_PARTY_ID, :P0_REQUEST_ID) = 'Y'
+                (:APP_PAGE_ID = 25 or (:APP_PAGE_ID = 211 and :P211_SECTION <> 'REVIEW' and xxcmp_case_pkg.is_editable(:P211_CASE_ID) = 'Y')) and xxcmp_party_pkg.can_edit_details(:P0_SUMMARY_PARTY_ID, :P0_REQUEST_ID) = 'Y'
         and xxfnd_attach_pkg.block_permission(:APP_ALIAS, :APP_PAGE_ID, 'party_attachments', 'XXCMP_PARTIES', 'INSERT') = 'Y'
                 ```
         }
@@ -2217,7 +2217,7 @@ page 0 (
             language: plsql
             plsqlExpression:
                 ```plsql
-                :APP_PAGE_ID in (205, 206) and :P0_REQUEST_ID is not null
+                :APP_PAGE_ID in (203, 205, 206) and :P0_REQUEST_ID is not null
                 ```
         }
         comments {

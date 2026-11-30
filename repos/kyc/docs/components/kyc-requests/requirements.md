@@ -28,3 +28,9 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 - **KYC Risk Score:** the case's risk score, shown only once the case is concluded (Approved or Rejected) and only to users who see cases.
 - **Status labels and colours:** Under Review is In Review (blue), Pending Information is Awaiting Information (amber), Draft gray, Approved green, Rejected red, KYC Not Required purple.
 - **Create button:** Create KYC Report Request.
+
+## KYC 111 - request documents (I-125)
+- **On the request:** documents attached on the Create Request review page (203) belong to the request, not to the party. The request pages show them (203 with Add Document; 205 and 206 read only); the party's own documents are still shown on the party pages, the request view and the approval screen, and on the case.
+- **Checks:** the mandatory documents check at submit, the document checklist, and the case's mandatory document verification count the request's documents and the party's.
+- **When approved:** once the request is Approved (its case approved), or closed as KYC Not Required, all the request's documents are copied to the party (COMMON's attachment copy: the stored files are shared). The request keeps its own list.
+- **Rejected or cancelled:** the documents stay with the request and never reach the party.

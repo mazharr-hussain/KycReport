@@ -11,6 +11,8 @@ declare
     l_c   number;
     l_txt varchar2(4000);
     l_st  varchar2(30);
+    l_doc number;
+    l_n   number;
 
     procedure ok(p_label varchar2, p_cond boolean) is
     begin
@@ -56,10 +58,30 @@ begin
     ok('case submitted for approval = In Approval', status(l_a) = 'IN_APPROVAL');
     xxcmp_request_pkg.case_changed(l_a, 'PENDING_INFORMATION');
     ok('case question = Information Needed', status(l_a) = 'INFO_NEEDED');
+    -- KYC 111 (I-125): the documents attached to a request are the request's; when it is approved they are copied to the party
+    l_doc := xxfnd_attach_pkg.add_text('XXCMP_REQUESTS', to_char(l_a), 'WEB_LINK', 'WEB_PAGE', 'R111 approved ' || l_tag,
+                                       p_url => 'https://example.com/approved');
+    l_doc := xxfnd_attach_pkg.add_text('XXCMP_REQUESTS', to_char(l_b), 'WEB_LINK', 'WEB_PAGE', 'R111 rejected ' || l_tag,
+                                       p_url => 'https://example.com/rejected');
+    xxfnd_vpd_pkg.begin_trusted;
+    select count(*) into l_n from xxfnd_attached_documents_v where entity_name = 'XXCMP_PARTIES' and title like 'R111 %' || l_tag;
+    xxfnd_vpd_pkg.end_trusted;
+    ok('before the decision the party has none of the request documents', l_n = 0);
     xxcmp_request_pkg.case_changed(l_a, 'APPROVED');
     ok('case approved = Approved', status(l_a) = 'APPROVED');
     xxcmp_request_pkg.case_changed(l_b, 'REJECTED');
     ok('case rejected = Rejected', status(l_b) = 'REJECTED');
+    xxfnd_vpd_pkg.begin_trusted;
+    select count(*) into l_n from xxfnd_attached_documents_v
+     where entity_name = 'XXCMP_PARTIES' and title = 'R111 approved ' || l_tag;
+    ok('approved: the request document is copied to the party', l_n = 1);
+    select count(*) into l_n from xxfnd_attached_documents_v
+     where entity_name = 'XXCMP_REQUESTS' and pk1_value = to_char(l_a) and title = 'R111 approved ' || l_tag;
+    ok('approved: the request keeps its own document', l_n = 1);
+    select count(*) into l_n from xxfnd_attached_documents_v
+     where entity_name = 'XXCMP_PARTIES' and title = 'R111 rejected ' || l_tag;
+    ok('rejected: the request document is not copied to the party', l_n = 0);
+    xxfnd_vpd_pkg.end_trusted;
 
     -- KYC not required closes the request
     xxcmp_request_pkg.close_without_case(l_b);

@@ -944,6 +944,21 @@ create or replace package body xxcmp_request_pkg as
         end if;
     end approve_party;
 
+    procedure copy_documents_to_party(p_request_id in number) is
+        l_party xxcmp_requests.party_id%type;
+    begin
+        xxfnd_vpd_pkg.begin_trusted;
+        select party_id into l_party from xxcmp_requests where request_id = p_request_id;
+        if l_party is not null then
+            xxfnd_attach_pkg.copy_attachments('XXCMP_REQUESTS', to_char(p_request_id), 'XXCMP_PARTIES', to_char(l_party));
+        end if;
+        xxfnd_vpd_pkg.end_trusted;
+    exception
+        when others then
+            xxfnd_vpd_pkg.end_trusted;
+            raise;
+    end copy_documents_to_party;
+
     procedure close_without_case(p_request_id in number) is
     begin
         -- release 105: KYC not required (or auto-approved) closes the request as KYC Not Required
@@ -953,6 +968,7 @@ create or replace package body xxcmp_request_pkg as
          where request_id = p_request_id;
         xxfnd_vpd_pkg.end_trusted;
         approve_party(p_request_id);
+        copy_documents_to_party(p_request_id);      -- KYC 111 (I-125): the party keeps the request's documents
     exception
         when others then
             xxfnd_vpd_pkg.end_trusted;
@@ -985,6 +1001,9 @@ create or replace package body xxcmp_request_pkg as
                last_action_date = sysdate
          where request_id = p_request_id;
         xxfnd_vpd_pkg.end_trusted;
+        if l_status = 'APPROVED' then
+            copy_documents_to_party(p_request_id);      -- KYC 111 (I-125): request and case approved - the party keeps the documents
+        end if;
     exception
         when others then
             xxfnd_vpd_pkg.end_trusted;
