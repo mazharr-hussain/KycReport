@@ -965,6 +965,22 @@ breadcrumb breadcrumb (
         }
     )
 
+    entry data-tools (
+        name: Data Tools
+        pageNumber: 178
+        execution {
+            sequence: 98
+        }
+        appearance {
+            parentEntry: @module-platform
+        }
+        link {
+            target: {
+                page: 178
+            }
+        }
+    )
+
     entry data-model (
         name: Data Model
         pageNumber: 175

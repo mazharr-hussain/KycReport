@@ -1,0 +1,570 @@
+page 178 (
+    name: Data Tools
+    alias: DATA-TOOLS
+    title: Data Tools
+    pageGroup: @administration
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @page-view
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+    help {
+        helpText:
+            ```
+            Run an application's data tools - delete its test data, create sample data. The applications register their tools;
+            a run is checked (privilege, confirm text, the setting the tool needs), queued and run by a job, and kept with
+            its output.
+            ```
+    }
+    comments {
+        comments: Release 139 (#333). No HTML from PL/SQL: the tool description and the output are display items (escaped).
+    }
+
+    region breadcrumb (
+        name: Data Tools
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: REGION_POSITION_01
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region choose (
+        name: Run a Data Tool
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: BODY
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: choose
+        }
+    )
+
+    pageItem P178_APPLICATION (
+        type: selectList
+        label {
+            label: Application
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select a.application_name || ' (' || a.application_code || ')' as display_value, a.application_code as return_value
+                  from xxfnd_applications a
+                 where exists (select 1 from xxfnd_data_tools t where t.application_code = a.application_code and t.enabled_flag = 'Y')
+                 order by a.application_name
+                ```
+            displayNullValue: true
+            nullDisplayValue: - Select an application -
+        }
+        layout {
+            sequence: 10
+            region: @choose
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-above
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            pageActionOnSelection: submitPage
+        }
+        security {
+            sessionStateProtection: unrestricted
+        }
+        help {
+            helpText: An application that registered data tools.
+        }
+    )
+
+    pageItem P178_TOOL (
+        type: selectList
+        label {
+            label: Data Tool
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select t.tool_name as display_value, t.tool_code as return_value
+                  from xxfnd_data_tools t
+                 where t.application_code = :P178_APPLICATION and t.enabled_flag = 'Y'
+                 order by t.display_sequence, t.tool_name
+                ```
+            displayNullValue: true
+            nullDisplayValue: - Select a data tool -
+        }
+        layout {
+            sequence: 20
+            region: @choose
+            slot: regionBody
+            startNewRow: false
+            alignment: left
+        }
+        appearance {
+            template: @/optional-above
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            pageActionOnSelection: submitPage
+        }
+        security {
+            sessionStateProtection: unrestricted
+        }
+        help {
+            helpText: What to run: for example delete the application's data, or create its sample data.
+        }
+    )
+
+    pageItem P178_ABOUT (
+        type: displayOnly
+        label {
+            label: About This Tool
+            alignment: left
+        }
+        layout {
+            sequence: 30
+            region: @choose
+            slot: regionBody
+            alignment: left
+            columnSpan: 12
+        }
+        appearance {
+            template: @/optional-above
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery:
+                ```sql
+                select t.description || ' To run it type: ' || t.confirm_text || '.'
+                       || case when t.setting_code is not null then ' The setting ' || t.setting_code || ' is '
+                               || case xxfnd_data_tool_pkg.setting_enabled_yn(t.setting_code) when 'Y' then 'enabled.'
+                                  else 'DISABLED: enable it in Lookups (Data Tools Settings) first.' end end
+                  from xxfnd_data_tools t
+                 where t.application_code = :P178_APPLICATION and t.tool_code = :P178_TOOL
+                ```
+            used: always
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P178_TOOL
+        }
+        help {
+            helpText: What the tool does, the text to type and the state of the setting it needs.
+        }
+    )
+
+    pageItem P178_DRY_RUN (
+        type: selectList
+        label {
+            label: Mode
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:Dry run - nothing is changed;Y,Run for real;N
+        }
+        layout {
+            sequence: 40
+            region: @choose
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-above
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        security {
+            sessionStateProtection: unrestricted
+        }
+        serverSideCondition {
+            type: expression
+            language: plsql
+            plsqlExpression:
+                ```plsql
+                :P178_TOOL is not null and exists (select 1 from xxfnd_data_tools t where t.application_code = :P178_APPLICATION
+                                                    and t.tool_code = :P178_TOOL and t.dry_run_supported = 'Y')
+                ```
+        }
+        help {
+            helpText: A dry run tries everything, reports what it would do and changes nothing.
+        }
+    )
+
+    pageItem P178_OPTIONS (
+        type: textField
+        label {
+            label: Options
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @choose
+            slot: regionBody
+            startNewRow: false
+            alignment: left
+        }
+        appearance {
+            template: @/optional-above
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            maxLength: 500
+        }
+        security {
+            sessionStateProtection: unrestricted
+        }
+        serverSideCondition {
+            type: expression
+            language: plsql
+            plsqlExpression:
+                ```plsql
+                :P178_TOOL is not null and exists (select 1 from xxfnd_data_tools t where t.application_code = :P178_APPLICATION
+                                                    and t.tool_code = :P178_TOOL and t.options_label is not null)
+                ```
+        }
+        help {
+            helpText: Options of the tool (for example the scenarios of the sample data: ALL, or DRAFT,APPROVED). Letters, digits, commas, spaces and _ only.
+        }
+    )
+
+    pageItem P178_CONFIRM (
+        type: textField
+        label {
+            label: Confirmation Text
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            region: @choose
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-above
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            maxLength: 200
+        }
+        security {
+            sessionStateProtection: unrestricted
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P178_TOOL
+        }
+        help {
+            helpText: Type the text shown under About This Tool exactly.
+        }
+    )
+
+    button run (
+        buttonName: RUN
+        label: Run
+        layout {
+            sequence: 10
+            region: @choose
+            slot: CREATE
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+        }
+        security {
+            authorizationScheme: @page-manage
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P178_TOOL
+        }
+    )
+
+    process queue-run (
+        name: Queue the run
+        type: executeCode
+        source {
+            language: plsql
+            plsqlCode:
+                ```plsql
+                -- release 139 (#333): the checks (privilege, confirm text, setting, one run at a time) are in the package
+                :P178_RUN_ID := to_char(xxfnd_data_tool_pkg.queue_run(:P178_APPLICATION, :P178_TOOL, :P178_DRY_RUN, :P178_OPTIONS, :P178_CONFIRM));
+                :P178_CONFIRM := null;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: processing
+        }
+        successMessage {
+            successMessage: The run is queued. Press Refresh below to see its status and output.
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: RUN
+        }
+    )
+
+    pageItem P178_RUN_ID (
+        type: hidden
+        layout {
+            sequence: 1
+            region: @choose
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    region runs (
+        name: Runs
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                -- release 139 (#333): the latest runs of every application's data tools
+                select r.run_id,
+                       apex_page.get_url(p_page => 178, p_items => 'P178_RUN_ID', p_values => to_char(r.run_id)) as open_url,
+                       r.application_code, r.tool_name,
+                       case r.dry_run when 'Y' then 'Dry run' else 'Run' end as run_mode,
+                       r.status, r.requested_by,
+                       to_char(r.queued_date, 'DD-MON-YYYY HH24:MI') as queued,
+                       to_char(r.finished_date, 'DD-MON-YYYY HH24:MI') as finished
+                  from xxfnd_data_tool_runs r
+                 order by r.run_id desc
+                 fetch first 30 rows only
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: BODY
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--horizontalBorders
+            ]
+            showNullValuesAs: -
+        }
+        advanced {
+            htmlDomId: runs
+        }
+        messages {
+            whenNoDataFound: No data tool has been run yet.
+        }
+
+        column RUN_ID (
+            type: plainText
+            heading {
+                heading: Run
+            }
+            layout {
+                sequence: 10
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <a href="#OPEN_URL#">#RUN_ID#</a>
+                    ```
+            }
+        )
+
+        column OPEN_URL (
+            type: hidden
+            layout {
+                sequence: 15
+            }
+        )
+
+        column APPLICATION_CODE (
+            type: plainText
+            heading {
+                heading: Application
+            }
+            layout {
+                sequence: 20
+            }
+        )
+
+        column TOOL_NAME (
+            type: plainText
+            heading {
+                heading: Data Tool
+            }
+            layout {
+                sequence: 30
+            }
+        )
+
+        column RUN_MODE (
+            type: plainText
+            heading {
+                heading: Mode
+            }
+            layout {
+                sequence: 40
+            }
+        )
+
+        column STATUS (
+            type: plainText
+            heading {
+                heading: Status
+            }
+            layout {
+                sequence: 50
+            }
+        )
+
+        column REQUESTED_BY (
+            type: plainText
+            heading {
+                heading: Run By
+            }
+            layout {
+                sequence: 60
+            }
+        )
+
+        column QUEUED (
+            type: plainText
+            heading {
+                heading: Queued
+            }
+            layout {
+                sequence: 70
+            }
+        )
+
+        column FINISHED (
+            type: plainText
+            heading {
+                heading: Finished
+            }
+            layout {
+                sequence: 80
+            }
+        )
+    )
+
+    button refresh (
+        buttonName: REFRESH
+        label: Refresh
+        layout {
+            sequence: 10
+            region: @runs
+            slot: EDIT
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+            icon: fa-refresh
+        }
+        behavior {
+            action: submitPage
+        }
+    )
+
+    region output (
+        name: Output of the Run
+        type: staticContent
+        layout {
+            sequence: 40
+            slot: BODY
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: output
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P178_RUN_ID
+        }
+    )
+
+    pageItem P178_OUTPUT (
+        type: textarea
+        label {
+            label: Output
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @output
+            slot: regionBody
+            alignment: left
+            columnSpan: 12
+        }
+        appearance {
+            template: @/optional-above
+            templateOptions: #DEFAULT#
+            height: 20
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        readOnly {
+            type: always
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery:
+                ```sql
+                select dbms_lob.substr(r.output, 30000, 1) || case when r.error_message is not null then chr(10) || 'ERROR: ' || r.error_message end
+                  from xxfnd_data_tool_runs r
+                 where r.run_id = to_number(:P178_RUN_ID)
+                ```
+            used: always
+        }
+        help {
+            helpText: What the tool printed (the rows per step for a purge, the scenarios for sample data) and the error when it failed.
+        }
+    )
+)
