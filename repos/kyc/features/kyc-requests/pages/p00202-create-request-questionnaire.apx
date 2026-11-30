@@ -455,6 +455,22 @@ page 202 (
         }
     )
 
+    process set-context (
+        name: The request in the common regions
+        type: executeCode
+        source {
+            language: plsql
+            plsqlCode:
+                ```plsql
+                :P0_REQUEST_ID := :P202_REQUEST_ID;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+    )
+
     process save-answers (
         name: Save answers
         type: executeCode

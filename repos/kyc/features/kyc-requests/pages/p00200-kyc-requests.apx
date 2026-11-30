@@ -285,6 +285,45 @@ page 200 (
         )
 
 
+        column RISK_SCORE (
+            type: plainText
+            heading {
+                heading: Report Risk Scoring
+            }
+            layout {
+                sequence: 70
+            }
+            source {
+                dataType: NUMBER
+            }
+        )
+
+        column AGE_DAYS (
+            type: plainText
+            heading {
+                heading: Age (Days)
+            }
+            layout {
+                sequence: 72
+            }
+            source {
+                dataType: NUMBER
+            }
+        )
+
+        column LAST_ACTION_COMMENT (
+            type: plainText
+            heading {
+                heading: Last Action Comment
+            }
+            layout {
+                sequence: 74
+            }
+            source {
+                dataType: STRING
+            }
+        )
+
         column INTAKE_OUTCOME (
             type: plainText
             heading {

@@ -50,10 +50,12 @@ begin
     select requesting_country into l_st from xxcmp_requests where request_id = l_a;
     ok('the requesting country is stored', l_st = 'QA');
     ok('a new request is Draft', status(l_a) = 'DRAFT');
+    ok('KYC 112 (#329): the stages bar is hidden for a Draft', xxcmp_request_pkg.stage_bar_shown(l_a) = 'N');
 
     -- the request follows its case
     xxcmp_request_pkg.case_changed(l_a, 'INVESTIGATION');
     ok('case under investigation = Under Review', status(l_a) = 'UNDER_REVIEW');
+    ok('KYC 112 (#329): the stages bar is shown once the request is past Draft', xxcmp_request_pkg.stage_bar_shown(l_a) = 'Y');
     xxcmp_request_pkg.case_changed(l_a, 'PENDING_APPROVAL');
     ok('case submitted for approval = In Approval', status(l_a) = 'IN_APPROVAL');
     xxcmp_request_pkg.case_changed(l_a, 'PENDING_INFORMATION');
