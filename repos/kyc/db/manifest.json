@@ -464,5 +464,15 @@
   "units": [
    "kyc/db/scripts/18m-info-request-types/01-xxfnd_lookup_pkg-register_lookup_value.sql"
   ]
+ },
+ {
+  "name": "18n Intake questions",
+  "file": "18n-intake-questions.sql",
+  "install_sequence": 200,
+  "upgrade_sequence": 160,
+  "source_index": 115,
+  "units": [
+   "kyc/db/scripts/18n-intake-questions/01-xxfnd_util_pkg-set_install_mode.sql"
+  ]
  }
 ]

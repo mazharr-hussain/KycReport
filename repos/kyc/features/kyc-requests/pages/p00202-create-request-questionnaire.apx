@@ -13,20 +13,6 @@ page 202 (
             kycQuestionnaire.bind('answers', 'P202_ANSWERS');
             ```
     }
-    css {
-        inline:
-            ```css
-            .kyc-section { margin-bottom: 1.5rem; }
-            .kyc-section-title { font-size: 1rem; font-weight: 600; margin: 0 0 .75rem;
-                                 padding-bottom: .25rem; border-bottom: 1px solid var(--ut-component-border-color, #ddd); }
-            .kyc-q { border: 0; margin: 0 0 1rem; padding: 0; }
-            .kyc-q-text { font-weight: 500; margin-bottom: .4rem; padding: 0; }
-            .kyc-q-required { color: var(--ut-palette-danger, #c00); }
-            .kyc-q-options { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-            .kyc-q-option { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; }
-            .kyc-q-input { width: 100%; max-width: 40rem; }
-            ```
-    }
     security {
         authorizationScheme: @page-view
         pageAccessProtection: argumentsMustHaveChecksum

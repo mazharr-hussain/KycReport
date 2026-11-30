@@ -69,6 +69,7 @@ One intake that screens risk, avoids duplicate counterparties and routes to appr
     - `db/scripts/16z-request-stages/06-add_constraint-xxcmp_requests_ck4.sql`
     - `db/scripts/18h-register-with-common/01-release_applied-r10.sql`
     - `db/scripts/18k-requester-screening/01-xxfnd_util_pkg-set_install_mode.sql`
+    - `db/scripts/18n-intake-questions/01-xxfnd_util_pkg-set_install_mode.sql`
     - `db/scripts/admin/qd-users-and-roles/01-xxfnd_privilege_pkg-register_role.sql`
 
 ## Dependencies

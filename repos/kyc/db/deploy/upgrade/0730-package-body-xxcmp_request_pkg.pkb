@@ -1340,7 +1340,8 @@ create or replace package body xxcmp_request_pkg as
             pipe row (xxcmp_history_row(h.step_no, h.step_name, h.assigned_to, h.action, h.action_by, h.action_date, h.comments));
         end loop;
         if l_req.request_status in ('DRAFT', 'SUBMITTED', 'INFO_NEEDED') then
-            for p in (select * from table(xxfnd_approval_rule_pkg.steps(c_type, to_char(p_request_id), l_attrs))
+            for p in (select position, step_name, approver_type, role_code, user_name, step_state
+                        from table(xxfnd_approval_rule_pkg.steps(c_type, to_char(p_request_id), l_attrs))
                        where step_state in ('EXPECTED', 'CURRENT', 'WAITING')
                        order by position) loop
                 l_owners := null;

@@ -786,8 +786,8 @@ create or replace package body xxcmp_party_pkg as
             return l_rows.to_clob;
         end if;
         xxfnd_vpd_pkg.begin_trusted;     -- can_view decided; requesters see their request's party this way
-        for r in (select * from xxcmp_parties where party_id = p_party_id) loop
-            l_p := r;
+        for k in (select party_id from xxcmp_parties where party_id = p_party_id) loop
+            select * into l_p from xxcmp_parties where party_id = k.party_id;
             l_found := true;
         end loop;
         if l_found then

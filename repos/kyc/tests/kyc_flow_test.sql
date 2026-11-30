@@ -79,36 +79,34 @@ declare
 begin
     select application_id into l_app from apex_applications where workspace = 'XXCUS' and upper(alias) = 'KYC';
 
-    -------------------------------------------------------------- waiver path
+    ------------------------------------------------------ lowest score path (KYC 111: score 3)
     session_as('REQ1');
     l_req := new_request('Listed Holdings');
-    answer(l_req, 'regulated stock exchange', 'Yes');
-    answer(l_req, 'country of incorporation', 'Low-risk jurisdiction');
-    answer(l_req, 'transaction volume', 'Below 1 million');
-    answer(l_req, 'politically exposed', 'No');
-    answer(l_req, 'cash-intensive', 'No');
-    answer(l_req, 'ownership structure', 'Foreign Owned Entity');   -- KYC 99: required gate question
+    answer(l_req, 'Country of Origin', 'Qatar');   -- KYC 111: five questions, total 3 (not required)
+    answer(l_req, 'Ownership Structure', 'Qatari Fully-Owned Legal Entity');
+    answer(l_req, 'Business Relationship Type', 'QD Customers for Commodities and/or Services');
+    answer(l_req, 'Financial Exposure', 'Below QAR 50,000');
+    answer(l_req, 'related-party', 'No');
     xxcmp_request_pkg.submit(l_req);
     commit;
     ok('right after submitting, the requester sees: ' || xxcmp_request_pkg.stage(l_req), xxcmp_request_pkg.stage(l_req) = 'Submitted');   -- KYC 105: Submitted (was In Progress)
     wait_for('select count(*) from xxcmp_requests where request_id = ' || l_req || ' and request_status = ''NOT_REQUIRED''');
     select * into l_row from xxcmp_requests where request_id = l_req;
-    ok('listed company (gate answer) -> ' || l_row.intake_outcome || ' / ' || l_row.request_status || ' / stage ' || xxcmp_request_pkg.stage(l_req),
-       l_row.intake_outcome = 'NOT_REQUIRED' and l_row.request_status = 'NOT_REQUIRED');   -- KYC 105: KYC Not Required
+    ok('score ' || l_row.intake_score || ' -> ' || l_row.intake_outcome || ' / ' || l_row.request_status || ' / stage ' || xxcmp_request_pkg.stage(l_req),
+       l_row.intake_outcome = 'AUTO_APPROVED' and l_row.request_status = 'NOT_REQUIRED');   -- KYC 111: below 8 = KYC not required
 
-    -------------------------------------------------------- auto-approve path
+    -------------------------------------------- exempt line path (KYC 111: score 7, 8 or more needs KYC)
     l_req := new_request('Small Supplier');
-    answer(l_req, 'regulated stock exchange', 'No');
-    answer(l_req, 'country of incorporation', 'Low-risk jurisdiction');
-    answer(l_req, 'transaction volume', '1 to 10 million');
-    answer(l_req, 'politically exposed', 'No');
-    answer(l_req, 'cash-intensive', 'No');
-    answer(l_req, 'ownership structure', 'Foreign Owned Entity');   -- KYC 99: required gate question
+    answer(l_req, 'Country of Origin', 'Outside Qatar');   -- KYC 111: five questions, total 7 (the exempt line)
+    answer(l_req, 'Ownership Structure', 'Non-Qatari / Foreign-Owned Legal Entity');
+    answer(l_req, 'Business Relationship Type', 'QD Customers for Commodities and/or Services');
+    answer(l_req, 'Financial Exposure', 'Below QAR 50,000');
+    answer(l_req, 'related-party', 'No');
     xxcmp_request_pkg.submit(l_req);
     commit;
     wait_for('select count(*) from xxcmp_requests where request_id = ' || l_req || ' and request_status = ''NOT_REQUIRED''');
     select * into l_row from xxcmp_requests where request_id = l_req;
-    ok('score ' || l_row.intake_score || ' within the low threshold -> ' || l_row.intake_outcome || ' / ' || l_row.request_status,
+    ok('score ' || l_row.intake_score || ' (the exempt line, 7) -> ' || l_row.intake_outcome || ' / ' || l_row.request_status,
        l_row.intake_outcome = 'AUTO_APPROVED' and l_row.request_status = 'NOT_REQUIRED');   -- KYC 105
 
     ---------------------------------------------------- incomplete submission
@@ -123,12 +121,11 @@ begin
 
     ------------------------------------------------------- full KYC path
     l_req := new_request('Global Trading');
-    answer(l_req, 'regulated stock exchange', 'No');
-    answer(l_req, 'country of incorporation', 'Medium-risk jurisdiction');
-    answer(l_req, 'transaction volume', 'Above 10 million');
-    answer(l_req, 'politically exposed', 'No');
-    answer(l_req, 'cash-intensive', 'Yes');
-    answer(l_req, 'ownership structure', 'Foreign Owned Entity');   -- KYC 99: required gate question
+    answer(l_req, 'Country of Origin', 'Outside Qatar');   -- KYC 111: five questions, total 12 (KYC required)
+    answer(l_req, 'Ownership Structure', 'Non-Qatari / Foreign-Owned Legal Entity');
+    answer(l_req, 'Business Relationship Type', 'Goods Suppliers / Contractors');
+    answer(l_req, 'Financial Exposure', 'Above QAR 10,000,000');
+    answer(l_req, 'related-party', 'No');
     xxcmp_request_pkg.submit(l_req);
     commit;
     wait_for('select count(*) from apex_tasks where task_def_static_id = ''DOC_CHECKLIST_REVIEW'' and detail_pk = ''' || l_req || '''');

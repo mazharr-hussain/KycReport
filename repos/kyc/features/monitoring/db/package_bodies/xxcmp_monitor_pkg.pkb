@@ -96,6 +96,7 @@ create or replace package body xxcmp_monitor_pkg as
         l_new   pls_integer := 0;
         l_id    number;
         l_req   number;
+        r       xxcmp_alert_rules%rowtype;
 
         procedure raise_alert(p_rule in xxcmp_alert_rules%rowtype, p_key in varchar2, p_party in number,
                               p_case in number, p_message in varchar2, p_due in date, p_review in boolean) is
@@ -143,10 +144,12 @@ create or replace package body xxcmp_monitor_pkg as
            and not exists (select 1 from xxcmp_cases c where c.case_id = a.case_id
                             and c.case_status in ('INVESTIGATION','PENDING_APPROVAL','PENDING_INFORMATION'));
 
-        for r in (select * from xxcmp_alert_rules where enabled_flag = 'Y' order by rule_code) loop
+        for k in (select rule_code from xxcmp_alert_rules where enabled_flag = 'Y' order by rule_code) loop
+            select * into r from xxcmp_alert_rules where rule_code = k.rule_code;
             begin
                 if r.alert_type = 'REVIEW_DUE' then
-                    for w in (select * from xxcmp_watchlist_v
+                    for w in (select case_id, next_review_date, party_id, party_name, case_number
+                                from xxcmp_watchlist_v
                                where next_review_date between trunc(sysdate) and trunc(sysdate) + r.days_before
                                  and review_request_id is null   -- a review is already running
                                  and (r.risk_tier is null or risk_tier = r.risk_tier)) loop
@@ -155,7 +158,8 @@ create or replace package body xxcmp_monitor_pkg as
                                     || ' (' || w.case_number || ').', w.next_review_date, false);
                     end loop;
                 elsif r.alert_type = 'REVIEW_OVERDUE' then
-                    for w in (select * from xxcmp_watchlist_v
+                    for w in (select case_id, next_review_date, party_id, party_name, review_request_number
+                                from xxcmp_watchlist_v
                                where next_review_date + r.days_before < trunc(sysdate)
                                  and (r.risk_tier is null or risk_tier = r.risk_tier)) loop
                         raise_alert(r, 'CASE:' || w.case_id || ':' || to_char(w.next_review_date, 'YYYYMMDD'), w.party_id, w.case_id,

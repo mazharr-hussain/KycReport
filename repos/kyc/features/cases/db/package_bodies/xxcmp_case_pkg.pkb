@@ -898,7 +898,8 @@ create or replace package body xxcmp_case_pkg as
             -- release 74: the levels to come from the Approval Setup (transaction type KYC_CASE)
             select count(*) into l_done from xxcmp_case_decisions where case_id = p_case_id and outcome = 'APPROVED';
             l_attrs := case_attributes(l_case);
-            for s in (select * from table(xxfnd_approval_rule_pkg.steps('KYC_CASE', to_char(p_case_id), l_attrs))
+            for s in (select position, step_name, approver_type, role_code, user_name
+                        from table(xxfnd_approval_rule_pkg.steps('KYC_CASE', to_char(p_case_id), l_attrs))
                        where position > l_done order by position) loop
                 pipe row (xxcmp_history_row(s.position, s.step_name,
                                             xxfnd_approval_rule_pkg.approver_label(s.approver_type, s.role_code, s.user_name),

@@ -111,3 +111,4 @@ set define off
 @@1090-18k-requester-screening-01-xxfnd_util_pkg-set_install_mode.sql
 @@1100-18l-status-labels-01-xxfnd_lookup_pkg-update_lookup_value.sql
 @@1110-18m-info-request-types-01-xxfnd_lookup_pkg-register_lookup_value.sql
+@@1120-18n-intake-questions-01-xxfnd_util_pkg-set_install_mode.sql

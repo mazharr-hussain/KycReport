@@ -62,6 +62,7 @@ KYC policy changes are made by administrators as data, with maker-checker approv
     - `db/scripts/18e-kyc-requests-cases/03-xxfnd_error_pkg-register_message.sql`
     - `db/scripts/18h-register-with-common/01-release_applied-r10.sql`
     - `db/scripts/18k-requester-screening/01-xxfnd_util_pkg-set_install_mode.sql`
+    - `db/scripts/18n-intake-questions/01-xxfnd_util_pkg-set_install_mode.sql`
     - `db/scripts/19a-grants-to-shared-schema/01-dbms_output-put_line.sql`
 
 ## Dependencies

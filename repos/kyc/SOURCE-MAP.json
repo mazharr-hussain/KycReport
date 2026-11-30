@@ -1332,5 +1332,13 @@
    "to": 445,
    "whole": true
   }
+ ],
+ "apex/tests/setup/03_kyc_flow_data.sql": [
+  {
+   "from": 0,
+   "target": "kyc/tests/setup/03_kyc_flow_data.sql",
+   "to": 429,
+   "whole": true
+  }
  ]
 }
