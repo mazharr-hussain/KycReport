@@ -212,8 +212,9 @@ create or replace package xxcmp_request_pkg authid definer as
     -- who, when and the comments; then the current step (Pending, with its approvers) and the steps still to come
     -- (Waiting); before submit, the expected steps (Expected) with their role or user.
     function history_rows(p_request_id in number) return xxcmp_history_tab pipelined;
-    -- KYC 110 (I-124, #315): the comment of the latest workflow history entry that has one (shortened to 300 characters),
-    -- for the Last Action Comments column of the request list; null when there is none.
+    -- KYC 110 (I-124, #315): the latest comment on the request (workflow history; for case viewers also the case notes and
+    -- decision comments), shortened to 300 characters, for the Last Action Comments column of the request list. Null for
+    -- a Draft and when there is none.
     function last_action_comment(p_request_id in number) return varchar2;
     -- Release 90 (pages 205, 206): the case opened for the request, or null.
     function request_case(p_request_id in number) return number;

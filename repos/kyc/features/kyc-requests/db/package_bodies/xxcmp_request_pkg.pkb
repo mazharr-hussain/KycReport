@@ -1116,16 +1116,41 @@ create or replace package body xxcmp_request_pkg as
     end reject;
 
     function last_action_comment(p_request_id in number) return varchar2 is
-        l_comment varchar2(4000);
+        l_text  varchar2(4000);
+        l_date  timestamp;
+        l_text2 varchar2(4000);
+        l_date2 timestamp;
     begin
-        select max(comments) keep (dense_rank last order by action_date)
-          into l_comment
+        -- a Draft has no comment
+        if get_request(p_request_id).request_status = 'DRAFT' then
+            return null;
+        end if;
+        -- the comment of the latest workflow history entry that has one (approver / Compliance comment, information requested)
+        select max(comments) keep (dense_rank last order by action_date), max(action_date)
+          into l_text, l_date
           from table(history_rows(p_request_id))
          where comments is not null;
-        return substr(l_comment, 1, 300);
+        -- the case's own notes and decision comments, for the users who see cases
+        if xxfnd_privilege_pkg.has_privilege('CASES', 'VIEW') then
+            select max(txt) keep (dense_rank last order by dt), max(dt)
+              into l_text2, l_date2
+              from (select n.note_text as txt, n.creation_date as dt
+                      from xxcmp_case_notes n
+                      join xxcmp_cases c on c.case_id = n.case_id
+                     where c.request_id = p_request_id and n.note_text is not null
+                    union all
+                    select d.comments, d.decision_date
+                      from xxcmp_case_decisions d
+                      join xxcmp_cases c on c.case_id = d.case_id
+                     where c.request_id = p_request_id and d.comments is not null);
+            if l_text2 is not null and (l_text is null or l_date2 > l_date) then
+                l_text := l_text2;
+            end if;
+        end if;
+        return substr(l_text, 1, 300);
     exception
         when others then
-            -- a column of a list: a request whose history cannot be read shows no comment instead of stopping the list
+            -- a column of a list: a request whose comments cannot be read shows none instead of stopping the list
             return null;
     end last_action_comment;
 

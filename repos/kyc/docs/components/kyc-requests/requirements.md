@@ -23,7 +23,7 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 
 ## KYC 110 - request list review (I-121)
 - **Columns:** Request ID, Counterparty Name, Counterparty Type, Requested By, Current Request Status, Awaiting Action From, KYC Risk Score, Age (Days), Last Updated, Last Action Comments, Case Reference, Action, Cancel; the list opens newest request first.
-- **Last Action Comments:** the comment of the latest entry of the request's workflow history that has one (approver or Compliance comment, information requested), shortened; empty when there is none.
+- **Last Action Comments:** the latest comment on the request: the workflow history (approver or Compliance comment, information requested) and, for users who see cases, the case notes and decision comments; shortened; empty for a Draft and when there is none.
 - **Age (Days):** days since the last workflow action while the request is open.
 - **KYC Risk Score:** the case's risk score, shown only once the case is concluded (Approved or Rejected) and only to users who see cases.
 - **Status labels and colours:** Under Review is In Review (blue), Pending Information is Awaiting Information (amber), Draft gray, Approved green, Rejected red, KYC Not Required purple.
