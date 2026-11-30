@@ -125,3 +125,8 @@ set define off
 @@1230-18l-status-labels-01-xxfnd_lookup_pkg-update_lookup_value.sql
 @@1240-18m-info-request-types-01-xxfnd_lookup_pkg-register_lookup_value.sql
 @@1250-18n-intake-questions-01-xxfnd_util_pkg-set_install_mode.sql
+@@1260-20-data-tools-01-xxfnd_error_pkg-register_message.sql
+@@1270-package-spec-xxcmp_purge_pkg.pks
+@@1280-package-body-xxcmp_purge_pkg.pkb
+@@1290-package-spec-xxcmp_test_data_pkg.pks
+@@1300-package-body-xxcmp_test_data_pkg.pkb

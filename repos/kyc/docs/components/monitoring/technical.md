@@ -47,7 +47,7 @@ Reviews and risks are tracked after onboarding without manual follow-up.
 ## Dependencies
 
 - Uses: XXCMP_ALERT_RULES, XXCMP_CASES, XXCMP_CASE_PKG, XXCMP_PARTIES, XXCMP_PARTY_PKG, XXCMP_REQUESTS, XXCMP_REQUEST_PKG, XXCMP_SCREENINGS, XXFND_ATTACHED_DOCUMENTS_V, XXFND_LOOKUP_PKG, XXFND_NOTIFY_PKG, XXFND_PRIVILEGE_PKG, XXFND_UTIL_PKG, XXFND_VPD_PKG, XXFND_WORKFLOW_PKG
-- Used by objects: XXCMP_PARTY_PKG
+- Used by objects: XXCMP_PARTY_PKG, XXCMP_PURGE_PKG
 - Used by KYC pages / components: 220, 221, 222, 225, 230, kyc-monitoring
 
 ## Test scripts

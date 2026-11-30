@@ -52,10 +52,12 @@ begin
     l_json := xxcmp_risk_pkg.impact_json;
     ok('impact preview lists the case', dbms_lob.instr(l_json, '"case_id":' || l_case) > 0);
     ok('pending changes reported', xxcmp_risk_pkg.has_pending_changes = 'Y');
+    -- KYC 113: one approval workflow runs for the factors (COMMON starts one per change; a workflow left running by an
+    -- earlier cancelled or failed run on the same database is that one, so the count is 1 either way)
     xxcmp_risk_pkg.submit_changes;
-    select count(*) into l_n from apex_tasks where task_def_static_id = 'CONFIG_CHANGE' and detail_pk = 'XXCMP_RISK_FACTOR_SET:KYC'
-       and state_code in ('UNASSIGNED', 'ASSIGNED');
-    ok('submitted: one approval task for the factors', l_n = 1);
+    select count(*) into l_n from apex_workflows where workflow_def_static_id = 'CONFIG_CHANGE'
+       and detail_pk = 'XXCMP_RISK_FACTOR_SET:KYC' and state_code in ('ACTIVE', 'SUSPENDED');
+    ok('submitted: one approval workflow for the factors', l_n = 1);
     begin
         xxfnd_approval_pkg.approve_change('XXCMP_RISK_FACTOR_SET:KYC');
         ok('the maker cannot approve their own change', false);

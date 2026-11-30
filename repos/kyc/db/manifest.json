@@ -474,5 +474,19 @@
   "units": [
    "kyc/db/scripts/18n-intake-questions/01-xxfnd_util_pkg-set_install_mode.sql"
   ]
+ },
+ {
+  "name": "20 Data tools (purge and sample data)",
+  "file": "20-data-tools.sql",
+  "install_sequence": 201,
+  "upgrade_sequence": 161,
+  "source_index": 116,
+  "units": [
+   "kyc/db/scripts/20-data-tools/01-xxfnd_error_pkg-register_message.sql",
+   "kyc/features/data-tools/db/package_specs/xxcmp_purge_pkg.pks",
+   "kyc/features/data-tools/db/package_bodies/xxcmp_purge_pkg.pkb",
+   "kyc/features/data-tools/db/package_specs/xxcmp_test_data_pkg.pks",
+   "kyc/features/data-tools/db/package_bodies/xxcmp_test_data_pkg.pkb"
+  ]
  }
 ]

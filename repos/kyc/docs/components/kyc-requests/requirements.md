@@ -46,3 +46,8 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 - **List columns (#330):** Report Risk Scoring, Age (Days) and Last Action Comments are in the default view of the request list.
 - **Install (#322):** the status-label and information-request-type scripts (18l, 18m) run in install mode so an install from App Builder works.
 - **Report Risk Scoring (#332):** the list column is named Report Risk Scoring; it is filled only for concluded reports (case Approved or Rejected) and only for users who see cases. Requested By stays.
+
+## KYC 113 - Reject and Request Information say what the requester does next (#334)
+- **Approval task (206):** Reject, Request for Information and Assign each open a dialog. Assign asks for the contributor. Request for Information and Reject also ask what the requester must provide (required): Additional Documents, Clarification or Update information. Defaults: Request for Information = Additional Documents; Reject = Update to Information Request.
+- **Reject:** the request is Rejected and goes back to the requester; the chosen type is kept with the request (`INFO_REQUEST_TYPE`).
+- **Requester's Actions column (200):** shows the type for Awaiting Information and for Rejected requests (no case): Additional Documents Requested opens the review step at the documents region; Additional Clarification Requested opens the respond region (Awaiting Information) or the request (Rejected, which has no respond box); Update to Information Request opens the request like Edit.

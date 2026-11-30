@@ -59,9 +59,9 @@ page 200 (
                        -- Withdraw (waiting for approval: back to Draft)
                        -- release 105: no Edit once a case exists (its questions are answered on 206); Withdraw while Submitted
                        case when upper(q.requester_user_name) <> upper(:APP_USER) then null
-                            -- release 110 (I-122): Awaiting Information - Documents goes to the documents region and Clarification to
+                            -- release 110 (I-122), 113 (#334: also a Rejected request): Awaiting Information - Documents goes to the documents region and Clarification to
                             -- the response region of the review page (203); Update information opens the request like Edit
-                            when q.request_status = 'INFO_NEEDED' and q.info_request_type = 'DOCUMENTS' and q.case_number is null
+                            when q.request_status in ('INFO_NEEDED', 'REJECTED') and q.info_request_type = 'DOCUMENTS' and q.case_number is null
                             then apex_page.get_url(p_page => 203, p_items => 'P203_REQUEST_ID', p_values => to_char(q.request_id), p_clear_cache => '201,202,203,204') || '#request_attachments'
                             when q.request_status = 'INFO_NEEDED' and q.info_request_type = 'CLARIFICATION' and q.case_number is null
                             then apex_page.get_url(p_page => 203, p_items => 'P203_REQUEST_ID', p_values => to_char(q.request_id), p_clear_cache => '201,202,203,204') || '#respond'
@@ -70,8 +70,8 @@ page 200 (
                             when q.request_status = 'SUBMITTED' and q.case_number is null then '#'
                        end as edit_url,
                        case when upper(q.requester_user_name) <> upper(:APP_USER) then null
-                            when q.request_status = 'INFO_NEEDED' and q.info_request_type is not null and q.case_number is null
-                            then xxfnd_lookup_pkg.lookup_meaning('KYC_INFO_REQUEST_TYPE', q.info_request_type)   -- release 110 (I-122)
+                            when q.request_status in ('INFO_NEEDED', 'REJECTED') and q.info_request_type is not null and q.case_number is null
+                            then xxfnd_lookup_pkg.lookup_meaning('KYC_INFO_REQUEST_TYPE', q.info_request_type)   -- release 110 (I-122), 113 (#334): also after Reject
                             when q.request_status in ('DRAFT', 'INFO_NEEDED', 'REJECTED') and q.case_number is null then 'Edit'
                             when q.request_status = 'SUBMITTED' and q.case_number is null then 'Withdraw'
                        end as edit,
