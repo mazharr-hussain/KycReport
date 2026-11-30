@@ -11,13 +11,30 @@ create or replace package body xxfnd_purge_pkg as
         g_total := g_total + p_rows;
     end say;
 
+    -- leaves the APEX session that was opened to end a workflow or task (only when one is open)
+    procedure end_session is
+    begin
+        if apex_application.g_instance is not null then
+            apex_session.delete_session;
+        end if;
+    end end_session;
+
     procedure check_allowed(p_application_code in varchar2, p_confirm in varchar2) is
+        l_n pls_integer;
     begin
         if sys_context('USERENV', 'SESSION_USER') <> 'ADMIN' then
-            raise_application_error(-20900, 'Only the database user ADMIN may purge application data.');
+            xxfnd_error_pkg.raise_error('XXFND_PURGE_ADMIN_ONLY');
         end if;
         if p_confirm is null or p_confirm <> 'DELETE ALL ' || upper(p_application_code) || ' DATA' then
-            raise_application_error(-20901, 'Confirmation text wrong: pass exactly ''DELETE ALL ' || upper(p_application_code) || ' DATA''.');
+            xxfnd_error_pkg.raise_error('XXFND_PURGE_CONFIRM', apex_t_varchar2('DELETE ALL ' || upper(p_application_code) || ' DATA'));
+        end if;
+        -- the setting "Allow data purge" (lookup XXFND_DATA_TOOLS): off unless an administrator enables it
+        select count(*) into l_n
+          from xxfnd_lookup_values
+         where lookup_type = 'XXFND_DATA_TOOLS' and lookup_code = 'ALLOW_DATA_PURGE' and enabled_flag = 'Y'
+           and trunc(sysdate) between start_date_active and nvl(end_date_active, trunc(sysdate));
+        if l_n = 0 then
+            xxfnd_error_pkg.raise_error('XXFND_PURGE_NOT_ALLOWED');
         end if;
     end check_allowed;
 
@@ -104,7 +121,7 @@ create or replace package body xxfnd_purge_pkg as
                     apex_workflow.terminate(p_instance_id => w.workflow_id);
                     apex_session.delete_session;
                 exception when others then
-                    begin apex_session.delete_session; exception when others then null; end;
+                    end_session;
                     dbms_output.put_line('workflow ' || w.workflow_id || ': ' || sqlerrm);
                 end;
             end loop;
@@ -118,7 +135,7 @@ create or replace package body xxfnd_purge_pkg as
                     apex_human_task.cancel_task(p_task_id => t.task_id);
                     apex_session.delete_session;
                 exception when others then
-                    begin apex_session.delete_session; exception when others then null; end;
+                    end_session;
                     dbms_output.put_line('task ' || t.task_id || ': ' || sqlerrm);
                 end;
             end loop;

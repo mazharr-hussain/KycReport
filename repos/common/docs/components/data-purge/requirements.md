@@ -11,4 +11,5 @@ Functional requirements of the component. Source of truth: this file (changed in
 * **How it works:** only the database user ADMIN may call it, with the text `DELETE ALL <APPLICATION CODE> DATA`. A dry run (default) shows the rows per step and rolls back; a real run commits.
 * **How it's built:** *Custom:* `XXFND_PURGE_PKG`. No screen, no table.
 
-- **Not yet:** the "Allow data purge" setting, message-catalogue texts and synonym use are added after the manual tests (agreed with the user).
+- **Guards:** only the database user ADMIN; the confirm text; and the setting **Allow data purge** (Lookups, type Data Tools Settings), which is **off** until an administrator enables it. Messages come from the message catalogue.
+- **Not yet:** the Data Tools page that runs it from the COMMON app (#333).
