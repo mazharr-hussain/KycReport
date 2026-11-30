@@ -248,6 +248,9 @@ begin
       from table(xxcmp_request_pkg.history_rows(l_req2));
     select listagg(rule_name || '/p' || priority || '/' || enabled_flag, ', ') within group (order by rule_name) into l_rules_txt
       from xxfnd_approval_rules where approval_type_code = 'KYC_REQUEST';
+    select l_rules_txt || ' txns ' || count(*) || ' status ' || max(request_status) into l_rules_txt
+      from xxfnd_approval_txns t, xxcmp_requests q
+     where t.approval_type_code = 'KYC_REQUEST' and t.txn_id = to_char(l_req2) and q.request_id = l_req2;
     ok('before submit: the expected path lists both steps [' || l_steps_txt || '] rules [' || l_rules_txt || ']',
        history_has(l_req2, p_step => 'Compliance check') and history_has(l_req2, p_step => 'Finance sign-off'));
     -- release 90: PATH_FOR / START_PATH are private to XXCMP_REQUEST_PKG (SUBMIT starts the path); the test starts the
