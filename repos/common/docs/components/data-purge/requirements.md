@@ -12,4 +12,4 @@ Functional requirements of the component. Source of truth: this file (changed in
 * **How it's built:** *Custom:* `XXFND_PURGE_PKG`. No screen, no table.
 
 - **Guards:** only the database user ADMIN; the confirm text; and the setting **Allow data purge** (Lookups, type Data Tools Settings), which is **off** until an administrator enables it. Messages come from the message catalogue.
-- **Not yet:** the Data Tools page that runs it from the COMMON app (#333).
+- **Authorised run (COMMON 139, #333):** besides the database user ADMIN, the purge accepts a run authorised by the Data Tools page (page 178, privilege Data Tools - Manage), which queues the run and runs it in a job. The confirmation text and the setting Allow data purge still apply.
