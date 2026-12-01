@@ -117,3 +117,4 @@ set define off
 @@1150-package-body-xxcmp_purge_pkg.pkb
 @@1160-package-spec-xxcmp_test_data_pkg.pks
 @@1170-package-body-xxcmp_test_data_pkg.pkb
+@@1180-20-data-tools-02-xxfnd_data_tool_pkg-register_tool.sql

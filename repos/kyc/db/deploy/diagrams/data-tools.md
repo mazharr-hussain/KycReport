@@ -20,6 +20,7 @@ graph LR
     xxcmp_purge_pkg --> xxcmp_rfis
     xxcmp_purge_pkg --> xxcmp_screenings
     xxcmp_purge_pkg --> xxcmp_ubo_determinations
+    xxcmp_purge_pkg --> xxfnd_purge_pkg
     xxcmp_test_data_pkg --> xxcmp_answer_options
     xxcmp_test_data_pkg --> xxcmp_case_pkg
     xxcmp_test_data_pkg --> xxcmp_cases
@@ -28,6 +29,7 @@ graph LR
     xxcmp_test_data_pkg --> xxcmp_request_pkg
     xxcmp_test_data_pkg --> xxcmp_requests
     xxcmp_test_data_pkg --> xxcmp_screenings
+    xxcmp_test_data_pkg --> xxfnd_data_tool_pkg
     xxcmp_test_data_pkg --> xxfnd_error_pkg
     xxcmp_test_data_pkg --> xxfnd_user_roles_v
     xxcmp_test_data_pkg --> xxfnd_vpd_pkg

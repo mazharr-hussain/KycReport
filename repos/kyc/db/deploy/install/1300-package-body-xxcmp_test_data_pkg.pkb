@@ -408,7 +408,8 @@ create or replace package body xxcmp_test_data_pkg as
             return l;
         end pick;
     begin
-        if sys_context('USERENV', 'SESSION_USER') <> 'ADMIN' then
+        -- the database user ADMIN, or a run authorised by COMMON's Data Tools page (release 114, #341)
+        if sys_context('USERENV', 'SESSION_USER') <> 'ADMIN' and xxfnd_data_tool_pkg.authorised_run_yn <> 'Y' then
             xxfnd_error_pkg.raise_error('XXCMP_TEST_ADMIN_ONLY');
         end if;
         if p_confirm is null or p_confirm <> 'CREATE SAMPLE KYC DATA' then
