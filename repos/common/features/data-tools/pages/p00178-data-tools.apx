@@ -547,9 +547,6 @@ page 178 (
             templateOptions: #DEFAULT#
             height: 20
         }
-        settings {
-            sendOnPageSubmit: false
-        }
         readOnly {
             type: always
         }
