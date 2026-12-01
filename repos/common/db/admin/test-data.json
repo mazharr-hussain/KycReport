@@ -99,6 +99,8 @@
     {"table": "XXFND_SERVERS", "component": "integrations", "rows": [{"server_code": "TD_REST_SRV", "server_name": "Test REST server", "server_type": "REST", "base_url": "https://api.example.com", "enabled_flag": "Y"}]},
     {"table": "XXFND_NOTIFICATION_TEMPLATES", "component": "notifications", "rows": [{"template_code": "TD_TASK_ASSIGNED", "application_code": "TDAPP", "subject": "Case assigned to you", "message_text": "A case is waiting for you.", "body_html": "<p>A case is waiting for you.</p>", "enabled_flag": "Y"}]},
     {"table": "XXFND_RETENTION_POLICIES", "component": "retention", "rows": [{"retention_policy_id": 900001, "table_name": "TD_CASES", "jurisdiction": "AE", "retention_years": 7, "action_at_expiry": "ARCHIVE", "enabled_flag": "Y"}]},
+    {"table": "XXFND_DATA_TOOLS", "component": "data-tools", "rows": [{"tool_id": 900001, "application_code": "TDAPP", "tool_code": "TD_TOOL", "tool_name": "Test data tool", "description": "A test tool", "call_block": "begin null; end;", "confirm_text": "RUN TD TOOL", "dry_run_supported": "Y", "enabled_flag": "Y"}]},
+    {"table": "XXFND_DATA_TOOL_RUNS", "component": "data-tools", "rows": [{"run_id": 900001, "tool_id": 900001, "application_code": "TDAPP", "tool_code": "TD_TOOL", "tool_name": "Test data tool", "dry_run": "Y", "status": "SUCCEEDED", "requested_by": "TEST"}]},
     {"table": "XXFND_TASK_SETTINGS", "component": "workflow-setup", "rows": [{"task_definition": "TD_CASE_REVIEW", "due_days": 5, "reminder_days_before": 1, "notify_on_create_flag": "Y", "description": "Test task definition"}]}
   ]
 }
