@@ -486,7 +486,8 @@
    "kyc/features/data-tools/db/package_specs/xxcmp_purge_pkg.pks",
    "kyc/features/data-tools/db/package_bodies/xxcmp_purge_pkg.pkb",
    "kyc/features/data-tools/db/package_specs/xxcmp_test_data_pkg.pks",
-   "kyc/features/data-tools/db/package_bodies/xxcmp_test_data_pkg.pkb"
+   "kyc/features/data-tools/db/package_bodies/xxcmp_test_data_pkg.pkb",
+   "kyc/db/scripts/20-data-tools/02-xxfnd_data_tool_pkg-register_tool.sql"
   ]
  }
 ]
