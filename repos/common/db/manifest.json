@@ -1133,5 +1133,22 @@
   "units": [
    "common/db/scripts/41f-data-purge-setting/01-register-purge-setting-and-messages.sql"
   ]
+ },
+ {
+  "name": "41g Data tools",
+  "file": "41g-data-tools.sql",
+  "install_sequence": 259,
+  "upgrade_sequence": 259,
+  "apps": [
+   "COMMON"
+  ],
+  "source_index": 117,
+  "units": [
+   "common/features/data-tools/db/tables/xxfnd_data_tools.sql",
+   "common/features/data-tools/db/tables/xxfnd_data_tool_runs.sql",
+   "common/features/data-tools/db/package_specs/xxfnd_data_tool_pkg.pks",
+   "common/features/data-tools/db/package_bodies/xxfnd_data_tool_pkg.pkb",
+   "common/db/scripts/41g-data-tools/01-register-data-tools-feature.sql"
+  ]
  }
 ]

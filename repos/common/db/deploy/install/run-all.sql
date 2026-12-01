@@ -295,5 +295,10 @@ set define off
 @@2930-package-spec-xxfnd_purge_pkg.pks
 @@2940-package-body-xxfnd_purge_pkg.pkb
 @@2950-41f-data-purge-setting-01-register-purge-setting-and-messages.sql
-@@2960-99-share-with-applications-last-01-xxfnd_share_pkg-grant_to_applications.sql
-@@2970-99z-hr-old-names-drop-01-drop_object-xxfnd_employees.sql
+@@2960-table-xxfnd_data_tools.sql
+@@2970-table-xxfnd_data_tool_runs.sql
+@@2980-package-spec-xxfnd_data_tool_pkg.pks
+@@2990-package-body-xxfnd_data_tool_pkg.pkb
+@@3000-41g-data-tools-01-register-data-tools-feature.sql
+@@3010-99-share-with-applications-last-01-xxfnd_share_pkg-grant_to_applications.sql
+@@3020-99z-hr-old-names-drop-01-drop_object-xxfnd_employees.sql

@@ -20,10 +20,16 @@ create or replace package body xxfnd_purge_pkg as
     end end_session;
 
     procedure check_allowed(p_application_code in varchar2, p_confirm in varchar2) is
-        l_n pls_integer;
+        l_n    pls_integer;
+        l_auth varchar2(1);
     begin
+        -- the database user ADMIN, or a run authorised by the Data Tools page (release 139; asked dynamically: that package
+        -- is installed after this one)
         if sys_context('USERENV', 'SESSION_USER') <> 'ADMIN' then
-            xxfnd_error_pkg.raise_error('XXFND_PURGE_ADMIN_ONLY');
+            execute immediate 'begin :r := xxfnd_data_tool_pkg.authorised_run_yn; end;' using out l_auth;
+            if l_auth <> 'Y' then
+                xxfnd_error_pkg.raise_error('XXFND_PURGE_ADMIN_ONLY');
+            end if;
         end if;
         if p_confirm is null or p_confirm <> 'DELETE ALL ' || upper(p_application_code) || ' DATA' then
             xxfnd_error_pkg.raise_error('XXFND_PURGE_CONFIRM', apex_t_varchar2('DELETE ALL ' || upper(p_application_code) || ' DATA'));

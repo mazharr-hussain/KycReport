@@ -282,6 +282,24 @@
    "file": "common/features/data-security/db/tables/xxfnd_data_security_rules.sql",
    "type": "table"
   },
+  "xxfnd_data_tool_pkg": {
+   "application": "COMMON",
+   "feature": "data-tools",
+   "file": "common/features/data-tools/db/package_specs/xxfnd_data_tool_pkg.pks",
+   "type": "package spec"
+  },
+  "xxfnd_data_tool_runs": {
+   "application": "COMMON",
+   "feature": "data-tools",
+   "file": "common/features/data-tools/db/tables/xxfnd_data_tool_runs.sql",
+   "type": "table"
+  },
+  "xxfnd_data_tools": {
+   "application": "COMMON",
+   "feature": "data-tools",
+   "file": "common/features/data-tools/db/tables/xxfnd_data_tools.sql",
+   "type": "table"
+  },
   "xxfnd_ddl_pkg": {
    "application": "COMMON",
    "feature": "framework",
@@ -964,6 +982,7 @@
    "xxfnd_approval_rule_pkg",
    "xxfnd_attach_pkg",
    "xxfnd_data_model_pkg",
+   "xxfnd_data_tool_pkg",
    "xxfnd_dff_pkg",
    "xxfnd_integration_pkg",
    "xxfnd_lookup_pkg",
@@ -991,6 +1010,7 @@
    "apex:COMMON:pages/p00170-platform-activity.apx",
    "apex:COMMON:pages/p00171-feedback.apx",
    "apex:COMMON:pages/p00173-give-feedback.apx",
+   "apex:COMMON:pages/p00178-data-tools.apx",
    "apex:COMMON:pages/p00181-data-security-rule.apx",
    "apex:COMMON:pages/p00182-privileges.apx",
    "apex:COMMON:pages/p10020-optional-features.apx",
@@ -1290,6 +1310,20 @@
    "xxfnd_share_pkg",
    "xxfnd_vpd_pkg"
   ],
+  "xxfnd_data_tool_pkg": [
+   "apex:COMMON:pages/p00178-data-tools.apx",
+   "xxfnd_purge_pkg"
+  ],
+  "xxfnd_data_tool_runs": [
+   "apex:COMMON:pages/p00178-data-tools.apx",
+   "xxfnd_data_tool_pkg"
+  ],
+  "xxfnd_data_tools": [
+   "apex:COMMON:pages/p00178-data-tools.apx",
+   "xxfnd_data_tool_pkg",
+   "xxfnd_data_tool_runs",
+   "xxfnd_purge_pkg"
+  ],
   "xxfnd_ddl_pkg": [
    "xxcmp_answer_options",
    "xxcmp_approval_matrix",
@@ -1333,6 +1367,8 @@
    "xxfnd_data_dimensions",
    "xxfnd_data_objects",
    "xxfnd_data_rule_assignments",
+   "xxfnd_data_tool_runs",
+   "xxfnd_data_tools",
    "xxfnd_df_contexts",
    "xxfnd_df_flexfields",
    "xxfnd_df_segments",
@@ -1504,6 +1540,7 @@
    "xxfnd_approval_rule_pkg",
    "xxfnd_attach_pkg",
    "xxfnd_data_model_pkg",
+   "xxfnd_data_tool_pkg",
    "xxfnd_dff_pkg",
    "xxfnd_lookup_pkg",
    "xxfnd_notify_pkg",
@@ -1629,6 +1666,7 @@
    "xxcmp_case_pkg",
    "xxcmp_risk_pkg",
    "xxfnd_application_pkg",
+   "xxfnd_data_tool_pkg",
    "xxfnd_lookup_pkg",
    "xxfnd_lookup_values_lvl",
    "xxfnd_lookup_values_vl",
@@ -1757,6 +1795,7 @@
    "xxfnd_app_setting_pkg",
    "xxfnd_application_pkg",
    "xxfnd_data_model_pkg",
+   "xxfnd_data_tool_pkg",
    "xxfnd_integration_pkg",
    "xxfnd_notify_pkg",
    "xxfnd_rfi_pkg",
@@ -1883,6 +1922,8 @@
    "xxfnd_app_menu_entries",
    "xxfnd_application_functions",
    "xxfnd_contact_sources",
+   "xxfnd_data_tool_runs",
+   "xxfnd_data_tools",
    "xxfnd_page_opens",
    "xxfnd_share_pkg"
   ],
@@ -2073,6 +2114,7 @@
    "xxfnd_attached_documents_v",
    "xxfnd_audit_pkg",
    "xxfnd_data_model_pkg",
+   "xxfnd_data_tool_pkg",
    "xxfnd_df_contexts_protect",
    "xxfnd_df_contexts_vl",
    "xxfnd_dff_pkg",
@@ -2587,6 +2629,12 @@
   "apex:COMMON:pages/p00177-data-model-diagram.apx": [
    "xxfnd_data_model_pkg"
   ],
+  "apex:COMMON:pages/p00178-data-tools.apx": [
+   "xxfnd_applications",
+   "xxfnd_data_tool_pkg",
+   "xxfnd_data_tool_runs",
+   "xxfnd_data_tools"
+  ],
   "apex:COMMON:pages/p00180-data-security.apx": [
    "xxfnd_data_dimensions",
    "xxfnd_data_objects",
@@ -3080,6 +3128,25 @@
    "xxfnd_roles",
    "xxfnd_vpd_pkg"
   ],
+  "xxfnd_data_tool_pkg": [],
+  "xxfnd_data_tool_pkg (body)": [
+   "xxfnd_application_pkg",
+   "xxfnd_data_tool_runs",
+   "xxfnd_data_tools",
+   "xxfnd_error_pkg",
+   "xxfnd_lookup_values",
+   "xxfnd_privilege_pkg",
+   "xxfnd_util_pkg"
+  ],
+  "xxfnd_data_tool_runs": [
+   "xxfnd_data_tools",
+   "xxfnd_ddl_pkg",
+   "xxfnd_schema_pkg"
+  ],
+  "xxfnd_data_tools": [
+   "xxfnd_ddl_pkg",
+   "xxfnd_schema_pkg"
+  ],
   "xxfnd_ddl_pkg": [],
   "xxfnd_ddl_pkg (body)": [
    "xxfnd_dropped_objects",
@@ -3372,6 +3439,8 @@
    "xxfnd_attached_documents",
    "xxfnd_audit_log",
    "xxfnd_communications",
+   "xxfnd_data_tool_pkg",
+   "xxfnd_data_tools",
    "xxfnd_document_categories",
    "xxfnd_document_files",
    "xxfnd_documents",
