@@ -47,7 +47,7 @@ breadcrumb breadcrumb (
     )
 
     entry party (
-        name: Party
+        name: Business Counterparty Details
         pageNumber: 21
         execution {
             sequence: 30
@@ -365,7 +365,7 @@ breadcrumb breadcrumb (
     )
 
     entry party-details (
-        name: Party Details
+        name: Business Counterparty Details
         pageNumber: 25
         execution {
             sequence: 31
