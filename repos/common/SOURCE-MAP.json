@@ -1652,5 +1652,21 @@
    "to": 3572,
    "whole": true
   }
+ ],
+ "apex/src/database/xxfusion/apex_apps/f135/pages/p00049-add-documents.apx": [
+  {
+   "from": 0,
+   "target": "common/features/documents/pages/p00049-add-documents.apx",
+   "to": 8871,
+   "whole": true
+  }
+ ],
+ "apex/tests/r140_add_files_test.sql": [
+  {
+   "from": 0,
+   "target": "common/tests/r140_add_files_test.sql",
+   "to": 1241,
+   "whole": true
+  }
  ]
 }
