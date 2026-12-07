@@ -51,3 +51,9 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 - **Approval task (206):** Reject, Request for Information and Assign each open a dialog. Assign asks for the contributor. Request for Information and Reject also ask what the requester must provide (required): Additional Documents, Clarification or Update information. Defaults: Request for Information = Additional Documents; Reject = Update to Information Request.
 - **Reject:** the request is Rejected and goes back to the requester; the chosen type is kept with the request (`INFO_REQUEST_TYPE`).
 - **Requester's Actions column (200):** shows the type for Awaiting Information and for Rejected requests (no case): Additional Documents Requested opens the review step at the documents region; Additional Clarification Requested opens the respond region (Awaiting Information) or the request (Rejected, which has no respond box); Update to Information Request opens the request like Edit.
+
+## Change - Documents inline, checklist, after Submit (KYC 116, #346, #356, #360)
+
+- Add Document opens COMMON's Add Documents dialog over the same page: one category, one or several files; the page does not change and the document list refreshes.
+- The requester sees the Document Checklist (mandatory documents, Present or Missing) on the create and edit steps.
+- After Submit and after Respond the user goes to the KYC Requests list with a message.
