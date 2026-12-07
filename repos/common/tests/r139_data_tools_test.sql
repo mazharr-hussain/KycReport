@@ -42,7 +42,7 @@ begin
     xxfnd_data_tool_pkg.execute_run(l_run);
     select status, output into l_status, l_out from xxfnd_data_tool_runs where run_id = l_run;
     ok('a queued run is executed: ' || l_status, l_status = 'SUCCEEDED');
-    ok('its output is kept and the run was authorised: ' || trim(l_out), instr(l_out, 'hello ''A, B'' ''Y'' Y') > 0 or instr(l_out, 'hello ''A, B''') > 0);
+    ok('its output is kept and the run was authorised: ' || trim(l_out), instr(l_out, 'hello A, B Y Y') > 0   -- the options, the dry run flag and the authorisation flag, as the tool wrote them to the run log);
     ok('the authorisation ends with the run', xxfnd_data_tool_pkg.authorised_run_yn = 'N');
     begin
         xxfnd_data_tool_pkg.execute_run(l_run);
