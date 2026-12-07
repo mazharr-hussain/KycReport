@@ -71,7 +71,7 @@ jobs:
     permissions:
       actions: write         # re-run the pipeline run
       issues: write          # the label and the reaction
-      pull-requests: read
+      pull-requests: write   # the label of the PR (a PR's labels need this, not only issues: write)
     steps:
       - name: Set the start point and re-run the PR's last pipeline run
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
