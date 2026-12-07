@@ -94,7 +94,17 @@ mark_dirty() {   # before a deploy changes the database: the record no longer cl
     all)  ci_exec CI "merge into ${XT}_deployed t using (select '$APP_CODE' app_code from dual) s on (t.app_code = s.app_code)" \
             " when matched then update set fingerprint = '-', db_fingerprint = '-', struct_fingerprint = '-', app_fingerprint = '-', verified = 'DIRTY'" \
             " when not matched then insert (app_code, fingerprint, verified) values ('$APP_CODE', '-', 'DIRTY');" \
-            "delete from ${XT}_deployed_code;" "delete from ${XT}_passed;" "commit;" ;;
+            "delete from ${XT}_deployed_code;" "delete from ${XT}_passed;" "commit;"
+          # COMMON's fresh install also removes what the other applications registered in COMMON (roles, entities, tools ...):
+          # their records no longer describe the database, so they are marked DIRTY and the next run of each deploys it in full
+          if [ "$APP_CODE" = COMMON ]; then
+            ci_exec CI "begin" \
+              "  for t in (select table_name from user_tables where table_name like 'XXCI\_%\_DEPLOYED' escape '\' and table_name <> 'XXCI_DEPLOYED') loop" \
+              "    execute immediate 'update ' || t.table_name || ' set fingerprint = ''-'', db_fingerprint = ''-'', struct_fingerprint = ''-'', app_fingerprint = ''-'', verified = ''DIRTY''';" \
+              "  end loop;" \
+              "  commit;" \
+              "end;" "/"
+          fi ;;
     keep-fresh)   # 6.0b: the fresh install's pass (job 5) stays - a restart from job 6 may skip job 5
           ci_exec CI "update ${XT}_deployed set fingerprint = '-', db_fingerprint = '-', struct_fingerprint = '-', app_fingerprint = '-', verified = 'DIRTY' where app_code = '$APP_CODE';" \
             "delete from ${XT}_deployed_code;" "delete from ${XT}_passed where check_name <> 'fresh';" "commit;" ;;
