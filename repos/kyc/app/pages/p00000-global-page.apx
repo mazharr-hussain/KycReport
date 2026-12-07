@@ -41,7 +41,7 @@ page 0 (
 
 
     region party-form (
-        name: Party Details
+        name: Business Counterparty Details
         type: staticContent
         layout {
             sequence: 20
@@ -879,7 +879,7 @@ page 0 (
     )
 
     region party-summary (
-        name: Party
+        name: Business Counterparty Details
         type: appTemplateComponent/fieldGrid
         source {
             location: localDatabase

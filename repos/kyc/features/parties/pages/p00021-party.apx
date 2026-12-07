@@ -1,7 +1,7 @@
 page 21 (
-    name: Party
+    name: Business Counterparty Details
     alias: PARTY
-    title: Party
+    title: Business Counterparty Details
     pageGroup: @parties
     appearance {
         pageTemplate: @/standard
@@ -20,7 +20,7 @@ page 21 (
     }
 
     region breadcrumb (
-        name: Party
+        name: Business Counterparty Details
         type: breadcrumb
         source {
             breadcrumb: @breadcrumb

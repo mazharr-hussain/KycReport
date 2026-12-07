@@ -15,4 +15,4 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 
 ## KYC 110 - business review labels (I-120)
 - **Tiles:** Total Department Requests, Department Requests Awaiting Information, Open Department Requests, Closed Department Requests, My Requests (Total), My Requests Awaiting Information, My Open Requests, My Closed Requests, Requests Awaiting My Approval; Information requested from me is unchanged.
-- **Button and region:** Create KYC Report Request; the My Tasks region is My Pending Tasks.
+- **Button and region:** Create KYC Report Request; the My Tasks region is My Pending Tasks. Columns: KYC Process Reference, Action, Description (last comment on the request), Due, Waiting since.
