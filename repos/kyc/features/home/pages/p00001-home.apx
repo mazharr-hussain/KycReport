@@ -249,7 +249,8 @@ page 1 (
                        case when t.due_on < systimestamp then 'danger'
                             when t.due_on < systimestamp + 2 then 'warning' end as due_tone,
                        cast(t.created_on as date) as waiting_since,
-                       t.due_on as sort_due
+                       t.due_on as sort_due,
+                       case when t.task_def_static_id not like 'CASE%' and validate_conversion(t.detail_pk as number) = 1 then xxcmp_request_pkg.last_action_comment(to_number(t.detail_pk)) end as description
                   from table ( apex_human_task.get_tasks (
                                    p_context        => 'MY_TASKS',
                                    p_application_id => :APP_ID ) ) t
@@ -264,7 +265,8 @@ page 1 (
                        case when t.due_on < systimestamp then 'danger'
                             when t.due_on < systimestamp + 2 then 'warning' end,
                        cast(t.last_updated_on as date),
-                       t.due_on
+                       t.due_on,
+                       case when t.task_def_static_id not like 'CASE%' and validate_conversion(t.detail_pk as number) = 1 then xxcmp_request_pkg.last_action_comment(to_number(t.detail_pk)) end
                   from table ( apex_human_task.get_tasks (
                                    p_context        => 'INITIATED_BY_ME',
                                    p_application_id => :APP_ID ) ) t
@@ -281,7 +283,8 @@ page 1 (
                        case when t.due_on < systimestamp then 'danger'
                             when t.due_on < systimestamp + 2 then 'warning' end,
                        cast(t.created_on as date),
-                       t.due_on
+                       t.due_on,
+                       cast(null as varchar2(300))
                   from table ( apex_human_task.get_tasks (
                                    p_context        => 'MY_TASKS',
                                    p_application_id => xxfnd_workflow_pkg.common_application_id ) ) t
@@ -334,7 +337,7 @@ page 1 (
         column SUBJECT (
             type: plainText
             heading {
-                heading: Task
+                heading: KYC Process Reference
             }
             layout {
                 sequence: 20
@@ -350,7 +353,7 @@ page 1 (
         column TYPE_LABEL (
             type: plainText
             heading {
-                heading: Type
+                heading: Action
             }
             layout {
                 sequence: 30
@@ -410,6 +413,16 @@ page 1 (
             type: hidden
             layout {
                 sequence: 80
+            }
+        )
+
+        column DESCRIPTION (
+            type: plainText
+            heading {
+                heading: Description
+            }
+            layout {
+                sequence: 35
             }
         )
 

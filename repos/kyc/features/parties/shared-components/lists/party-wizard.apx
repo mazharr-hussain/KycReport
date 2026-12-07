@@ -15,7 +15,7 @@ list party-wizard (
     )
 
     entry step-2 (
-        label: Party Details
+        label: Business Counterparty Details
         layout {
             sequence: 20
         }
