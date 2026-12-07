@@ -637,6 +637,8 @@ page 203 (
             plsqlCode:
                 ```plsql
                 xxcmp_request_pkg.submit(:P203_REQUEST_ID);
+                -- release 116 (#360): the user goes to the KYC Requests list with this message
+                apex_application.g_print_success_message := apex_escape.html(xxcmp_request_pkg.submit_message(to_number(:P203_REQUEST_ID)));
                 ```
         }
         execution {
@@ -652,18 +654,14 @@ page 203 (
     )
 
     branch (
-        name: To the request
+        name: To the KYC Requests list
         execution {
             sequence: 10
         }
         behavior {
             target: {
-                page: 205
-                items: {
-                    P205_REQUEST_ID: &P203_REQUEST_ID.
-                    P205_SUBMITTED: Y
-                }
-                clearCache: 205
+                page: 200
+                clearCache: 200
             }
         }
         serverSideCondition {
@@ -672,17 +670,14 @@ page 203 (
     )
 
     branch (
-        name: To the request (answer sent)
+        name: To the KYC Requests list (answer sent)
         execution {
             sequence: 15
         }
         behavior {
             target: {
-                page: 205
-                items: {
-                    P205_REQUEST_ID: &P203_REQUEST_ID.
-                }
-                clearCache: 205
+                page: 200
+                clearCache: 200
             }
         }
         serverSideCondition {

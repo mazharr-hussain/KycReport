@@ -294,3 +294,15 @@ window.kycQuestionnaire = (function ($) {
         });
     });
 })(apex.jQuery);
+
+/* Release 116 (#346): Add Document opens COMMON's Add Documents page (49) as a dialog over the same page; the
+   Request Documents region refreshes when it closes (dynamic action on apexafterclosedialog). */
+(function ($) {
+    $(document).on("click", "#REQUEST_ATTACHMENTS_ADD", function (e) {
+        var url = apex.item("P0_ADD_DOCS_URL").getValue();
+        e.preventDefault();
+        if (!url) { return; }
+        apex.navigation.dialog(url, { title: "Add Documents", height: "auto", width: "560", modal: true, resizable: true },
+                               "t-Dialog-page--standard", $("#request_attachments"));
+    });
+})(apex.jQuery);

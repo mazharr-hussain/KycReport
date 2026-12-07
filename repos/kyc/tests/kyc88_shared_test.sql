@@ -87,9 +87,13 @@ begin
     ok('page 100 (Administration) shows a list region (the Administration list)',
        cnt('select count(*) from apex_application_page_regions where application_id = ' || l_app
            || q'[ and page_id = 100 and lower(source_type) like '%list%']') >= 1);
-    ok('the add-document buttons open COMMON''s Attachments page 47 for the KYC record (3)',
+    ok('the party add-document buttons open COMMON''s Attachments page 47 for the KYC record (2)',
        cnt('select count(*) from apex_application_page_buttons where application_id = ' || l_app
-           || q'[ and redirect_url like 'f?p=COMMON:47:%' and redirect_url like '%P47_APP_ALIAS%']') = 3);
+           || q'[ and redirect_url like 'f?p=COMMON:47:%' and redirect_url like '%P47_APP_ALIAS%']') = 2);
+    -- release 116 (#346): the request's Add Document opens COMMON's Add Documents dialog (page 49) over the same page
+    ok('the request add-document button opens COMMON''s Add Documents page 49 (URL in P0_ADD_DOCS_URL)',
+       cnt('select count(*) from apex_application_page_items where application_id = ' || l_app
+           || q'[ and item_name = 'P0_ADD_DOCS_URL' and lower(item_source) like '%p_page => 49%']') = 1);
 
     -- lists
     ok('one Administration list instead of four; no Activity Reports list',

@@ -88,6 +88,54 @@ page 0 (
         }
     )
 
+    region add-documents-link (
+        name: Add Documents Link
+        type: staticContent
+        layout {
+            sequence: 42
+            slot: BODY
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: add-documents-link
+        }
+        comments {
+            comments: Release 116 (#346): holds the URL of COMMON's Add Documents dialog (P0_ADD_DOCS_URL); shows nothing.
+        }
+        serverSideCondition {
+            type: expression
+            language: plsql
+            plsqlExpression:
+                ```plsql
+                :APP_PAGE_ID in (201, 202, 203, 204) and :P0_REQUEST_ID is not null
+                ```
+        }
+    )
+
+    pageItem P0_ADD_DOCS_URL (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @add-documents-link
+            slot: regionBody
+        }
+        source {
+            type: expression
+            language: plsql
+            plsqlExpression:
+                ```plsql
+                case when :P0_REQUEST_ID is not null then
+                    apex_page.get_url(p_application => 'COMMON', p_page => 49, p_clear_cache => '49',
+                                      p_items  => 'P49_APP_ALIAS,P49_SOURCE_PAGE,P49_SOURCE_REGION,P49_ENTITY_NAME,P49_PK1_VALUE',
+                                      p_values => :APP_ALIAS || ',203,request_attachments,XXCMP_REQUESTS,' || :P0_REQUEST_ID) end
+                ```
+            used: always
+        }
+    )
+
     pageItem P0_PARTY_READ_ONLY (
         type: hidden
         layout {
@@ -2641,7 +2689,8 @@ page 0 (
             language: plsql
             plsqlExpression:
                 ```plsql
-                :APP_PAGE_ID in (205, 206) and :P0_REQUEST_ID is not null and xxfnd_privilege_pkg.has_privilege('CASES', 'VIEW')
+                :P0_REQUEST_ID is not null and (:APP_PAGE_ID in (201, 202, 203, 204)   -- release 116 (#356): the requester sees what to attach
+                  or (:APP_PAGE_ID in (205, 206) and xxfnd_privilege_pkg.has_privilege('CASES', 'VIEW')))
                 ```
         }
 
@@ -3063,20 +3112,10 @@ page 0 (
             icon: fa-paperclip
         }
         behavior {
-            action: redirectOtherApp
-            target: {
-                app: COMMON
-                page: 47
-                items: {
-                    P47_APP_ALIAS: &APP_ALIAS.
-                    P47_SOURCE_PAGE: 203
-                    P47_SOURCE_REGION: request_attachments
-                    P47_ENTITY_NAME: XXCMP_REQUESTS
-                    P47_PK1_VALUE: &P0_REQUEST_ID.
-                }
-                clearCache: 47
-            }
-            warnOnUnsavedChanges: doNotCheck
+            action: definedByDynamicAction
+        }
+        comments {
+            comments: Release 116 (#346): opens COMMON page 49 Add Documents as a dialog over this page (kyc-app.js, URL in P0_ADD_DOCS_URL); the Request Documents region refreshes when it closes.
         }
         serverSideCondition {
             type: expression
