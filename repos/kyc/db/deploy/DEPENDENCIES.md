@@ -204,7 +204,7 @@ table - feature `parties` - `kyc/features/parties/db/tables/xxcmp_party_relation
 ## xxcmp_purge_pkg
 package spec - feature `data-tools` - `kyc/features/data-tools/db/package_specs/xxcmp_purge_pkg.pks`
 
-- **Uses (body)**: xxcmp_alerts, xxcmp_case_decisions, xxcmp_case_funds, xxcmp_case_notes, xxcmp_case_risk_scores, xxcmp_cases, xxcmp_doc_verifications, xxcmp_fiu_reports, xxcmp_parties, xxcmp_party_contacts, xxcmp_party_id_verifications, xxcmp_party_registry_checks, xxcmp_party_relationships, xxcmp_request_answers, xxcmp_requests, xxcmp_rfis, xxcmp_screenings, xxcmp_ubo_determinations, xxfnd_purge_pkg [COMMON]
+- **Uses (body)**: xxcmp_alerts, xxcmp_case_decisions, xxcmp_case_funds, xxcmp_case_notes, xxcmp_case_risk_scores, xxcmp_cases, xxcmp_doc_verifications, xxcmp_fiu_reports, xxcmp_parties, xxcmp_party_contacts, xxcmp_party_id_verifications, xxcmp_party_registry_checks, xxcmp_party_relationships, xxcmp_request_answers, xxcmp_requests, xxcmp_rfis, xxcmp_screenings, xxcmp_ubo_determinations, xxfnd_purge_pkg [COMMON], xxfnd_util_pkg [COMMON]
 
 ## xxcmp_questionnaires
 table - feature `kyc-rules` - `kyc/features/kyc-rules/db/tables/xxcmp_questionnaires.sql`
@@ -313,7 +313,7 @@ table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_screenings.sql`
 ## xxcmp_test_data_pkg
 package spec - feature `data-tools` - `kyc/features/data-tools/db/package_specs/xxcmp_test_data_pkg.pks`
 
-- **Uses (body)**: xxcmp_answer_options, xxcmp_case_pkg, xxcmp_cases, xxcmp_questions, xxcmp_request_answers, xxcmp_request_pkg, xxcmp_requests, xxcmp_screenings, xxfnd_data_tool_pkg [COMMON], xxfnd_error_pkg [COMMON], xxfnd_user_roles_v [COMMON], xxfnd_vpd_pkg [COMMON], xxhr_organizations [COMMON]
+- **Uses (body)**: xxcmp_answer_options, xxcmp_case_pkg, xxcmp_cases, xxcmp_questions, xxcmp_request_answers, xxcmp_request_pkg, xxcmp_requests, xxcmp_screenings, xxfnd_data_tool_pkg [COMMON], xxfnd_error_pkg [COMMON], xxfnd_user_roles_v [COMMON], xxfnd_util_pkg [COMMON], xxfnd_vpd_pkg [COMMON], xxhr_organizations [COMMON]
 
 ## xxcmp_ubo_determinations
 table - feature `cases` - `kyc/features/cases/db/tables/xxcmp_ubo_determinations.sql`

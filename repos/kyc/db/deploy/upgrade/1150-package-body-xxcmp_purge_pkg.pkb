@@ -7,7 +7,7 @@ create or replace package body xxcmp_purge_pkg as
 
     procedure say(p_label in varchar2, p_rows in number) is
     begin
-        dbms_output.put_line(rpad(p_label, 46) || p_rows);
+        xxfnd_util_pkg.log(rpad(p_label, 46) || p_rows);
         g_total := g_total + p_rows;
     end say;
 
@@ -17,7 +17,7 @@ create or replace package body xxcmp_purge_pkg as
     begin
         xxfnd_purge_pkg.check_allowed('KYC', p_confirm);     -- ADMIN only, exact confirmation text
         g_total := 0;
-        dbms_output.put_line('KYC data - ' || case when l_dry = 'N' then 'DELETE FOR REAL' else 'DRY RUN (rolled back)' end);
+        xxfnd_util_pkg.log('KYC data - ' || case when l_dry = 'N' then 'DELETE FOR REAL' else 'DRY RUN (rolled back)' end);
 
         delete from xxcmp_request_answers;          say('request answers', sql%rowcount);
         delete from xxcmp_doc_verifications;        say('case document verifications', sql%rowcount);
@@ -38,7 +38,7 @@ create or replace package body xxcmp_purge_pkg as
         delete from xxcmp_party_relationships;      say('party relationships', sql%rowcount);
         delete from xxcmp_party_contacts;           say('party contacts', sql%rowcount);
         delete from xxcmp_parties;                  say('parties', sql%rowcount);
-        dbms_output.put_line(rpad('KYC TABLES total rows', 46) || g_total);
+        xxfnd_util_pkg.log(rpad('KYC TABLES total rows', 46) || g_total);
 
         select max(application_id) into l_app from apex_applications where workspace = 'XXCUS' and upper(alias) = 'KYC';
         -- COMMON's side, in the same transaction: a dry run rolls back both

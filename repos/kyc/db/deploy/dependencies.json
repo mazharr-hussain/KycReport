@@ -1363,7 +1363,8 @@
    "xxcmp_rfis",
    "xxcmp_screenings",
    "xxcmp_ubo_determinations",
-   "xxfnd_purge_pkg"
+   "xxfnd_purge_pkg",
+   "xxfnd_util_pkg"
   ],
   "xxcmp_questionnaires": [
    "xxfnd_ddl_pkg"
@@ -1496,6 +1497,7 @@
    "xxfnd_data_tool_pkg",
    "xxfnd_error_pkg",
    "xxfnd_user_roles_v",
+   "xxfnd_util_pkg",
    "xxfnd_vpd_pkg",
    "xxhr_organizations"
   ],

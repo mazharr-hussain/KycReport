@@ -16,7 +16,7 @@ create or replace package body xxcmp_test_data_pkg as
     ----------------------------------------------------------------------------- helpers
     procedure say(p_text in varchar2) is
     begin
-        dbms_output.put_line(p_text);
+        xxfnd_util_pkg.log(p_text);
     end say;
 
     procedure session_as(p_user in varchar2) is
