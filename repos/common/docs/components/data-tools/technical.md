@@ -44,7 +44,7 @@ One screen and one set of guards (privilege, confirm text, the settings Allow da
 ## Dependencies
 
 - Uses: XXFND_APPLICATIONS, XXFND_APPLICATION_PKG, XXFND_DDL_PKG, XXFND_ERROR_PKG, XXFND_LOOKUP_VALUES, XXFND_PRIVILEGE_PKG, XXFND_SCHEMA_PKG, XXFND_UTIL_PKG
-- Used by objects: XXFND_PURGE_PKG
+- Used by objects: XXCMP_TEST_DATA_PKG, XXFND_PURGE_PKG
 - Used by COMMON pages / components: 178
 
 ## Test scripts

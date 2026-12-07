@@ -1174,6 +1174,7 @@
   "xxfnd_attach_pkg": [
    "apex:COMMON:pages/p00047-attachments.apx",
    "apex:COMMON:pages/p00048-document.apx",
+   "apex:COMMON:pages/p00049-add-documents.apx",
    "apex:COMMON:pages/p00131-document-entity.apx",
    "apex:COMMON:pages/p00137-storage-rule.apx",
    "xxcmp_party_pkg",
@@ -1312,6 +1313,7 @@
   ],
   "xxfnd_data_tool_pkg": [
    "apex:COMMON:pages/p00178-data-tools.apx",
+   "xxcmp_test_data_pkg",
    "xxfnd_purge_pkg"
   ],
   "xxfnd_data_tool_runs": [
@@ -1484,6 +1486,7 @@
   ],
   "xxfnd_document_categories_vl": [
    "apex:COMMON:pages/p00048-document.apx",
+   "apex:COMMON:pages/p00049-add-documents.apx",
    "apex:COMMON:pages/p00132-document-categories.apx",
    "apex:COMMON:shared-components/lovs.apx",
    "xxfnd_attached_documents_v"
@@ -1536,6 +1539,7 @@
    "xxcmp_case_pkg",
    "xxcmp_party_pkg",
    "xxcmp_request_pkg",
+   "xxcmp_test_data_pkg",
    "xxfnd_application_pkg",
    "xxfnd_approval_rule_pkg",
    "xxfnd_attach_pkg",
@@ -1815,6 +1819,9 @@
    "xxfnd_role_privileges",
    "xxfnd_share_pkg"
   ],
+  "xxfnd_purge_pkg": [
+   "xxcmp_purge_pkg"
+  ],
   "xxfnd_qa_row": [
    "xxfnd_qa_tab",
    "xxfnd_rfi_pkg",
@@ -2079,6 +2086,7 @@
    "apex:COMMON:shared-components/app-processes.apx",
    "apex:COMMON:shared-components/lists.apx",
    "xxcmp_case_pkg",
+   "xxcmp_test_data_pkg",
    "xxfnd_application_pkg",
    "xxfnd_approval_rule_pkg",
    "xxfnd_effective_access_v",
@@ -2157,6 +2165,7 @@
    "xxcmp_party_pkg",
    "xxcmp_request_pkg",
    "xxcmp_risk_pkg",
+   "xxcmp_test_data_pkg",
    "xxfnd_application_pkg",
    "xxfnd_approval_pkg",
    "xxfnd_approval_rule_pkg",
@@ -2238,6 +2247,7 @@
    "apex:COMMON:pages/p00184-data-access-values.apx",
    "apex:COMMON:pages/p00186-organizations.apx",
    "xxcmp_request_pkg",
+   "xxcmp_test_data_pkg",
    "xxfnd_application_pkg",
    "xxfnd_data_dimensions",
    "xxfnd_user_data_access_v",
@@ -2301,6 +2311,10 @@
   "apex:COMMON:pages/p00048-document.apx": [
    "xxfnd_attach_pkg",
    "xxfnd_attached_documents_v",
+   "xxfnd_document_categories_vl"
+  ],
+  "apex:COMMON:pages/p00049-add-documents.apx": [
+   "xxfnd_attach_pkg",
    "xxfnd_document_categories_vl"
   ],
   "apex:COMMON:pages/p00050-provide-information.apx": [

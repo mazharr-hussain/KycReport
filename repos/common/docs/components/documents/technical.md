@@ -20,6 +20,7 @@ Applications need no document screens of their own.
 
 - 47 Attachments (`pages/p00047-attachments.apx`)
 - 48 Document (`pages/p00048-document.apx`)
+- 49 Add Documents (`pages/p00049-add-documents.apx`)
 
 ### Standard APEX features used
 

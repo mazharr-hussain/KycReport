@@ -154,7 +154,7 @@ package spec - feature `attachments` - `common/features/attachments/db/package_s
 
 - **Uses**: xxfnd_storage_config
 - **Uses (body)**: xxfnd_app_storage_v, xxfnd_application_pkg, xxfnd_applications, xxfnd_attached_documents, xxfnd_attachment_blk_entities, xxfnd_attachment_blocks, xxfnd_attachment_functions, xxfnd_doc_category_usages, xxfnd_document_categories, xxfnd_document_entities, xxfnd_document_files, xxfnd_documents, xxfnd_entity_containers, xxfnd_error_pkg, xxfnd_integration_pkg, xxfnd_servers, xxfnd_storage_config, xxfnd_util_pkg, xxfnd_vpd_pkg
-- **Used by**: apex:COMMON:pages/p00047-attachments.apx, apex:COMMON:pages/p00048-document.apx, apex:COMMON:pages/p00131-document-entity.apx, apex:COMMON:pages/p00137-storage-rule.apx, xxcmp_party_pkg [KYC], xxcmp_request_pkg [KYC], xxfnd_application_pkg, xxfnd_notify_pkg
+- **Used by**: apex:COMMON:pages/p00047-attachments.apx, apex:COMMON:pages/p00048-document.apx, apex:COMMON:pages/p00049-add-documents.apx, apex:COMMON:pages/p00131-document-entity.apx, apex:COMMON:pages/p00137-storage-rule.apx, xxcmp_party_pkg [KYC], xxcmp_request_pkg [KYC], xxfnd_application_pkg, xxfnd_notify_pkg
 
 ## xxfnd_attached_documents
 table - feature `attachments` - `common/features/attachments/db/tables/xxfnd_attached_documents.sql`
@@ -283,7 +283,7 @@ table - feature `data-security` - `common/features/data-security/db/tables/xxfnd
 package spec - feature `data-tools` - `common/features/data-tools/db/package_specs/xxfnd_data_tool_pkg.pks`
 
 - **Uses (body)**: xxfnd_application_pkg, xxfnd_data_tool_runs, xxfnd_data_tools, xxfnd_error_pkg, xxfnd_lookup_values, xxfnd_privilege_pkg, xxfnd_util_pkg
-- **Used by**: apex:COMMON:pages/p00178-data-tools.apx, xxfnd_purge_pkg
+- **Used by**: apex:COMMON:pages/p00178-data-tools.apx, xxcmp_test_data_pkg [KYC], xxfnd_purge_pkg
 
 ## xxfnd_data_tool_runs
 table - feature `data-tools` - `common/features/data-tools/db/tables/xxfnd_data_tool_runs.sql`
@@ -377,7 +377,7 @@ table - feature `attachments` - `common/features/attachments/db/tables/xxfnd_doc
 view - feature `attachments` - `common/features/attachments/db/views/xxfnd_document_categories_vl.sql`
 
 - **Uses**: xxfnd_document_categories, xxfnd_util_pkg
-- **Used by**: apex:COMMON:pages/p00048-document.apx, apex:COMMON:pages/p00132-document-categories.apx, apex:COMMON:shared-components/lovs.apx, xxfnd_attached_documents_v
+- **Used by**: apex:COMMON:pages/p00048-document.apx, apex:COMMON:pages/p00049-add-documents.apx, apex:COMMON:pages/p00132-document-categories.apx, apex:COMMON:shared-components/lovs.apx, xxfnd_attached_documents_v
 
 ## xxfnd_document_entities
 table - feature `attachments` - `common/features/attachments/db/tables/xxfnd_document_entities.sql`
@@ -435,7 +435,7 @@ table - feature `framework` - `common/db/framework/tables/xxfnd_error_log.sql`
 package spec - feature `framework` - `common/db/framework/package_specs/xxfnd_error_pkg.pks`
 
 - **Uses (body)**: xxfnd_error_log, xxfnd_messages
-- **Used by**: apex:COMMON:application.apx, xxcmp_case_pkg [KYC], xxcmp_party_pkg [KYC], xxcmp_request_pkg [KYC], xxfnd_application_pkg, xxfnd_approval_rule_pkg, xxfnd_attach_pkg, xxfnd_data_model_pkg, xxfnd_data_tool_pkg, xxfnd_dff_pkg, xxfnd_lookup_pkg, xxfnd_notify_pkg, xxfnd_onboard_pkg, xxfnd_privilege_pkg, xxfnd_purge_pkg, xxfnd_user_pkg, xxfnd_vpd_pkg, xxfnd_workflow_pkg
+- **Used by**: apex:COMMON:application.apx, xxcmp_case_pkg [KYC], xxcmp_party_pkg [KYC], xxcmp_request_pkg [KYC], xxcmp_test_data_pkg [KYC], xxfnd_application_pkg, xxfnd_approval_rule_pkg, xxfnd_attach_pkg, xxfnd_data_model_pkg, xxfnd_data_tool_pkg, xxfnd_dff_pkg, xxfnd_lookup_pkg, xxfnd_notify_pkg, xxfnd_onboard_pkg, xxfnd_privilege_pkg, xxfnd_purge_pkg, xxfnd_user_pkg, xxfnd_vpd_pkg, xxfnd_workflow_pkg
 
 ## xxfnd_feature_pages
 table - feature `roles-privileges` - `common/features/roles-privileges/db/tables/xxfnd_feature_pages.sql`
@@ -612,6 +612,7 @@ table - feature `roles-privileges` - `common/features/roles-privileges/db/tables
 package spec - feature `data-purge` - `common/features/data-purge/db/package_specs/xxfnd_purge_pkg.pks`
 
 - **Uses (body)**: xxfnd_approval_txns, xxfnd_approval_types, xxfnd_attached_documents, xxfnd_audit_log, xxfnd_communications, xxfnd_data_tool_pkg, xxfnd_data_tools, xxfnd_document_categories, xxfnd_document_files, xxfnd_documents, xxfnd_error_pkg, xxfnd_lookup_values, xxfnd_notifications, xxfnd_rfis
+- **Used by**: xxcmp_purge_pkg [KYC]
 
 ## xxfnd_qa_history_v
 view - feature `information-requests` - `common/features/information-requests/db/views/xxfnd_qa_history_v.sql`
@@ -836,7 +837,7 @@ trigger - feature `users-access` - `common/features/users-access/db/triggers/xxf
 view - feature `users-access` - `common/features/users-access/db/views/xxfnd_user_roles_v.sql`
 
 - **Uses**: xxfnd_roles, xxfnd_user_roles, xxfnd_users, xxhr_employees
-- **Used by**: apex:COMMON:pages/p00000-global-page.apx, apex:COMMON:pages/p00103-users.apx, apex:COMMON:pages/p00104-user.apx, apex:COMMON:pages/p00105-roles.apx, apex:COMMON:pages/p00106-role.apx, apex:COMMON:pages/p00181-data-security-rule.apx, apex:COMMON:pages/p00184-data-access-values.apx, apex:COMMON:shared-components/app-processes.apx, apex:COMMON:shared-components/lists.apx, xxcmp_case_pkg [KYC], xxfnd_application_pkg, xxfnd_approval_rule_pkg, xxfnd_effective_access_v, xxfnd_user_role_tree_v, xxfnd_vpd_pkg, xxfnd_workflow_pkg
+- **Used by**: apex:COMMON:pages/p00000-global-page.apx, apex:COMMON:pages/p00103-users.apx, apex:COMMON:pages/p00104-user.apx, apex:COMMON:pages/p00105-roles.apx, apex:COMMON:pages/p00106-role.apx, apex:COMMON:pages/p00181-data-security-rule.apx, apex:COMMON:pages/p00184-data-access-values.apx, apex:COMMON:shared-components/app-processes.apx, apex:COMMON:shared-components/lists.apx, xxcmp_case_pkg [KYC], xxcmp_test_data_pkg [KYC], xxfnd_application_pkg, xxfnd_approval_rule_pkg, xxfnd_effective_access_v, xxfnd_user_role_tree_v, xxfnd_vpd_pkg, xxfnd_workflow_pkg
 
 ## xxfnd_users
 table - feature `users-access` - `common/features/users-access/db/tables/xxfnd_users.sql`
@@ -859,7 +860,7 @@ table - feature `flexfields` - `common/features/flexfields/db/tables/xxfnd_value
 package spec - feature `data-security` - `common/features/data-security/db/package_specs/xxfnd_vpd_pkg.pks`
 
 - **Uses (body)**: xxfnd_application_pkg, xxfnd_applications, xxfnd_assignment_values, xxfnd_data_dimensions, xxfnd_data_objects, xxfnd_data_rule_assignments, xxfnd_data_security_rules, xxfnd_error_pkg, xxfnd_privilege_pkg, xxfnd_role_data_access, xxfnd_roles, xxfnd_user_data_access_v, xxfnd_user_roles, xxfnd_user_roles_v, xxfnd_users, xxfnd_util_pkg, xxfnd_wf_delegations, xxhr_organizations
-- **Used by**: apex:COMMON:pages/p00106-role.apx, apex:COMMON:pages/p00180-data-security.apx, apex:COMMON:pages/p00181-data-security-rule.apx, apex:COMMON:pages/p00183-assign.apx, apex:COMMON:pages/p00184-data-access-values.apx, apex:COMMON:pages/p00186-organizations.apx, xxcmp_case_pkg [KYC], xxcmp_monitor_pkg [KYC], xxcmp_party_pkg [KYC], xxcmp_request_pkg [KYC], xxcmp_risk_pkg [KYC], xxfnd_application_pkg, xxfnd_approval_pkg, xxfnd_approval_rule_pkg, xxfnd_attach_pkg, xxfnd_data_model_pkg, xxfnd_data_security_rules, xxfnd_notify_pkg, xxfnd_privilege_pkg, xxfnd_rfi_pkg, xxfnd_schema_pkg, xxfnd_share_pkg, xxfnd_user_pkg, xxfnd_workflow_pkg
+- **Used by**: apex:COMMON:pages/p00106-role.apx, apex:COMMON:pages/p00180-data-security.apx, apex:COMMON:pages/p00181-data-security-rule.apx, apex:COMMON:pages/p00183-assign.apx, apex:COMMON:pages/p00184-data-access-values.apx, apex:COMMON:pages/p00186-organizations.apx, xxcmp_case_pkg [KYC], xxcmp_monitor_pkg [KYC], xxcmp_party_pkg [KYC], xxcmp_request_pkg [KYC], xxcmp_risk_pkg [KYC], xxcmp_test_data_pkg [KYC], xxfnd_application_pkg, xxfnd_approval_pkg, xxfnd_approval_rule_pkg, xxfnd_attach_pkg, xxfnd_data_model_pkg, xxfnd_data_security_rules, xxfnd_notify_pkg, xxfnd_privilege_pkg, xxfnd_rfi_pkg, xxfnd_schema_pkg, xxfnd_share_pkg, xxfnd_user_pkg, xxfnd_workflow_pkg
 
 ## xxfnd_wf_delegations
 table - feature `workflow-setup` - `common/features/workflow-setup/db/tables/xxfnd_wf_delegations.sql`
@@ -905,7 +906,7 @@ trigger - feature `framework` - `common/db/triggers/xxhr_employees_src.sql`
 table - feature `users-access` - `common/features/users-access/db/tables/xxhr_organizations.sql`
 
 - **Uses**: xxfnd_applications, xxfnd_ddl_pkg
-- **Used by**: apex:COMMON:pages/p00180-data-security.apx, apex:COMMON:pages/p00184-data-access-values.apx, apex:COMMON:pages/p00186-organizations.apx, xxcmp_request_pkg [KYC], xxfnd_application_pkg, xxfnd_data_dimensions, xxfnd_user_data_access_v, xxfnd_vpd_pkg
+- **Used by**: apex:COMMON:pages/p00180-data-security.apx, apex:COMMON:pages/p00184-data-access-values.apx, apex:COMMON:pages/p00186-organizations.apx, xxcmp_request_pkg [KYC], xxcmp_test_data_pkg [KYC], xxfnd_application_pkg, xxfnd_data_dimensions, xxfnd_user_data_access_v, xxfnd_vpd_pkg
 
 ## APEX files
 
@@ -917,6 +918,7 @@ table - feature `users-access` - `common/features/users-access/db/tables/xxhr_or
 - `apex:COMMON:pages/p00046-e-mail.apx`: xxfnd_communications, xxfnd_notify_pkg
 - `apex:COMMON:pages/p00047-attachments.apx`: xxfnd_attach_pkg, xxfnd_attached_documents_v
 - `apex:COMMON:pages/p00048-document.apx`: xxfnd_attach_pkg, xxfnd_attached_documents_v, xxfnd_document_categories_vl
+- `apex:COMMON:pages/p00049-add-documents.apx`: xxfnd_attach_pkg, xxfnd_document_categories_vl
 - `apex:COMMON:pages/p00050-provide-information.apx`: xxfnd_rfi_pkg
 - `apex:COMMON:pages/p00100-administration.apx`: xxfnd_application_pkg, xxfnd_nav_menu_v
 - `apex:COMMON:pages/p00101-lookups.apx`: xxfnd_lookup_pkg, xxfnd_lookup_types, xxfnd_lookup_values
