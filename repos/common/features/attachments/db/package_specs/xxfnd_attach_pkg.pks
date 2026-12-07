@@ -73,6 +73,17 @@ create or replace package xxfnd_attach_pkg authid definer as
                       p_pk5_value      in varchar2 default null,
                       p_page_id        in number   default null) return number;
 
+    -- Several files at once (APEX file browse with multiple files: P_TEMP_FILE_NAMES is the colon-separated
+    -- value). Each file becomes one document of the category (title = file name); returns how many were added.
+    -- If one file is refused, none of the files is added.
+    function add_files(p_entity_name     in varchar2,
+                       p_pk1_value       in varchar2,
+                       p_category_code   in varchar2,
+                       p_temp_file_names in varchar2,
+                       p_document_date   in date     default null,
+                       p_expiry_date     in date     default null,
+                       p_page_id         in number   default null) return number;
+
     -- Short/long text (DATATYPE SHORT_TEXT or LONG_TEXT) or web page link (WEB_PAGE).
     function add_text(p_entity_name   in varchar2,
                       p_pk1_value     in varchar2,

@@ -1291,6 +1291,34 @@ create or replace package body xxfnd_attach_pkg as
             raise;
     end record_visible;
 
+    function add_files(p_entity_name     in varchar2,
+                       p_pk1_value       in varchar2,
+                       p_category_code   in varchar2,
+                       p_temp_file_names in varchar2,
+                       p_document_date   in date     default null,
+                       p_expiry_date     in date     default null,
+                       p_page_id         in number   default null) return number is
+        l_names apex_t_varchar2 := apex_string.split(p_temp_file_names, ':');
+        l_id    number;
+        l_count pls_integer := 0;
+    begin
+        -- one transaction: a refused file rolls back the files added before it
+        savepoint add_files_sp;
+        for i in 1 .. l_names.count loop
+            if l_names(i) is not null then
+                l_id := add_file(p_entity_name, p_pk1_value, p_category_code, l_names(i),
+                                 p_document_date => p_document_date, p_expiry_date => p_expiry_date,
+                                 p_page_id => p_page_id);
+                l_count := l_count + 1;
+            end if;
+        end loop;
+        return l_count;
+    exception
+        when others then
+            rollback to add_files_sp;
+            raise;
+    end add_files;
+
     procedure assert_change(p_app_alias in varchar2, p_page_id in number, p_region_static_id in varchar2,
                             p_entity_name in varchar2, p_pk1_value in varchar2, p_action in varchar2,
                             p_attached_document_id in number default null) is
