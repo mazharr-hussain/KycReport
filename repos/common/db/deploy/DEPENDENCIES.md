@@ -611,7 +611,7 @@ table - feature `roles-privileges` - `common/features/roles-privileges/db/tables
 ## xxfnd_purge_pkg
 package spec - feature `data-purge` - `common/features/data-purge/db/package_specs/xxfnd_purge_pkg.pks`
 
-- **Uses (body)**: xxfnd_approval_txns, xxfnd_approval_types, xxfnd_attached_documents, xxfnd_audit_log, xxfnd_communications, xxfnd_data_tool_pkg, xxfnd_data_tools, xxfnd_document_categories, xxfnd_document_files, xxfnd_documents, xxfnd_error_pkg, xxfnd_lookup_values, xxfnd_notifications, xxfnd_rfis
+- **Uses (body)**: xxfnd_approval_txns, xxfnd_approval_types, xxfnd_attached_documents, xxfnd_audit_log, xxfnd_communications, xxfnd_data_tool_pkg, xxfnd_data_tools, xxfnd_document_categories, xxfnd_document_files, xxfnd_documents, xxfnd_error_pkg, xxfnd_lookup_values, xxfnd_notifications, xxfnd_rfis, xxfnd_util_pkg
 - **Used by**: xxcmp_purge_pkg [KYC]
 
 ## xxfnd_qa_history_v
@@ -848,7 +848,7 @@ table - feature `users-access` - `common/features/users-access/db/tables/xxfnd_u
 ## xxfnd_util_pkg
 package spec - feature `framework` - `common/db/framework/package_specs/xxfnd_util_pkg.pks`
 
-- **Used by**: apex:COMMON:shared-components/app-computations.apx, xxcmp_case_pkg [KYC], xxcmp_monitor_pkg [KYC], xxcmp_party_pkg [KYC], xxcmp_request_pkg [KYC], xxcmp_risk_pkg [KYC], xxfnd_application_pkg, xxfnd_approval_pkg, xxfnd_approval_rule_pkg, xxfnd_attach_pkg, xxfnd_attached_documents_v, xxfnd_audit_pkg, xxfnd_data_model_pkg, xxfnd_data_tool_pkg, xxfnd_df_contexts_protect, xxfnd_df_contexts_vl, xxfnd_dff_pkg, xxfnd_document_categories_vl, xxfnd_document_entities_vl, xxfnd_integration_pkg, xxfnd_lookup_pkg, xxfnd_lookup_values_lvl, xxfnd_lookup_values_vl, xxfnd_notify_pkg, xxfnd_onboard_pkg, xxfnd_privilege_pkg, xxfnd_rfi_pkg, xxfnd_schema_pkg, xxfnd_share_pkg, xxfnd_user_pkg, xxfnd_vpd_pkg, xxfnd_workflow_pkg, xxhr_employees_src
+- **Used by**: apex:COMMON:shared-components/app-computations.apx, xxcmp_case_pkg [KYC], xxcmp_monitor_pkg [KYC], xxcmp_party_pkg [KYC], xxcmp_request_pkg [KYC], xxcmp_risk_pkg [KYC], xxfnd_application_pkg, xxfnd_approval_pkg, xxfnd_approval_rule_pkg, xxfnd_attach_pkg, xxfnd_attached_documents_v, xxfnd_audit_pkg, xxfnd_data_model_pkg, xxfnd_data_tool_pkg, xxfnd_df_contexts_protect, xxfnd_df_contexts_vl, xxfnd_dff_pkg, xxfnd_document_categories_vl, xxfnd_document_entities_vl, xxfnd_integration_pkg, xxfnd_lookup_pkg, xxfnd_lookup_values_lvl, xxfnd_lookup_values_vl, xxfnd_notify_pkg, xxfnd_onboard_pkg, xxfnd_privilege_pkg, xxfnd_purge_pkg, xxfnd_rfi_pkg, xxfnd_schema_pkg, xxfnd_share_pkg, xxfnd_user_pkg, xxfnd_vpd_pkg, xxfnd_workflow_pkg, xxhr_employees_src
 
 ## xxfnd_value_sets
 table - feature `flexfields` - `common/features/flexfields/db/tables/xxfnd_value_sets.sql`

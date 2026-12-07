@@ -14,3 +14,8 @@ application summary is `repos/common/docs/README.md`.
 * **How it's built:** *APEX:* one page (select lists, a classic report, a read-only text area). *Custom:* `XXFND_DATA_TOOL_PKG`, 2 tables (`XXFND_DATA_TOOLS`, `XXFND_DATA_TOOL_RUNS`), a scheduler job per run.
 
 - **DB objects:** *Own:* Tables: XXFND\_DATA\_TOOLS, XXFND\_DATA\_TOOL\_RUNS; Packages: XXFND\_DATA\_TOOL\_PKG. *Uses:* XXFND\_APPLICATIONS, XXFND\_LOOKUP\_VALUES, XXFND\_PRIVILEGE\_PKG, XXFND\_ERROR\_PKG.
+
+## Change - Run log (COMMON 142, #375)
+
+- A tool writes its progress with `XXFND_UTIL_PKG.LOG`; the run keeps that text (Runs list, output). DBMS_OUTPUT is no longer read.
+- The run's status rows are saved on their own (autonomous), and the tool runs in one transaction of its own: saved when it ends, rolled back when it fails.
