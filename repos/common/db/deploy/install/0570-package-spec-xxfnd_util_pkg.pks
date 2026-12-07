@@ -23,5 +23,11 @@ create or replace package xxfnd_util_pkg authid definer as
     function object_owner(p_name in varchar2) return varchar2;
     -- "OWNER"."NAME" of that object, for dynamic SQL.
     function qualified(p_name in varchar2) return varchar2;
+
+    -- release 142: the run log. Packages that run as a data tool (purge, sample data) write their progress here instead of
+    -- to DBMS_OUTPUT; the Data Tools run keeps the text with the run. The log lives in the session (memory only).
+    procedure log(p_text in varchar2);
+    procedure log_clear;
+    function  log_text return clob;
 end xxfnd_util_pkg;
 /

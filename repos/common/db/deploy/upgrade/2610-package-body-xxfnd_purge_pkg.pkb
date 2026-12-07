@@ -7,7 +7,7 @@ create or replace package body xxfnd_purge_pkg as
 
     procedure say(p_label in varchar2, p_rows in number) is
     begin
-        dbms_output.put_line(rpad(p_label, 46) || p_rows);
+        xxfnd_util_pkg.log(rpad(p_label, 46) || p_rows);
         g_total := g_total + p_rows;
     end say;
 
@@ -57,7 +57,7 @@ create or replace package body xxfnd_purge_pkg as
     begin
         check_allowed(l_app, p_confirm);
         g_total := 0;
-        dbms_output.put_line('Application ' || l_app || ' - ' || case when l_real then 'DELETE FOR REAL' else 'DRY RUN (rolled back)' end);
+        xxfnd_util_pkg.log('Application ' || l_app || ' - ' || case when l_real then 'DELETE FOR REAL' else 'DRY RUN (rolled back)' end);
         select to_char(rfi_id) bulk collect into l_rfis from xxfnd_rfis where application_code = l_app;
 
         -- 1. documents: the links of the application's records, of its RFIs and of its communications; then the stored
@@ -102,15 +102,17 @@ create or replace package body xxfnd_purge_pkg as
             delete from xxfnd_audit_log where table_name = upper(p_audit_tables(i));
             say('audit rows of ' || upper(p_audit_tables(i)), sql%rowcount);
         end loop;
-        dbms_output.put_line(rpad('TOTAL rows', 46) || g_total);
+        xxfnd_util_pkg.log(rpad('TOTAL rows', 46) || g_total);
 
+        -- COMMIT / ROLLBACK here on purpose (not an autonomous transaction): an application's own purge deletes its rows first
+        -- and calls this one, and its rows and COMMON's are kept or rolled back (dry run) as one unit by the caller's run
         if not l_real then
             rollback;
-            dbms_output.put_line('Rolled back - nothing was deleted. Call again with P_DRY_RUN => ''N'' to delete.');
+            xxfnd_util_pkg.log('Rolled back - nothing was deleted. Call again with P_DRY_RUN => ''N'' to delete.');
             return;
         end if;
         commit;
-        dbms_output.put_line('Committed.');
+        xxfnd_util_pkg.log('Committed.');
 
         -- 4. end the application's open workflows and tasks (APEX engine). APEX finds an instance only from a session of the
         --    application that owns it, and only its initiator (or an administrator) may end it: so each one is ended in a
@@ -128,7 +130,7 @@ create or replace package body xxfnd_purge_pkg as
                     apex_session.delete_session;
                 exception when others then
                     end_session;
-                    dbms_output.put_line('workflow ' || w.workflow_id || ': ' || sqlerrm);
+                    xxfnd_util_pkg.log('workflow ' || w.workflow_id || ': ' || sqlerrm);
                 end;
             end loop;
             for t in (select task_id, application_id, nvl(initiator, 'ADMIN') initiator
@@ -142,11 +144,11 @@ create or replace package body xxfnd_purge_pkg as
                     apex_session.delete_session;
                 exception when others then
                     end_session;
-                    dbms_output.put_line('task ' || t.task_id || ': ' || sqlerrm);
+                    xxfnd_util_pkg.log('task ' || t.task_id || ': ' || sqlerrm);
                 end;
             end loop;
             commit;
-            dbms_output.put_line('Open workflows and tasks of the application ended.');
+            xxfnd_util_pkg.log('Open workflows and tasks of the application ended.');
         end if;
     exception
         when others then

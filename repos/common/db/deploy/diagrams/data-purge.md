@@ -16,4 +16,5 @@ graph LR
     xxfnd_purge_pkg --> xxfnd_lookup_values
     xxfnd_purge_pkg --> xxfnd_notifications
     xxfnd_purge_pkg --> xxfnd_rfis
+    xxfnd_purge_pkg --> xxfnd_util_pkg
 ```

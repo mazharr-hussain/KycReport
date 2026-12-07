@@ -2135,6 +2135,7 @@
    "xxfnd_notify_pkg",
    "xxfnd_onboard_pkg",
    "xxfnd_privilege_pkg",
+   "xxfnd_purge_pkg",
    "xxfnd_rfi_pkg",
    "xxfnd_schema_pkg",
    "xxfnd_share_pkg",
@@ -3461,7 +3462,8 @@
    "xxfnd_error_pkg",
    "xxfnd_lookup_values",
    "xxfnd_notifications",
-   "xxfnd_rfis"
+   "xxfnd_rfis",
+   "xxfnd_util_pkg"
   ],
   "xxfnd_qa_history_v": [
    "xxfnd_rfi_rounds",
