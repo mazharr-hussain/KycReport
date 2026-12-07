@@ -19,7 +19,7 @@ One record per counterparty, shared by requests, cases and monitoring.
 ### Pages
 
 - 20 Parties (`pages/p00020-parties.apx`)
-- 21 Party (`pages/p00021-party.apx`)
+- 21 Business Counterparty Details (`pages/p00021-party.apx`)
 - 22 Party Contact (`pages/p00022-party-contact.apx`)
 - 23 Party Relationship (`pages/p00023-party-relationship.apx`)
 - 24 Party Information (`pages/p00024-party-details.apx`)

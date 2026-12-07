@@ -636,6 +636,7 @@
   ],
   "xxcmp_request_pkg": [
    "apex:KYC:pages/p00000-global-page.apx",
+   "apex:KYC:pages/p00001-home.apx",
    "apex:KYC:pages/p00200-kyc-requests.apx",
    "apex:KYC:pages/p00201-create-request.apx",
    "apex:KYC:pages/p00202-create-request-questionnaire.apx",
@@ -772,6 +773,7 @@
   ],
   "apex:KYC:pages/p00001-home.apx": [
    "xxcmp_cases",
+   "xxcmp_request_pkg",
    "xxcmp_requests",
    "xxfnd_lookup_pkg",
    "xxfnd_privilege_pkg",
