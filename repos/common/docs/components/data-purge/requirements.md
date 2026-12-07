@@ -13,3 +13,8 @@ Functional requirements of the component. Source of truth: this file (changed in
 
 - **Guards:** only the database user ADMIN; the confirm text; and the setting **Allow data purge** (Lookups, type Data Tools Settings), which is **off** until an administrator enables it. Messages come from the message catalogue.
 - **Authorised run (COMMON 139, #333):** besides the database user ADMIN, the purge accepts a run authorised by the Data Tools page (page 178, privilege Data Tools - Manage), which queues the run and runs it in a job. The confirmation text and the setting Allow data purge still apply.
+
+## Change - Run log (COMMON 142, #375)
+
+- The purge writes its progress to the run log (`XXFND_UTIL_PKG.LOG`) instead of DBMS_OUTPUT; the Data Tools run shows it.
+- Its COMMIT / ROLLBACK stay by design (the application's purge and this one are kept or rolled back together).

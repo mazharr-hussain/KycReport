@@ -17,11 +17,12 @@ declare
         select tool_id into l from xxfnd_data_tools where application_code = 'COMMON' and tool_code = p_code;
         insert into xxfnd_data_tool_runs (tool_id, application_code, tool_code, tool_name, dry_run, options, status, requested_by)
         values (l, 'COMMON', p_code, 'Test tool', 'Y', p_options, 'QUEUED', 'TEST') returning run_id into l;
+        commit;   -- the run's bookkeeping is autonomous (release 142): it sees only committed rows
         return l;
     end new_run;
 begin
     xxfnd_data_tool_pkg.register_tool('COMMON', 'TEST_139', 'Test tool',
-        'begin dbms_output.put_line(''hello '' || :options || '' '' || :dry_run || '' '' || xxfnd_data_tool_pkg.authorised_run_yn); end;',
+        'begin xxfnd_util_pkg.log(''hello '' || :options || '' '' || :dry_run || '' '' || xxfnd_data_tool_pkg.authorised_run_yn); end;',
         'TEST 139', 'A test tool', null, 'Y', 'Options');
     xxfnd_data_tool_pkg.register_tool('COMMON', 'TEST_139_FAIL', 'Failing test tool',
         'begin raise_application_error(-20999, ''boom''); end;', 'TEST 139 FAIL', null, null, 'N', null);
@@ -54,6 +55,14 @@ begin
     xxfnd_data_tool_pkg.execute_run(l_run);
     select status, error_message into l_status, l_err from xxfnd_data_tool_runs where run_id = l_run;
     ok('a failing tool is reported: ' || l_status, l_status = 'FAILED' and l_err like '%boom%');
+
+    -- release 142: the run log
+    xxfnd_util_pkg.log_clear;
+    xxfnd_util_pkg.log('one');
+    xxfnd_util_pkg.log('two');
+    ok('the log keeps what was written', dbms_lob.instr(xxfnd_util_pkg.log_text, 'one' || chr(10) || 'two') = 1);
+    xxfnd_util_pkg.log_clear;
+    ok('the log is cleared', nvl(dbms_lob.getlength(xxfnd_util_pkg.log_text), 0) = 0);
 
     delete from xxfnd_data_tools where application_code = 'COMMON' and tool_code in ('TEST_139', 'TEST_139_FAIL');
     commit;

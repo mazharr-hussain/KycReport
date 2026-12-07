@@ -10,6 +10,50 @@ create or replace package body xxfnd_data_tool_pkg as
         return case when g_authorised then 'Y' else 'N' end;
     end authorised_run_yn;
 
+    -- The bookkeeping of a run is kept in autonomous transactions: the run row is committed on its own, whatever the tool's
+    -- work (itself committed or rolled back as one unit by RUN_BLOCK) does.
+    function create_run(p_tool in xxfnd_data_tools%rowtype, p_dry in varchar2, p_options in varchar2) return number is
+        pragma autonomous_transaction;
+        l_id number;
+    begin
+        insert into xxfnd_data_tool_runs (tool_id, application_code, tool_code, tool_name, dry_run, options, status, requested_by)
+        values (p_tool.tool_id, p_tool.application_code, p_tool.tool_code, p_tool.tool_name, p_dry, p_options, 'QUEUED',
+                xxfnd_util_pkg.current_user)
+        returning run_id into l_id;
+        commit;   -- the job reads the run
+        return l_id;
+    end create_run;
+
+    procedure mark_running(p_run_id in number) is
+        pragma autonomous_transaction;
+    begin
+        update xxfnd_data_tool_runs set status = 'RUNNING', started_date = systimestamp where run_id = p_run_id;
+        commit;
+    end mark_running;
+
+    procedure finish_run(p_run_id in number, p_ok in boolean, p_output in clob, p_error in varchar2) is
+        pragma autonomous_transaction;
+    begin
+        update xxfnd_data_tool_runs
+           set status = case when p_ok then 'SUCCEEDED' else 'FAILED' end, finished_date = systimestamp,
+               output = p_output, error_message = p_error
+         where run_id = p_run_id;
+        commit;
+    end finish_run;
+
+    -- the tool's own work runs in one transaction of its own: committed when the tool ends, rolled back when it fails
+    procedure run_block(p_sql in varchar2, p_error out varchar2) is
+        pragma autonomous_transaction;
+    begin
+        p_error := null;
+        execute immediate p_sql;
+        commit;
+    exception
+        when others then
+            p_error := substr(sqlerrm || ' ' || dbms_utility.format_error_backtrace, 1, 4000);
+            rollback;
+    end run_block;
+
     function setting_enabled_yn(p_setting_code in varchar2) return varchar2 is
         l_n pls_integer;
     begin
@@ -81,11 +125,7 @@ create or replace package body xxfnd_data_tool_pkg as
             xxfnd_error_pkg.raise_error('XXFND_DATA_TOOL_BUSY', apex_t_varchar2(l_tool.application_code));
         end if;
         l_dry := case when l_tool.dry_run_supported = 'Y' and upper(nvl(p_dry_run, 'Y')) <> 'N' then 'Y' else 'N' end;
-        insert into xxfnd_data_tool_runs (tool_id, application_code, tool_code, tool_name, dry_run, options, status, requested_by)
-        values (l_tool.tool_id, l_tool.application_code, l_tool.tool_code, l_tool.tool_name, l_dry, p_options, 'QUEUED',
-                xxfnd_util_pkg.current_user)
-        returning run_id into l_id;
-        commit;   -- the job reads the run
+        l_id := create_run(l_tool, l_dry, p_options);
         dbms_scheduler.create_job(job_name   => 'XXFND_DATA_TOOL_' || l_id,
                                   job_type   => 'PLSQL_BLOCK',
                                   job_action => 'begin xxfnd_data_tool_pkg.execute_run(' || l_id || '); end;',
@@ -96,23 +136,10 @@ create or replace package body xxfnd_data_tool_pkg as
     end queue_run;
 
     procedure execute_run(p_run_id in number) is
-        l_run    xxfnd_data_tool_runs%rowtype;
-        l_tool   xxfnd_data_tools%rowtype;
-        l_sql    varchar2(4000);
-        l_out    clob;
-        l_line   varchar2(32767);
-        l_status integer;
-        l_err    varchar2(4000);
-
-        -- what the tool printed (DBMS_OUTPUT), kept with the run
-        procedure collect is
-        begin
-            loop
-                dbms_output.get_line(l_line, l_status);
-                exit when l_status <> 0;
-                l_out := l_out || l_line || chr(10);
-            end loop;
-        end collect;
+        l_run  xxfnd_data_tool_runs%rowtype;
+        l_tool xxfnd_data_tools%rowtype;
+        l_sql  varchar2(4000);
+        l_err  varchar2(4000);
     begin
         -- the job runs as the schema of COMMON; only a queued run can start
         if sys_context('USERENV', 'SESSION_USER') <> sys_context('USERENV', 'CURRENT_USER') then
@@ -123,10 +150,8 @@ create or replace package body xxfnd_data_tool_pkg as
             xxfnd_error_pkg.raise_error('XXFND_DATA_TOOL_NOT_QUEUED', apex_t_varchar2(to_char(p_run_id)));
         end if;
         select * into l_tool from xxfnd_data_tools where tool_id = l_run.tool_id;
-        update xxfnd_data_tool_runs set status = 'RUNNING', started_date = systimestamp where run_id = p_run_id;
-        commit;
-        dbms_lob.createtemporary(l_out, true);
-        dbms_output.enable(null);
+        mark_running(p_run_id);
+        xxfnd_util_pkg.log_clear;   -- what the tool writes with XXFND_UTIL_PKG.LOG is kept with the run
         -- the checked values go into the registered block (the confirm text is the registered one; the options passed
         -- the pattern check in QUEUE_RUN)
         l_sql := replace(replace(replace(l_tool.call_block,
@@ -134,24 +159,9 @@ create or replace package body xxfnd_data_tool_pkg as
                      ':dry_run', dbms_assert.enquote_literal(l_run.dry_run)),
                      ':options', dbms_assert.enquote_literal(nvl(l_run.options, ' ')));
         g_authorised := true;
-        begin
-            execute immediate l_sql;
-            collect;
-            g_authorised := false;
-            update xxfnd_data_tool_runs
-               set status = 'SUCCEEDED', finished_date = systimestamp, output = l_out
-             where run_id = p_run_id;
-        exception
-            when others then
-                g_authorised := false;
-                l_err := substr(sqlerrm || ' ' || dbms_utility.format_error_backtrace, 1, 4000);
-                rollback;
-                collect;
-                update xxfnd_data_tool_runs
-                   set status = 'FAILED', finished_date = systimestamp, output = l_out, error_message = l_err
-                 where run_id = p_run_id;
-        end;
-        commit;
+        run_block(l_sql, l_err);
+        g_authorised := false;
+        finish_run(p_run_id, l_err is null, xxfnd_util_pkg.log_text, l_err);
     end execute_run;
 
 end xxfnd_data_tool_pkg;

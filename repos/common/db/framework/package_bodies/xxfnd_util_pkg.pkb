@@ -2,6 +2,7 @@
 create or replace package body xxfnd_util_pkg as
 
     g_install_mode boolean := false;
+    g_log          clob;
     g_preserve_who boolean := false;
 
     procedure set_install_mode(p_on in boolean) is
@@ -80,6 +81,27 @@ create or replace package body xxfnd_util_pkg as
         return dbms_assert.enquote_name(object_owner(p_name), false) || '.'
             || dbms_assert.enquote_name(upper(dbms_assert.simple_sql_name(p_name)), false);
     end qualified;
+
+    procedure log(p_text in varchar2) is
+        l_line varchar2(32767) := substr(p_text, 1, 32000) || chr(10);
+    begin
+        if g_log is null then
+            dbms_lob.createtemporary(g_log, true);
+        end if;
+        dbms_lob.writeappend(g_log, length(l_line), l_line);
+    end log;
+
+    procedure log_clear is
+    begin
+        if g_log is not null then
+            dbms_lob.trim(g_log, 0);
+        end if;
+    end log_clear;
+
+    function log_text return clob is
+    begin
+        return g_log;
+    end log_text;
 
 end xxfnd_util_pkg;
 /
