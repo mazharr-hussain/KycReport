@@ -12,10 +12,10 @@ IT registers (onboards) every application here (pages 160, 166), defines setup t
 One register of every application: COMMON knows each application, its APEX ID and schema, and grants and scopes everything (security, setup, workflow) by it.
 
 ## Depends on (objects of these components are named in its files)
-approval-setup, attachments, platform, security, reference-data, integrations, communications, workflow-setup
+workflow, attachments, platform, security, reference-data, integrations, communications
 
 ## Used by (COMMON components)
-app-settings, application-menu, approval-setup, attachments, change-approvals, platform, security, reference-data, feedback, information-requests, integrations, communications, optional-features, workflow-monitor, workflow-setup
+app-settings, application-menu, workflow, attachments, platform, security, reference-data, feedback, integrations, communications, optional-features
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema). Script `db/admin/onboard-application.sql` (as XXFUSION) registers a new application; its schema then gets the grants.

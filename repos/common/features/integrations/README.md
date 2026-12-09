@@ -12,10 +12,10 @@ Pages 120 / 121 (servers), 122 / 123 (integration purposes), 124 / 125 (transmis
 Every outbound call is logged and can be retried; servers and credentials are set up once.
 
 ## Depends on (objects of these components are named in its files)
-applications, attachments, platform, change-approvals, reference-data, security
+applications, attachments, platform, workflow, reference-data, security
 
 ## Used by (COMMON components)
-applications, attachments, change-approvals, reference-data, communications, security
+applications, attachments, workflow, reference-data, communications, security
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema). APEX web credentials and remote servers of the workspace; Fusion HCM sync needs FUSION_BASE_URL and its credential.

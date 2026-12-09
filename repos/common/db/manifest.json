@@ -103,7 +103,7 @@
    "common/db/scripts/02-common-tables-xxfnd-part-2-of-3/03-ensure_table-xxfnd_documents_tl.sql",
    "common/features/attachments/db/tables/xxfnd_attached_documents.sql",
    "common/features/attachments/db/tables/xxfnd_entity_containers.sql",
-   "common/features/workflow-setup/db/tables/xxfnd_wf_delegations.sql",
+   "common/features/workflow/db/tables/xxfnd_wf_delegations.sql",
    "common/features/reference-data/db/tables/xxfnd_value_sets.sql",
    "common/features/reference-data/db/tables/xxfnd_df_flexfields.sql",
    "common/db/scripts/02-common-tables-xxfnd-part-2-of-3/09-ensure_table-xxfnd_df_flexfields_tl.sql",
@@ -153,10 +153,10 @@
    "common/features/security/db/tables/xxfnd_users.sql",
    "common/db/scripts/04b-applications-and-users/05-add_column-xxfnd_users.sql",
    "common/features/security/db/triggers/xxfnd_user_roles_user.sql",
-   "common/features/change-approvals/db/tables/xxfnd_config_tables.sql",
+   "common/features/workflow/db/tables/xxfnd_config_tables.sql",
    "common/db/scripts/04b-applications-and-users/08-merge-xxfnd_applications.sql",
-   "common/features/change-approvals/db/types/xxfnd_config_change_row.sql",
-   "common/features/change-approvals/db/types/xxfnd_config_change_tab.sql",
+   "common/features/workflow/db/types/xxfnd_config_change_row.sql",
+   "common/features/workflow/db/types/xxfnd_config_change_tab.sql",
    "common/db/scripts/04b-applications-and-users/11-add_column-xxfnd_applications.sql"
   ]
  },
@@ -178,7 +178,7 @@
    "common/features/platform/db/package_specs/xxfnd_audit_pkg.pks",
    "common/features/platform/db/package_bodies/xxfnd_audit_pkg.pkb",
    "common/features/security/db/views/xxfnd_user_roles_v.sql",
-   "common/features/change-approvals/db/package_specs/xxfnd_approval_pkg.pks"
+   "common/features/workflow/db/package_specs/xxfnd_approval_pkg.pks"
   ],
   "upgrade_units": [
    "common/db/scripts/05-core-packages-part-1-of-2-upgrade/01-step.sql",
@@ -189,7 +189,7 @@
    "common/features/platform/db/package_specs/xxfnd_audit_pkg.pks",
    "common/features/platform/db/package_bodies/xxfnd_audit_pkg.pkb",
    "common/features/security/db/views/xxfnd_user_roles_v.sql",
-   "common/features/change-approvals/db/package_specs/xxfnd_approval_pkg.pks"
+   "common/features/workflow/db/package_specs/xxfnd_approval_pkg.pks"
   ]
  },
  {
@@ -298,7 +298,7 @@
    "common/db/scripts/09-views/09-drop_object-xxfnd_df_segments_vl.sql",
    "common/features/integrations/db/views/xxfnd_integration_changes_v.sql",
    "common/db/scripts/09-views/11-step.sql",
-   "common/features/change-approvals/db/views/xxfnd_config_changes_v.sql",
+   "common/features/workflow/db/views/xxfnd_config_changes_v.sql",
    "common/db/scripts/09-views/13-drop_object-xxfnd_pending_approvals_v.sql"
   ]
  },
@@ -469,8 +469,8 @@
   "source_index": 26,
   "units": [
    "common/db/scripts/15-workflow/01-dbms_scheduler-drop_job.sql",
-   "common/features/workflow-setup/db/tables/xxfnd_task_settings.sql",
-   "common/features/workflow-setup/db/tables/xxfnd_task_alerts.sql",
+   "common/features/workflow/db/tables/xxfnd_task_settings.sql",
+   "common/features/workflow/db/tables/xxfnd_task_alerts.sql",
    "common/db/scripts/15-workflow/04-xxfnd_util_pkg-create_who_trigger.sql",
    "common/features/communications/db/tables/xxfnd_communications.sql",
    "common/db/scripts/15-workflow/06-ensure_index-xxfnd_communications_n3.sql",
@@ -485,14 +485,14 @@
    "common/db/tables/xxfnd_contact_sources.sql",
    "common/db/types/xxfnd_contact_row.sql",
    "common/db/types/xxfnd_contact_tab.sql",
-   "common/features/information-requests/db/types/xxfnd_qa_row.sql",
-   "common/features/information-requests/db/types/xxfnd_qa_tab.sql",
-   "common/features/workflow-setup/db/package_specs/xxfnd_workflow_pkg.pks",
+   "common/features/workflow/db/types/xxfnd_qa_row.sql",
+   "common/features/workflow/db/types/xxfnd_qa_tab.sql",
+   "common/features/workflow/db/package_specs/xxfnd_workflow_pkg.pks",
    "common/features/communications/db/package_specs/xxfnd_notify_pkg.pks",
    "common/features/communications/db/package_bodies/xxfnd_notify_pkg.pkb",
-   "common/features/workflow-setup/db/package_bodies/xxfnd_workflow_pkg.pkb",
+   "common/features/workflow/db/package_bodies/xxfnd_workflow_pkg.pkb",
    "common/db/scripts/15-workflow/24-step.sql",
-   "common/features/change-approvals/db/package_bodies/xxfnd_approval_pkg.pkb",
+   "common/features/workflow/db/package_bodies/xxfnd_approval_pkg.pkb",
    "common/db/scripts/15-workflow/26-drop_object-xxfnd_task_pkg.sql"
   ]
  },
@@ -519,13 +519,13 @@
   ],
   "source_index": 28,
   "units": [
-   "common/features/information-requests/db/tables/xxfnd_rfis.sql",
+   "common/features/workflow/db/tables/xxfnd_rfis.sql",
    "common/db/scripts/15c-rfi-workflow/02-add_column-xxfnd_rfis.sql",
-   "common/features/information-requests/db/tables/xxfnd_rfi_rounds.sql",
+   "common/features/workflow/db/tables/xxfnd_rfi_rounds.sql",
    "common/db/scripts/15c-rfi-workflow/04-ensure_sequence-xxfnd_rfi_s.sql",
-   "common/features/information-requests/db/triggers/xxfnd_rfis_bi.sql",
-   "common/features/information-requests/db/package_specs/xxfnd_rfi_pkg.pks",
-   "common/features/information-requests/db/package_bodies/xxfnd_rfi_pkg.pkb",
+   "common/features/workflow/db/triggers/xxfnd_rfis_bi.sql",
+   "common/features/workflow/db/package_specs/xxfnd_rfi_pkg.pks",
+   "common/features/workflow/db/package_bodies/xxfnd_rfi_pkg.pkb",
    "common/db/scripts/15c-rfi-workflow/08-merge-xxfnd_messages.sql"
   ]
  },
@@ -539,30 +539,30 @@
   ],
   "source_index": 29,
   "units": [
-   "common/features/approval-setup/db/tables/xxfnd_approval_types.sql",
+   "common/features/workflow/db/tables/xxfnd_approval_types.sql",
    "common/db/scripts/15d-approval-setup/02-xxfnd_schema_pkg-create_who_trigger.sql",
-   "common/features/approval-setup/db/tables/xxfnd_approval_type_attrs.sql",
+   "common/features/workflow/db/tables/xxfnd_approval_type_attrs.sql",
    "common/db/scripts/15d-approval-setup/04-xxfnd_schema_pkg-create_who_trigger.sql",
-   "common/features/approval-setup/db/tables/xxfnd_approval_rules.sql",
+   "common/features/workflow/db/tables/xxfnd_approval_rules.sql",
    "common/db/scripts/15d-approval-setup/06-xxfnd_schema_pkg-create_who_trigger.sql",
-   "common/features/approval-setup/db/tables/xxfnd_approval_rule_conds.sql",
+   "common/features/workflow/db/tables/xxfnd_approval_rule_conds.sql",
    "common/db/scripts/15d-approval-setup/08-xxfnd_schema_pkg-create_who_trigger.sql",
-   "common/features/approval-setup/db/tables/xxfnd_approval_rule_steps.sql",
+   "common/features/workflow/db/tables/xxfnd_approval_rule_steps.sql",
    "common/db/scripts/15d-approval-setup/10-xxfnd_schema_pkg-create_who_trigger.sql",
-   "common/features/approval-setup/db/tables/xxfnd_approval_txns.sql",
-   "common/features/approval-setup/db/tables/xxfnd_approval_txn_steps.sql",
+   "common/features/workflow/db/tables/xxfnd_approval_txns.sql",
+   "common/features/workflow/db/tables/xxfnd_approval_txn_steps.sql",
    "common/db/scripts/15d-approval-setup/13-ensure_sequence-xxfnd_approval_rule_s.sql",
-   "common/features/approval-setup/db/tables/xxfnd_approval_groups.sql",
-   "common/features/approval-setup/db/tables/xxfnd_approval_group_members.sql",
+   "common/features/workflow/db/tables/xxfnd_approval_groups.sql",
+   "common/features/workflow/db/tables/xxfnd_approval_group_members.sql",
    "common/db/scripts/15d-approval-setup/21-add_constraint-xxfnd_approval_rule_steps-group.sql",
    "common/db/scripts/15d-approval-setup/23-add_column-approval-steps-group_code.sql",
-   "common/features/approval-setup/db/triggers/xxfnd_approval_rules_bi.sql",
-   "common/features/approval-setup/db/types/xxfnd_approval_step_row.sql",
-   "common/features/approval-setup/db/types/xxfnd_approval_step_tab.sql",
-   "common/features/approval-setup/db/package_specs/xxfnd_approval_rule_pkg.pks",
-   "common/features/approval-setup/db/package_bodies/xxfnd_approval_rule_pkg.pkb",
+   "common/features/workflow/db/triggers/xxfnd_approval_rules_bi.sql",
+   "common/features/workflow/db/types/xxfnd_approval_step_row.sql",
+   "common/features/workflow/db/types/xxfnd_approval_step_tab.sql",
+   "common/features/workflow/db/package_specs/xxfnd_approval_rule_pkg.pks",
+   "common/features/workflow/db/package_bodies/xxfnd_approval_rule_pkg.pkb",
    "common/db/scripts/15d-approval-setup/19-merge-xxfnd_messages.sql",
-   "common/features/approval-setup/db/triggers/xxfnd_approval_rule_steps_type.sql"
+   "common/features/workflow/db/triggers/xxfnd_approval_rule_steps_type.sql"
   ]
  },
  {
@@ -829,7 +829,7 @@
   "source_index": 81,
   "units": [
    "common/db/scripts/24-workflow-module/01-xxfnd_util_pkg-set_install_mode.sql",
-   "common/features/information-requests/db/views/xxfnd_qa_history_v.sql",
+   "common/features/workflow/db/views/xxfnd_qa_history_v.sql",
    "common/db/scripts/24-workflow-module/03-dbms_utility-compile_schema.sql"
   ]
  },

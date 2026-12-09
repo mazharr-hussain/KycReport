@@ -13,7 +13,7 @@ On top of COMMON 144. Built one issue at a time; each section below is added whe
 | #400 | platform | done (offline checks) |
 | #401 | reference-data | done (offline checks) |
 | #402 | security | done (offline checks) |
-| #403 | workflow | next |
+| #403 | workflow | folders and docs done; privilege merge waiting for a decision |
 
 Rules: page numbers, names, aliases, package and table names stay; one privilege code per feature; upgrade scripts add, copy, then delete.
 
@@ -62,3 +62,8 @@ Rules: page numbers, names, aliases, package and table names stay; one privilege
 - Privileges: the surviving set is `USERS_ACCESS` (shown as "Security"); `ROLES_PRIVILEGES` and `DATA_SECURITY` are retired. Grants are copied first, pages (with their tabs, in one order: Roles, Privileges, Segregation of Duties, Data Objects, Organizations), setup types and menu entries move, the old features go last (script `42-feature-structure/07`). Whoever manages users now also manages roles, SoD rules and data objects (accepted).
 - Code now asking for `USERS_ACCESS` only: `xxfnd_user_pkg` (assign roles), `xxfnd_vpd_pkg` (data access rules), page 186 (organizations), the global page (role edit and create links); tests r79 and r123 follow.
 - The two data-access models (release-79 rules, release-96 data objects) are untouched; a separate check follows.
+
+## #403 workflow (folders and docs; privileges not merged yet)
+
+- Workflow setup, approval setup, workflow monitor, change approvals and information requests (page 50, RFI package, tables, types, task definitions, workflow) are one feature folder `features/workflow`; docs merged into `docs/components/workflow/`. Page 143 stays in My Work.
+- Privileges are NOT merged yet: `WORKFLOW_MONITOR.MANAGE` makes a person the business administrator of every task (Super Administrator; used in `xxfnd_workflow_pkg`, `xxfnd_rfi_pkg`, `xxfnd_user_pkg`) and `CHANGE_APPROVALS` is the approver privilege of KYC's compliance roles; one set would give every setup administrator task administration, and every approver the setup pages. Waiting for a decision.
