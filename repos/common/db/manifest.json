@@ -814,8 +814,8 @@
   ],
   "source_index": 80,
   "units": [
-   "common/features/app-settings/db/package_specs/xxfnd_app_setting_pkg.pks",
-   "common/features/app-settings/db/package_bodies/xxfnd_app_setting_pkg.pkb"
+   "common/features/applications/db/package_specs/xxfnd_app_setting_pkg.pks",
+   "common/features/applications/db/package_bodies/xxfnd_app_setting_pkg.pkb"
   ]
  },
  {

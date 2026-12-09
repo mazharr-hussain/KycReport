@@ -7,8 +7,8 @@ On top of COMMON 144. Built one issue at a time; each section below is added whe
 | #395 | attachments | done (offline checks) |
 | #396 | communications | done (offline checks) |
 | #397 | feedback | done (offline checks) |
-| #394 | applications | waiting for a decision (see QUESTIONS) |
-| #398 | integrations | todo |
+| #394 | applications | folders and docs done; privilege merge waiting for a decision |
+| #398 | integrations | done (docs only) |
 | #399 | my-work | done (offline checks) |
 | #400 | platform | done (offline checks) |
 | #401 | reference-data | done (offline checks) |
@@ -67,3 +67,17 @@ Rules: page numbers, names, aliases, package and table names stay; one privilege
 
 - Workflow setup, approval setup, workflow monitor, change approvals and information requests (page 50, RFI package, tables, types, task definitions, workflow) are one feature folder `features/workflow`; docs merged into `docs/components/workflow/`. Page 143 stays in My Work.
 - Privileges are NOT merged yet: `WORKFLOW_MONITOR.MANAGE` makes a person the business administrator of every task (Super Administrator; used in `xxfnd_workflow_pkg`, `xxfnd_rfi_pkg`, `xxfnd_user_pkg`) and `CHANGE_APPROVALS` is the approver privilege of KYC's compliance roles; one set would give every setup administrator task administration, and every approver the setup pages. Waiting for a decision.
+
+## #394 applications (folders and docs; privileges not merged yet)
+
+- Application settings (10022, 10023), optional features (10020, 10021) and application menu (167 - 169) are part of `features/applications`; docs merged into `docs/components/applications/`.
+- Privileges are NOT merged yet: KYC's System Administrator holds `APP_SETTINGS.VIEW/MANAGE` to maintain the settings of its own application, and one set with `APPLICATIONS` would give that role the Applications pages too. Waiting for a decision.
+
+## #398 integrations
+
+- Nothing moves (already one folder, one privilege set `INTEGRATIONS`). Requirements note added; the READMEs of all features now name the new features in "Depends on" / "Used by" (one pass over all of them).
+
+## Whole release
+
+- Ten feature folders under `features/`, ten docs folders under `docs/components/`, 81 pages in the features (page 113 removed), manifest units re-pathed and valid, upgrade steps `42-feature-structure/01 - 07` (every step adds, then copies, then removes; each is safe to re-run).
+- Not generated here (the pipeline does it): `SOURCE-MAP.json`, `db/deploy`, `technical.md`.

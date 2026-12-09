@@ -3,19 +3,19 @@
 COMMON component, module Platform (feature `APPLICATIONS`).
 
 ## Purpose
-Registered applications, the common functions switched on for each, their setup.
+Registered applications, the common functions switched on for each, their setup, the application settings and optional features of each, and the navigation (menu) of every application.
 
 ## Usage
-IT registers (onboards) every application here (pages 160, 166), defines setup types and levels (162, 163), sees which applications subscribe to COMMON masters (164) and follows the application journey (165). Release 106: access to COMMON screens comes from the privileges of the application's roles (no "managed in the application").
+IT registers (onboards) every application here (pages 160, 166), defines setup types and levels (162, 163), sees which applications subscribe to COMMON masters (164) and follows the application journey (165). Pages 10022 / 10023 list and change the APEX application settings of the running application; 10020 / 10021 include or exclude an application's build options named "Feature - ..."; 167 / 168 the menu of one application and 169 every page of every application (privilege, In Menus Of, Linked From, Opened From). Release 106: access to COMMON screens comes from the privileges of the application's roles (no "managed in the application").
 
 ## Benefit
 One register of every application: COMMON knows each application, its APEX ID and schema, and grants and scopes everything (security, setup, workflow) by it.
 
 ## Depends on (objects of these components are named in its files)
-workflow, attachments, platform, security, reference-data, integrations, communications
+attachments, communications, integrations, platform, reference-data, security, workflow
 
 ## Used by (COMMON components)
-app-settings, application-menu, workflow, attachments, platform, security, reference-data, feedback, integrations, communications, optional-features
+attachments, communications, feedback, integrations, platform, reference-data, security, workflow
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema). Script `db/admin/onboard-application.sql` (as XXFUSION) registers a new application; its schema then gets the grants.
@@ -28,6 +28,9 @@ COMMON (application 135) is installed in schema XXFUSION in the install order of
 - 164 Subscriptions (`pages/p00164-subscriptions.apx`)
 - 165 Application Journey (`pages/p00165-application-journey.apx`)
 - 166 Application (`pages/p00166-application.apx`)
+- 167 Application Menu (`pages/p00167-application-menu.apx`), 168 Menu Entry (`pages/p00168-menu-entry.apx`), 169 All Pages (`pages/p00169-all-pages.apx`)
+- 10020 Optional Features (`pages/p10020-optional-features.apx`), 10021 Optional Feature (`pages/p10021-optional-feature.apx`)
+- 10022 Application Settings (`pages/p10022-application-settings.apx`), 10023 Application Setting (`pages/p10023-application-setting.apx`)
 
 ### Shared components
 - `shared-components/lists.apx`
@@ -35,13 +38,13 @@ COMMON (application 135) is installed in schema XXFUSION in the install order of
 ## Database objects (schema XXFUSION)
 - tables: `XXFND_APPLICATIONS`, `XXFND_APPLICATION_FUNCTIONS`, `XXFND_SETUP_TYPES`
 - views: `XXFND_ADMIN_APPLICATIONS_V`, `XXFND_ADMIN_MENU_V`, `XXFND_MODULES_V`, `XXFND_SETUP_COLUMNS_V`, `XXFND_SETUP_ROWS_V`, `XXFND_SETUP_TABLES_V`
-- packages: `XXFND_APPLICATION_PKG`, `XXFND_SETUP_TYPE_PKG`
+- packages: `XXFND_APPLICATION_PKG`, `XXFND_APP_SETTING_PKG`, `XXFND_SETUP_TYPE_PKG`
 - sequences: `XXFND_APPLICATIONS_S`
 - triggers: `XXFND_APPLICATIONS_ID`
 - seed: `XXFND_APPLICATIONS`
 
 ## Roles and privileges
-Privileges `APPLICATIONS.<action>` for VIEW, CREATE, MANAGE (VIEW opens its pages, CREATE adds, MANAGE changes and deletes); a page opens with the privilege on the feature it is mapped to.
+Privileges today: `APPLICATIONS.<action>` (pages 160, 162 - 166), `APP_SETTINGS.<action>` (10022, 10023), `OPTIONAL_FEATURES.<action>` (10020, 10021) and `APPLICATION_MENU.<action>` (167 - 169), each VIEW, CREATE, MANAGE (APP_SETTINGS and OPTIONAL_FEATURES: VIEW, MANAGE). They are NOT merged into one set yet: KYC's System Administrator holds `APP_SETTINGS` for the settings of its own application, and one set would give it the Applications pages (register applications, setup types, subscriptions) too. Decision pending (COMMON 145, #394).
 Roles at install: Common Administrator (COMMON_ADMIN) holds every privilege of an admin feature (19c); other roles get them from the COMMON console.
 
 ## How another application uses it
