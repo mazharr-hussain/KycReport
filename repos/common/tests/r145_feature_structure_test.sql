@@ -68,5 +68,13 @@ begin
     check_(l_n = 1, 'the feature is Platform, in the module Platform');
     select count(*) into l_n from xxfnd_setup_types where feature_code in ('AUDIT_LOG', 'RETENTION') or form_page_id = 113;
     check_(l_n = 0, 'no setup type points to a retired feature or page 113');
+
+    ---------------------------------------------------------------- #401 reference-data (the set is LOOKUPS, shown as Reference Data)
+    gone_('FLEXFIELDS');
+    pages_('LOOKUPS', '101,102,150,151,152,153');
+    select count(*) into l_n from xxfnd_features where feature_code = 'LOOKUPS' and feature_name = 'Reference Data';
+    check_(l_n = 1, 'the feature is named Reference Data');
+    select count(*) into l_n from xxfnd_setup_types where feature_code = 'FLEXFIELDS';
+    check_(l_n = 0, 'the flexfield setup types belong to Reference Data');
 end;
 /

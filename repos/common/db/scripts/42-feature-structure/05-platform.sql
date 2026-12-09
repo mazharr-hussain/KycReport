@@ -5,8 +5,8 @@
 --   their tabs), setup types and menu entries move to it and the roles that held them keep the same level (VIEW -> VIEW,
 --   MANAGE -> MANAGE; a role that held only CREATE gets VIEW). Page 113 (Retention Policy) is gone: it was not reachable
 --   since release 81 (the policy page shows a message only). Steps 21, 27, 33 and 41g register the old codes again on every
---   run; this step takes them away again (a re-run changes nothing). The per-application switches of the retired
---   functions (XXFND_APPLICATION_FUNCTIONS) are not carried over: no application gains access it did not have.
+--   run; this step takes them away again (a re-run changes nothing). An application whose administrators
+--   maintained a retired function's setup (XXFND_APPLICATION_FUNCTIONS.MANAGED_IN_APP_FLAG = Y) keeps that for the set.
 --------------------------------------------------------------------------------
 declare
     c_into constant varchar2(30) := 'PLATFORM_ACTIVITY';
@@ -36,6 +36,12 @@ begin
                 xxfnd_privilege_pkg.unregister_feature_page('COMMON', p.page_id);
                 xxfnd_privilege_pkg.register_feature_page('COMMON', c_into, p.page_id, p.tab_label, p.tab_sequence);
             end loop;
+            -- an application whose administrators maintain the retired function's setup keeps that for the set
+            merge into xxfnd_application_functions t
+            using (select application_code, max(managed_in_app_flag) m from xxfnd_application_functions
+                    where feature_code = f.code group by application_code) s
+               on (t.application_code = s.application_code and t.feature_code = c_into)
+             when matched then update set t.managed_in_app_flag = 'Y' where s.m = 'Y' and t.managed_in_app_flag <> 'Y';
             update xxfnd_setup_types set feature_code = c_into where feature_code = f.code;
             update xxfnd_app_menu_entries set feature_code = c_into where feature_code = f.code;
             xxfnd_privilege_pkg.unregister_feature('COMMON', f.code);

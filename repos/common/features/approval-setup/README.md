@@ -12,7 +12,7 @@ Pages 148 / 149: approval types and rules (conditions, steps, approvers).
 Approval chains are data (AME style), not code.
 
 ## Depends on (objects of these components are named in its files)
-applications, data-security, lookups, roles-privileges, workflow-setup
+applications, data-security, reference-data, roles-privileges, workflow-setup
 
 ## Used by (COMMON components)
 applications, information-requests, my-work, workflow-setup

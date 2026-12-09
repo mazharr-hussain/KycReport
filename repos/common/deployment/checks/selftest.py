@@ -32,18 +32,18 @@ def case(root, name, files, want_tests, want_pages):
 
 with tempfile.TemporaryDirectory() as root:
     git('init', '-q', cwd=root); git('config', 'user.email', 't@t', cwd=root); git('config', 'user.name', 't', cwd=root)
-    write(root, 'repos/common/features/lookups/db/package_bodies/xxfnd_lookup_pkg.pkb')
-    write(root, 'repos/common/features/lookups/tests/r90_lookup_test.sql')
-    write(root, 'repos/common/features/lookups/pages/p00102-lookups.apx')
+    write(root, 'repos/common/features/reference-data/db/package_bodies/xxfnd_lookup_pkg.pkb')
+    write(root, 'repos/common/features/reference-data/tests/r90_lookup_test.sql')
+    write(root, 'repos/common/features/reference-data/pages/p00102-lookups.apx')
     write(root, 'repos/common/tests/r78_common_test.sql', 'begin xxfnd_lookup_pkg.x; end;\n')
     write(root, 'repos/common/tests/r79_other_test.sql', 'begin null; end;\n')
     git('add', '-A', cwd=root); git('commit', '-qm', 'start', cwd=root)
     results = [
-        case(root, 'a page only', {'repos/common/features/lookups/pages/p00102-lookups.apx': 'y\n'},
-             'repos/common/features/lookups/tests/r90_lookup_test.sql', '1 102'),
+        case(root, 'a page only', {'repos/common/features/reference-data/pages/p00102-lookups.apx': 'y\n'},
+             'repos/common/features/reference-data/tests/r90_lookup_test.sql', '1 102'),
         case(root, 'a package: its feature tests and the release tests that name it',
-             {'repos/common/features/lookups/db/package_bodies/xxfnd_lookup_pkg.pkb': 'y\n'},
-             'repos/common/features/lookups/tests/r90_lookup_test.sql repos/common/tests/r78_common_test.sql', '1'),
+             {'repos/common/features/reference-data/db/package_bodies/xxfnd_lookup_pkg.pkb': 'y\n'},
+             'repos/common/features/reference-data/tests/r90_lookup_test.sql repos/common/tests/r78_common_test.sql', '1'),
         case(root, 'a test file only', {'repos/common/tests/r79_other_test.sql': 'begin null; null; end;\n'},
              'repos/common/tests/r79_other_test.sql', '1'),
         case(root, 'the framework: everything', {'repos/common/db/framework/x.sql': 'y\n'}, 'ALL', 'ALL'),
@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory() as root:
     ]
     out = subprocess.run([sys.executable, os.path.join(HERE, 'affected.py'), '--objects', 'XXFND_LOOKUP_PKG'], cwd=root,
                          capture_output=True, text=True, check=True).stdout.strip()
-    want = 'db_tests=repos/common/features/lookups/tests/r90_lookup_test.sql repos/common/tests/r78_common_test.sql'
+    want = 'db_tests=repos/common/features/reference-data/tests/r90_lookup_test.sql repos/common/tests/r78_common_test.sql'
     print(('PASS ' if out == want else 'FAIL ') + f'objects mode: {out}')
     results.append(out == want)
 

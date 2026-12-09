@@ -12,7 +12,7 @@ Pages 114 / 115 (delegations), 145 / 146 (task deadlines and escalation), 147 (p
 One workflow engine around APEX workflows and tasks: start / end / state, deadlines, delegations, notifications.
 
 ## Depends on (objects of these components are named in its files)
-applications, approval-setup, platform, change-approvals, communications, data-security, information-requests, lookups, roles-privileges, users-access
+applications, approval-setup, platform, change-approvals, communications, data-security, information-requests, reference-data, roles-privileges, users-access
 
 ## Used by (COMMON components)
 applications, approval-setup, change-approvals, data-security, my-work, information-requests, communications, workflow-monitor

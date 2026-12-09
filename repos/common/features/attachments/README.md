@@ -12,10 +12,10 @@ Pages 130-137: document entities, categories, attachment pages (who may change w
 One document store and one set of rules (types, sizes, permissions) for every application.
 
 ## Depends on (objects of these components are named in its files)
-applications, platform, data-security, integrations, lookups
+applications, platform, data-security, integrations, reference-data
 
 ## Used by (COMMON components)
-applications, change-approvals, flexfields, integrations, lookups, my-work, communications, roles-privileges, users-access
+applications, change-approvals, reference-data, integrations, my-work, communications, roles-privileges, users-access
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema). Documents are kept in the database until a server is set up (Integrations > Servers, Storage).

@@ -11,8 +11,8 @@ On top of COMMON 144. Built one issue at a time; each section below is added whe
 | #398 | integrations | todo |
 | #399 | my-work | done (offline checks) |
 | #400 | platform | done (offline checks) |
-| #401 | reference-data | next |
-| #402 | security | todo |
+| #401 | reference-data | done (offline checks) |
+| #402 | security | next |
 | #403 | workflow | todo |
 
 Rules: page numbers, names, aliases, package and table names stay; one privilege code per feature; upgrade scripts add, copy, then delete.
@@ -46,6 +46,12 @@ Rules: page numbers, names, aliases, package and table names stay; one privilege
 
 - Six folders (data-model, data-tools, data-purge, platform-activity, audit-log, retention) are one feature folder `features/platform`; docs merged into `docs/components/platform/`.
 - Page 113 (Retention Policy) removed (unreachable since release 81) with the LOV `retention-action` and its mentions; setup type RETENTION_POLICIES has no form page. The LOV `jurisdiction` stays: KYC's page 139 uses it from COMMON (`@/135/lov-jurisdiction`); it moves to reference-data with #401.
-- Privileges: the surviving set is `PLATFORM_ACTIVITY` (shown as "Platform", VIEW, MANAGE). Roles that held VIEW / MANAGE of the retired `DATA_MODEL`, `DATA_TOOLS`, `AUDIT_LOG`, `RETENTION` keep the same level; CREATE-only holders get VIEW. Pages (with their tabs), setup types and menu entries move to it (script `42-feature-structure/05`). Audit Log and Retention now show in the Platform module. The per-application switches of the retired functions are not carried over (nobody gains access).
+- Privileges: the surviving set is `PLATFORM_ACTIVITY` (shown as "Platform", VIEW, MANAGE). Roles that held VIEW / MANAGE of the retired `DATA_MODEL`, `DATA_TOOLS`, `AUDIT_LOG`, `RETENTION` keep the same level; CREATE-only holders get VIEW. Pages (with their tabs), setup types and menu entries move to it (script `42-feature-structure/05`). Audit Log and Retention now show in the Platform module. An application whose administrators maintained a retired function's setup (managed-in-app switch) keeps that for the set.
 - Code: `xxfnd_data_model_pkg` and `xxfnd_data_tool_pkg` check `PLATFORM_ACTIVITY.MANAGE`; the "not allowed" message text names Platform - Manage.
 - Tests: `r89_data_model_test.sql`, `r78_common_test.sql` (old codes) and `r145_feature_structure_test.sql`.
+
+## #401 reference-data
+
+- Lookups and flexfields (value sets, descriptive flexfields) are one feature folder `features/reference-data`; docs merged into `docs/components/reference-data/`. The LOV `jurisdiction` moved here from platform (KYC's page 139 uses it). `deployment/checks/selftest.py` fixture paths follow (self test still passes).
+- Privileges: the surviving set is `LOOKUPS` (shown as "Reference Data"). Roles that held the retired `FLEXFIELDS` set keep the same level; pages (with their tabs), setup types and menu entries move to it; the managed-in-app switch is kept for the set (script `42-feature-structure/06`). Because it is one set, a role that held only Lookups now also reaches value sets and flexfields.
+- KYC's `kyc_functions_test.sql` still switches the function `FLEXFIELDS` (an old test of the removed `XXFND_APP_FUNCTION_PKG`); it is not changed here.

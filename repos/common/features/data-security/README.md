@@ -12,7 +12,7 @@ Pages 180 / 181: data access rules (table, column, allowed values), assigned to 
 Row-level security (VPD) for every application from one set of rules.
 
 ## Depends on (objects of these components are named in its files)
-applications, lookups, roles-privileges, users-access, workflow-setup
+applications, reference-data, roles-privileges, users-access, workflow-setup
 
 ## Used by (COMMON components)
 applications, approval-setup, attachments, change-approvals, platform, information-requests, communications, roles-privileges, users-access, workflow-setup

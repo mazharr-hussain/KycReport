@@ -12,10 +12,10 @@ Pages 103 / 104 maintain users (local or SSO, mapped to employees); page 183 ass
 One user record and one role assignment for all applications; sign-in and authorization rules in one place.
 
 ## Depends on (objects of these components are named in its files)
-applications, attachments, platform, change-approvals, data-security, flexfields, integrations, lookups, roles-privileges
+applications, attachments, platform, change-approvals, data-security, reference-data, integrations, roles-privileges
 
 ## Used by (COMMON components)
-applications, change-approvals, data-security, my-work, lookups, communications, roles-privileges, workflow-setup
+applications, change-approvals, data-security, my-work, reference-data, communications, roles-privileges, workflow-setup
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema). Single sign-on: the Fusion web credential and FUSION_BASE_URL (Fusion HCM worker sync).

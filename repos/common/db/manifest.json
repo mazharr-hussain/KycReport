@@ -66,8 +66,8 @@
   ],
   "source_index": 4,
   "units": [
-   "common/features/lookups/db/tables/xxfnd_lookup_types.sql",
-   "common/features/lookups/db/tables/xxfnd_lookup_values.sql",
+   "common/features/reference-data/db/tables/xxfnd_lookup_types.sql",
+   "common/features/reference-data/db/tables/xxfnd_lookup_values.sql",
    "common/db/scripts/01-common-tables-xxfnd-part-1-of-3/03-ensure_table-xxfnd_lookup_values_tl.sql",
    "common/db/tables/xxhr_employees.sql",
    "common/features/roles-privileges/db/tables/xxfnd_roles.sql",
@@ -104,10 +104,10 @@
    "common/features/attachments/db/tables/xxfnd_attached_documents.sql",
    "common/features/attachments/db/tables/xxfnd_entity_containers.sql",
    "common/features/workflow-setup/db/tables/xxfnd_wf_delegations.sql",
-   "common/features/flexfields/db/tables/xxfnd_value_sets.sql",
-   "common/features/flexfields/db/tables/xxfnd_df_flexfields.sql",
+   "common/features/reference-data/db/tables/xxfnd_value_sets.sql",
+   "common/features/reference-data/db/tables/xxfnd_df_flexfields.sql",
    "common/db/scripts/02-common-tables-xxfnd-part-2-of-3/09-ensure_table-xxfnd_df_flexfields_tl.sql",
-   "common/features/flexfields/db/tables/xxfnd_df_contexts.sql"
+   "common/features/reference-data/db/tables/xxfnd_df_contexts.sql"
   ]
  },
  {
@@ -120,7 +120,7 @@
   "source_index": 6,
   "units": [
    "common/db/scripts/03-common-tables-xxfnd-part-3-of-3/01-ensure_table-xxfnd_df_contexts_tl.sql",
-   "common/features/flexfields/db/tables/xxfnd_df_segments.sql",
+   "common/features/reference-data/db/tables/xxfnd_df_segments.sql",
    "common/db/scripts/03-common-tables-xxfnd-part-3-of-3/03-ensure_table-xxfnd_df_segments_tl.sql"
   ]
  },
@@ -231,8 +231,8 @@
   "source_index": 12,
   "units": [
    "common/db/scripts/05c-lookups-package/01-add_column-xxfnd_lookup_values-tone.sql",
-   "common/features/lookups/db/package_specs/xxfnd_lookup_pkg.pks",
-   "common/features/lookups/db/package_bodies/xxfnd_lookup_pkg.pkb"
+   "common/features/reference-data/db/package_specs/xxfnd_lookup_pkg.pks",
+   "common/features/reference-data/db/package_bodies/xxfnd_lookup_pkg.pkb"
   ]
  },
  {
@@ -272,7 +272,7 @@
   ],
   "source_index": 15,
   "units": [
-   "common/features/lookups/db/triggers/xxfnd_lookup_values_lvl.sql",
+   "common/features/reference-data/db/triggers/xxfnd_lookup_values_lvl.sql",
    "common/db/triggers/xxhr_employees_ins.sql",
    "common/features/roles-privileges/db/triggers/xxfnd_sod_rules_order.sql"
   ]
@@ -287,14 +287,14 @@
   ],
   "source_index": 16,
   "units": [
-   "common/features/lookups/db/views/xxfnd_lookup_values_vl.sql",
+   "common/features/reference-data/db/views/xxfnd_lookup_values_vl.sql",
    "common/features/attachments/db/views/xxfnd_document_categories_vl.sql",
    "common/features/attachments/db/views/xxfnd_document_entities_vl.sql",
    "common/features/attachments/db/views/xxfnd_attached_documents_v.sql",
    "common/db/scripts/09-views/05-xxfnd_attach_pkg-add_version.sql",
    "common/features/attachments/db/views/xxfnd_document_versions_v.sql",
    "common/db/scripts/09-views/07-step.sql",
-   "common/features/flexfields/db/views/xxfnd_df_contexts_vl.sql",
+   "common/features/reference-data/db/views/xxfnd_df_contexts_vl.sql",
    "common/db/scripts/09-views/09-drop_object-xxfnd_df_segments_vl.sql",
    "common/features/integrations/db/views/xxfnd_integration_changes_v.sql",
    "common/db/scripts/09-views/11-step.sql",
@@ -379,7 +379,7 @@
   ],
   "source_index": 20,
   "units": [
-   "common/features/flexfields/db/package_specs/xxfnd_dff_pkg.pks"
+   "common/features/reference-data/db/package_specs/xxfnd_dff_pkg.pks"
   ]
  },
  {
@@ -393,7 +393,7 @@
   "source_index": 21,
   "units": [
    "common/db/scripts/11-flexfield-runtime-part-2-of-2/01-add_column-xxfnd_value_sets.sql",
-   "common/features/flexfields/db/package_bodies/xxfnd_dff_pkg.pkb"
+   "common/features/reference-data/db/package_bodies/xxfnd_dff_pkg.pkb"
   ]
  },
  {
@@ -406,9 +406,9 @@
   ],
   "source_index": 22,
   "units": [
-   "common/features/flexfields/db/triggers/xxfnd_df_flexfields_chk.sql",
-   "common/features/flexfields/db/triggers/xxfnd_df_segments_chk.sql",
-   "common/features/flexfields/db/triggers/xxfnd_df_contexts_protect.sql",
+   "common/features/reference-data/db/triggers/xxfnd_df_flexfields_chk.sql",
+   "common/features/reference-data/db/triggers/xxfnd_df_segments_chk.sql",
+   "common/features/reference-data/db/triggers/xxfnd_df_contexts_protect.sql",
    "common/db/scripts/12-flexfield-setup/04-drop_object-xxfnd_dff_setup_pkg.sql"
   ]
  },
@@ -1165,7 +1165,8 @@
    "common/db/scripts/42-feature-structure/02-communications-notifications.sql",
    "common/db/scripts/42-feature-structure/03-feedback.sql",
    "common/db/scripts/42-feature-structure/04-my-work.sql",
-   "common/db/scripts/42-feature-structure/05-platform.sql"
+   "common/db/scripts/42-feature-structure/05-platform.sql",
+   "common/db/scripts/42-feature-structure/06-reference-data.sql"
   ]
  }
 ]

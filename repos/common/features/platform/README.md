@@ -12,7 +12,7 @@ Page 170 (Platform Activity: page views, top users, errors, page performance), 1
 One place for IT to see how the platform runs, to reset test environments safely, and to read the audit trail; an application never deletes COMMON rows with its own SQL.
 
 ## Depends on (objects of these components are named in its files)
-applications, attachments, communications, lookups, security, workflow
+applications, attachments, communications, reference-data, security, workflow
 
 ## Used by (COMMON components)
 applications, attachments, integrations, reference-data, security, workflow
