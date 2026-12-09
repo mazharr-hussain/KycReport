@@ -15,5 +15,6 @@ On top of KYC 117 and COMMON 144.
 | #362 | One Documents section for requesters; Party Documents only for Compliance. |
 | Documents | The requester can remove a document on the create / edit steps while the request is editable (application process REMOVE_REQUEST_DOCUMENT). Replace = remove and add again. |
 | Autosave | Already in place for Next / Previous / Save as Draft on steps 2 and 3; Add Document opens a dialog (KYC 116), so nothing is lost. |
+| #381 | Sample data: a session that cannot be ended is written to the run log instead of being ignored (WHEN OTHERS THEN NULL removed). |
 
 Not changed: the SyntaxError message on the date field (no reproduction yet).

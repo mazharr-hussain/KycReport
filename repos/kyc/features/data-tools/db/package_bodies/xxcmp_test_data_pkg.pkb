@@ -32,7 +32,9 @@ create or replace package body xxcmp_test_data_pkg as
         if apex_application.g_instance is not null then
             apex_session.delete_session;
         end if;
-    exception when others then null;
+    exception when others then
+        -- the sample data goes on; the run log shows that the session could not be ended (release 118, #381)
+        xxfnd_util_pkg.log('session not ended: ' || substr(sqlerrm, 1, 200));
     end end_session;
 
     function dept(p_code in varchar2) return number is
