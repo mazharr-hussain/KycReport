@@ -41,6 +41,8 @@ Privileges `NOTIFICATIONS.<action>` for VIEW, CREATE, MANAGE (one set for the wh
 Roles at install: Common Administrator (COMMON_ADMIN) holds every privilege of an admin feature (19c); other roles get them from the COMMON console.
 
 ## How another application uses it
+Step by step for an application: `repos/common/docs/components/communications/app-guide.md`.
+
 1. The application is onboarded (Applications, or its own install with the generic script 00c-onboard-with-common.sql). 2. Its schema gets the grants (SELECT, REFERENCES, EXECUTE - no INSERT, UPDATE or DELETE) and creates synonyms for the COMMON objects (script 00c does both). 3. It registers its rows through the COMMON REGISTER_* routines and changes COMMON data only through COMMON routines (golden rule; no direct SQL). 4. It links to COMMON pages with link type "page in a different application" (`app: COMMON`, same session). 5. Its users get the privileges through roles in the COMMON console.
 
 E-mails: link to COMMON page 46 (`app: COMMON`) for the record (KYC: page 211); `XXFND_NOTIFY_PKG.RECORD_SENT` / `RECORD_RECEIVED` store them (only for the application's own records). Every signed-in user opens the pages (release 87). The record's contacts are offered as recipients when the application registers a contact source (`REGISTER_CONTACT_SOURCE`: a view of its schema with PK1_VALUE, CONTACT_NAME, EMAIL_ADDRESS, SELECT granted to COMMON).

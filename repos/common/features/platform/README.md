@@ -42,6 +42,8 @@ Privileges `PLATFORM_ACTIVITY.<action>` for VIEW and MANAGE (one set for the who
 Roles at install: Common Administrator (COMMON_ADMIN) holds every privilege of an admin feature (19c); other roles get them from the COMMON console.
 
 ## How another application uses it
+Step by step for an application: `repos/common/docs/components/platform/app-guide.md`.
+
 1. The application is onboarded (Applications, or its own install with the generic script 00c-onboard-with-common.sql). 2. Its schema gets the grants (SELECT, REFERENCES, EXECUTE - no INSERT, UPDATE or DELETE) and creates synonyms for the COMMON objects (script 00c does both). 3. It registers its rows through the COMMON REGISTER_* routines and changes COMMON data only through COMMON routines (golden rule; no direct SQL). 4. It links to COMMON pages with link type "page in a different application" (`app: COMMON`, same session). 5. Its users get the privileges through roles in the COMMON console.
 
 The application registers its tools with `XXFND_DATA_TOOL_PKG.REGISTER_TOOL` (KYC: Purge and Sample Data), its table groups with `XXFND_DATA_MODEL_PKG.REGISTER_TABLE_GROUP`, and its purge calls `XXFND_PURGE_PKG.PURGE_APPLICATION`. Audit triggers are created with `XXFND_AUDIT_PKG.CREATE_AUDIT_TRIGGER`.

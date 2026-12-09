@@ -43,6 +43,8 @@ Privileges `INTEGRATIONS.<action>` for VIEW, CREATE, MANAGE (VIEW opens its page
 Roles at install: Common Administrator (COMMON_ADMIN) holds every privilege of an admin feature (19c); other roles get them from the COMMON console.
 
 ## How another application uses it
+Step by step for an application: `repos/common/docs/components/integrations/app-guide.md`.
+
 1. The application is onboarded (Applications, or its own install with the generic script 00c-onboard-with-common.sql). 2. Its schema gets the grants (SELECT, REFERENCES, EXECUTE - no INSERT, UPDATE or DELETE) and creates synonyms for the COMMON objects (script 00c does both). 3. It registers its rows through the COMMON REGISTER_* routines and changes COMMON data only through COMMON routines (golden rule; no direct SQL). 4. It links to COMMON pages with link type "page in a different application" (`app: COMMON`, same session). 5. Its users get the privileges through roles in the COMMON console.
 
 The application registers its purposes with `XXFND_INTEGRATION_PKG.REGISTER_PURPOSE` (KYC: 18h) and calls a service with `CALL` (logged, retried with `RETRY`).

@@ -38,6 +38,8 @@ COMMON (application 135) is installed in schema XXFUSION in the install order of
 Privileges `MY_TASKS.<action>` (one set for the whole feature): VIEW and MANAGE, held by every role (each user then acts only on what the data and the task allow); CREATE = see the COMMON Home (page 1 and the post-login redirect), held by the Common Administrator and any role the COMMON console gives it. The earlier `COMMON_HOME` privilege is retired (COMMON 145).
 
 ## How another application uses it
+Step by step for an application: `repos/common/docs/components/my-work/app-guide.md`.
+
 1. The application is onboarded (Applications, or its own install with the generic script 00c-onboard-with-common.sql). 2. Its schema gets the grants (SELECT, REFERENCES, EXECUTE - no INSERT, UPDATE or DELETE) and creates synonyms for the COMMON objects (script 00c does both). 3. It registers its rows through the COMMON REGISTER_* routines and changes COMMON data only through COMMON routines (golden rule; no direct SQL). 4. It links to COMMON pages with link type "page in a different application" (`app: COMMON`, same session). 5. Its users get the privileges through roles in the COMMON console.
 
 Link to COMMON page 40 (`app: COMMON`, or the entry My Tasks of `XXFND_APP_MENU_V`); the tasks of the application's workflows appear by themselves. Every signed-in user opens it (release 87) and sees only their own tasks. Page 1 is not used by other applications.

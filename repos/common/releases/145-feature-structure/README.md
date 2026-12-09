@@ -85,3 +85,7 @@ Rules: page numbers, names, aliases, package and table names stay; one privilege
 
 - Ten feature folders under `features/`, ten docs folders under `docs/components/`, 81 pages in the features (page 113 removed), manifest units re-pathed and valid, upgrade steps `42-feature-structure/01 - 07` (every step adds, then copies, then removes; each is safe to re-run).
 - Not generated here (the pipeline does it): `SOURCE-MAP.json`, `db/deploy`, `technical.md`.
+
+## Guides for applications
+
+- Each feature has `docs/components/<feature>/app-guide.md`: step by step how another application uses it (what to register, the routines with real signatures, the COMMON pages to link to and their items, privileges, what not to do). Linked from every feature README and from `docs/README.md`. Examples use KYC.
