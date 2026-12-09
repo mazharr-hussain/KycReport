@@ -14,8 +14,8 @@
   },
   "xxfnd_app_setting_pkg": {
    "application": "COMMON",
-   "feature": "app-settings",
-   "file": "common/features/app-settings/db/package_specs/xxfnd_app_setting_pkg.pks",
+   "feature": "applications",
+   "file": "common/features/applications/db/package_specs/xxfnd_app_setting_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_app_storage_v": {
@@ -56,98 +56,98 @@
   },
   "xxfnd_approval_group_members": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/tables/xxfnd_approval_group_members.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_approval_group_members.sql",
    "type": "table"
   },
   "xxfnd_approval_groups": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/tables/xxfnd_approval_groups.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_approval_groups.sql",
    "type": "table"
   },
   "xxfnd_approval_pkg": {
    "application": "COMMON",
-   "feature": "change-approvals",
-   "file": "common/features/change-approvals/db/package_specs/xxfnd_approval_pkg.pks",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/package_specs/xxfnd_approval_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_approval_rule_conds": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/tables/xxfnd_approval_rule_conds.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_approval_rule_conds.sql",
    "type": "table"
   },
   "xxfnd_approval_rule_pkg": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/package_specs/xxfnd_approval_rule_pkg.pks",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/package_specs/xxfnd_approval_rule_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_approval_rule_steps": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/tables/xxfnd_approval_rule_steps.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_approval_rule_steps.sql",
    "type": "table"
   },
   "xxfnd_approval_rule_steps_type": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/triggers/xxfnd_approval_rule_steps_type.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/triggers/xxfnd_approval_rule_steps_type.sql",
    "type": "trigger"
   },
   "xxfnd_approval_rules": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/tables/xxfnd_approval_rules.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_approval_rules.sql",
    "type": "table"
   },
   "xxfnd_approval_rules_bi": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/triggers/xxfnd_approval_rules_bi.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/triggers/xxfnd_approval_rules_bi.sql",
    "type": "trigger"
   },
   "xxfnd_approval_step_row": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/types/xxfnd_approval_step_row.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/types/xxfnd_approval_step_row.sql",
    "type": "type"
   },
   "xxfnd_approval_step_tab": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/types/xxfnd_approval_step_tab.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/types/xxfnd_approval_step_tab.sql",
    "type": "type"
   },
   "xxfnd_approval_txn_steps": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/tables/xxfnd_approval_txn_steps.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_approval_txn_steps.sql",
    "type": "table"
   },
   "xxfnd_approval_txns": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/tables/xxfnd_approval_txns.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_approval_txns.sql",
    "type": "table"
   },
   "xxfnd_approval_type_attrs": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/tables/xxfnd_approval_type_attrs.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_approval_type_attrs.sql",
    "type": "table"
   },
   "xxfnd_approval_types": {
    "application": "COMMON",
-   "feature": "approval-setup",
-   "file": "common/features/approval-setup/db/tables/xxfnd_approval_types.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_approval_types.sql",
    "type": "table"
   },
   "xxfnd_assignment_values": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/tables/xxfnd_assignment_values.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_assignment_values.sql",
    "type": "table"
   },
   "xxfnd_attach_pkg": {
@@ -188,14 +188,14 @@
   },
   "xxfnd_audit_log": {
    "application": "COMMON",
-   "feature": "audit-log",
-   "file": "common/features/audit-log/db/tables/xxfnd_audit_log.sql",
+   "feature": "platform",
+   "file": "common/features/platform/db/tables/xxfnd_audit_log.sql",
    "type": "table"
   },
   "xxfnd_audit_pkg": {
    "application": "COMMON",
-   "feature": "audit-log",
-   "file": "common/features/audit-log/db/package_specs/xxfnd_audit_pkg.pks",
+   "feature": "platform",
+   "file": "common/features/platform/db/package_specs/xxfnd_audit_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_communications": {
@@ -206,26 +206,26 @@
   },
   "xxfnd_config_change_row": {
    "application": "COMMON",
-   "feature": "change-approvals",
-   "file": "common/features/change-approvals/db/types/xxfnd_config_change_row.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/types/xxfnd_config_change_row.sql",
    "type": "type"
   },
   "xxfnd_config_change_tab": {
    "application": "COMMON",
-   "feature": "change-approvals",
-   "file": "common/features/change-approvals/db/types/xxfnd_config_change_tab.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/types/xxfnd_config_change_tab.sql",
    "type": "type"
   },
   "xxfnd_config_changes_v": {
    "application": "COMMON",
-   "feature": "change-approvals",
-   "file": "common/features/change-approvals/db/views/xxfnd_config_changes_v.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/views/xxfnd_config_changes_v.sql",
    "type": "view"
   },
   "xxfnd_config_tables": {
    "application": "COMMON",
-   "feature": "change-approvals",
-   "file": "common/features/change-approvals/db/tables/xxfnd_config_tables.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_config_tables.sql",
    "type": "table"
   },
   "xxfnd_contact_row": {
@@ -248,56 +248,56 @@
   },
   "xxfnd_data_dimensions": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/tables/xxfnd_data_dimensions.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_data_dimensions.sql",
    "type": "table"
   },
   "xxfnd_data_model_pkg": {
    "application": "COMMON",
-   "feature": "data-model",
-   "file": "common/features/data-model/db/package_specs/xxfnd_data_model_pkg.pks",
+   "feature": "platform",
+   "file": "common/features/platform/db/package_specs/xxfnd_data_model_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_data_objects": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/tables/xxfnd_data_objects.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_data_objects.sql",
    "type": "table"
   },
   "xxfnd_data_rule_assignments": {
    "application": "COMMON",
-   "feature": "data-security",
-   "file": "common/features/data-security/db/tables/xxfnd_data_rule_assignments.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_data_rule_assignments.sql",
    "type": "table"
   },
   "xxfnd_data_rules_assign": {
    "application": "COMMON",
-   "feature": "data-security",
-   "file": "common/features/data-security/db/triggers/xxfnd_data_rules_assign.sql",
+   "feature": "security",
+   "file": "common/features/security/db/triggers/xxfnd_data_rules_assign.sql",
    "type": "trigger"
   },
   "xxfnd_data_security_rules": {
    "application": "COMMON",
-   "feature": "data-security",
-   "file": "common/features/data-security/db/tables/xxfnd_data_security_rules.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_data_security_rules.sql",
    "type": "table"
   },
   "xxfnd_data_tool_pkg": {
    "application": "COMMON",
-   "feature": "data-tools",
-   "file": "common/features/data-tools/db/package_specs/xxfnd_data_tool_pkg.pks",
+   "feature": "platform",
+   "file": "common/features/platform/db/package_specs/xxfnd_data_tool_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_data_tool_runs": {
    "application": "COMMON",
-   "feature": "data-tools",
-   "file": "common/features/data-tools/db/tables/xxfnd_data_tool_runs.sql",
+   "feature": "platform",
+   "file": "common/features/platform/db/tables/xxfnd_data_tool_runs.sql",
    "type": "table"
   },
   "xxfnd_data_tools": {
    "application": "COMMON",
-   "feature": "data-tools",
-   "file": "common/features/data-tools/db/tables/xxfnd_data_tools.sql",
+   "feature": "platform",
+   "file": "common/features/platform/db/tables/xxfnd_data_tools.sql",
    "type": "table"
   },
   "xxfnd_ddl_pkg": {
@@ -308,62 +308,62 @@
   },
   "xxfnd_df_contexts": {
    "application": "COMMON",
-   "feature": "flexfields",
-   "file": "common/features/flexfields/db/tables/xxfnd_df_contexts.sql",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/tables/xxfnd_df_contexts.sql",
    "type": "table"
   },
   "xxfnd_df_contexts_protect": {
    "application": "COMMON",
-   "feature": "flexfields",
-   "file": "common/features/flexfields/db/triggers/xxfnd_df_contexts_protect.sql",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/triggers/xxfnd_df_contexts_protect.sql",
    "type": "trigger"
   },
   "xxfnd_df_contexts_vl": {
    "application": "COMMON",
-   "feature": "flexfields",
-   "file": "common/features/flexfields/db/views/xxfnd_df_contexts_vl.sql",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/views/xxfnd_df_contexts_vl.sql",
    "type": "view"
   },
   "xxfnd_df_flexfields": {
    "application": "COMMON",
-   "feature": "flexfields",
-   "file": "common/features/flexfields/db/tables/xxfnd_df_flexfields.sql",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/tables/xxfnd_df_flexfields.sql",
    "type": "table"
   },
   "xxfnd_df_flexfields_chk": {
    "application": "COMMON",
-   "feature": "flexfields",
-   "file": "common/features/flexfields/db/triggers/xxfnd_df_flexfields_chk.sql",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/triggers/xxfnd_df_flexfields_chk.sql",
    "type": "trigger"
   },
   "xxfnd_df_segments": {
    "application": "COMMON",
-   "feature": "flexfields",
-   "file": "common/features/flexfields/db/tables/xxfnd_df_segments.sql",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/tables/xxfnd_df_segments.sql",
    "type": "table"
   },
   "xxfnd_df_segments_chk": {
    "application": "COMMON",
-   "feature": "flexfields",
-   "file": "common/features/flexfields/db/triggers/xxfnd_df_segments_chk.sql",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/triggers/xxfnd_df_segments_chk.sql",
    "type": "trigger"
   },
   "xxfnd_dff_pkg": {
    "application": "COMMON",
-   "feature": "flexfields",
-   "file": "common/features/flexfields/db/package_specs/xxfnd_dff_pkg.pks",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/package_specs/xxfnd_dff_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_dm_app_scopes": {
    "application": "COMMON",
-   "feature": "data-model",
-   "file": "common/features/data-model/db/tables/xxfnd_dm_app_scopes.sql",
+   "feature": "platform",
+   "file": "common/features/platform/db/tables/xxfnd_dm_app_scopes.sql",
    "type": "table"
   },
   "xxfnd_dm_table_groups": {
    "application": "COMMON",
-   "feature": "data-model",
-   "file": "common/features/data-model/db/tables/xxfnd_dm_table_groups.sql",
+   "feature": "platform",
+   "file": "common/features/platform/db/tables/xxfnd_dm_table_groups.sql",
    "type": "table"
   },
   "xxfnd_doc_category_usages": {
@@ -422,8 +422,8 @@
   },
   "xxfnd_effective_access_v": {
    "application": "COMMON",
-   "feature": "roles-privileges",
-   "file": "common/features/roles-privileges/db/views/xxfnd_effective_access_v.sql",
+   "feature": "security",
+   "file": "common/features/security/db/views/xxfnd_effective_access_v.sql",
    "type": "view"
   },
   "xxfnd_entity_containers": {
@@ -446,14 +446,14 @@
   },
   "xxfnd_feature_pages": {
    "application": "COMMON",
-   "feature": "roles-privileges",
-   "file": "common/features/roles-privileges/db/tables/xxfnd_feature_pages.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_feature_pages.sql",
    "type": "table"
   },
   "xxfnd_features": {
    "application": "COMMON",
-   "feature": "roles-privileges",
-   "file": "common/features/roles-privileges/db/tables/xxfnd_features.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_features.sql",
    "type": "table"
   },
   "xxfnd_int_purposes_mc": {
@@ -494,32 +494,32 @@
   },
   "xxfnd_lookup_pkg": {
    "application": "COMMON",
-   "feature": "lookups",
-   "file": "common/features/lookups/db/package_specs/xxfnd_lookup_pkg.pks",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/package_specs/xxfnd_lookup_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_lookup_types": {
    "application": "COMMON",
-   "feature": "lookups",
-   "file": "common/features/lookups/db/tables/xxfnd_lookup_types.sql",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/tables/xxfnd_lookup_types.sql",
    "type": "table"
   },
   "xxfnd_lookup_values": {
    "application": "COMMON",
-   "feature": "lookups",
-   "file": "common/features/lookups/db/tables/xxfnd_lookup_values.sql",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/tables/xxfnd_lookup_values.sql",
    "type": "table"
   },
   "xxfnd_lookup_values_lvl": {
    "application": "COMMON",
-   "feature": "lookups",
-   "file": "common/features/lookups/db/triggers/xxfnd_lookup_values_lvl.sql",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/triggers/xxfnd_lookup_values_lvl.sql",
    "type": "trigger"
   },
   "xxfnd_lookup_values_vl": {
    "application": "COMMON",
-   "feature": "lookups",
-   "file": "common/features/lookups/db/views/xxfnd_lookup_values_vl.sql",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/views/xxfnd_lookup_values_vl.sql",
    "type": "view"
   },
   "xxfnd_messages": {
@@ -548,44 +548,44 @@
   },
   "xxfnd_notification_templates": {
    "application": "COMMON",
-   "feature": "notifications",
-   "file": "common/features/notifications/db/tables/xxfnd_notification_templates.sql",
+   "feature": "communications",
+   "file": "common/features/communications/db/tables/xxfnd_notification_templates.sql",
    "type": "table"
   },
   "xxfnd_notifications": {
    "application": "COMMON",
-   "feature": "notifications",
-   "file": "common/features/notifications/db/tables/xxfnd_notifications.sql",
+   "feature": "communications",
+   "file": "common/features/communications/db/tables/xxfnd_notifications.sql",
    "type": "table"
   },
   "xxfnd_notify_channels": {
    "application": "COMMON",
-   "feature": "notifications",
-   "file": "common/features/notifications/db/tables/xxfnd_notify_channels.sql",
+   "feature": "communications",
+   "file": "common/features/communications/db/tables/xxfnd_notify_channels.sql",
    "type": "table"
   },
   "xxfnd_notify_events": {
    "application": "COMMON",
-   "feature": "notifications",
-   "file": "common/features/notifications/db/tables/xxfnd_notify_events.sql",
+   "feature": "communications",
+   "file": "common/features/communications/db/tables/xxfnd_notify_events.sql",
    "type": "table"
   },
   "xxfnd_notify_pkg": {
    "application": "COMMON",
-   "feature": "notifications",
-   "file": "common/features/notifications/db/package_specs/xxfnd_notify_pkg.pks",
+   "feature": "communications",
+   "file": "common/features/communications/db/package_specs/xxfnd_notify_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_notify_recipient_types": {
    "application": "COMMON",
-   "feature": "notifications",
-   "file": "common/features/notifications/db/tables/xxfnd_notify_recipient_types.sql",
+   "feature": "communications",
+   "file": "common/features/communications/db/tables/xxfnd_notify_recipient_types.sql",
    "type": "table"
   },
   "xxfnd_notify_rules": {
    "application": "COMMON",
-   "feature": "notifications",
-   "file": "common/features/notifications/db/tables/xxfnd_notify_rules.sql",
+   "feature": "communications",
+   "file": "common/features/communications/db/tables/xxfnd_notify_rules.sql",
    "type": "table"
   },
   "xxfnd_onboard_pkg": {
@@ -608,104 +608,104 @@
   },
   "xxfnd_privilege_pkg": {
    "application": "COMMON",
-   "feature": "roles-privileges",
-   "file": "common/features/roles-privileges/db/package_specs/xxfnd_privilege_pkg.pks",
+   "feature": "security",
+   "file": "common/features/security/db/package_specs/xxfnd_privilege_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_privileges": {
    "application": "COMMON",
-   "feature": "roles-privileges",
-   "file": "common/features/roles-privileges/db/tables/xxfnd_privileges.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_privileges.sql",
    "type": "table"
   },
   "xxfnd_purge_pkg": {
    "application": "COMMON",
-   "feature": "data-purge",
-   "file": "common/features/data-purge/db/package_specs/xxfnd_purge_pkg.pks",
+   "feature": "platform",
+   "file": "common/features/platform/db/package_specs/xxfnd_purge_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_qa_history_v": {
    "application": "COMMON",
-   "feature": "information-requests",
-   "file": "common/features/information-requests/db/views/xxfnd_qa_history_v.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/views/xxfnd_qa_history_v.sql",
    "type": "view"
   },
   "xxfnd_qa_row": {
    "application": "COMMON",
-   "feature": "information-requests",
-   "file": "common/features/information-requests/db/types/xxfnd_qa_row.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/types/xxfnd_qa_row.sql",
    "type": "type"
   },
   "xxfnd_qa_tab": {
    "application": "COMMON",
-   "feature": "information-requests",
-   "file": "common/features/information-requests/db/types/xxfnd_qa_tab.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/types/xxfnd_qa_tab.sql",
    "type": "type"
   },
   "xxfnd_retention_pkg": {
    "application": "COMMON",
-   "feature": "retention",
-   "file": "common/features/retention/db/package_specs/xxfnd_retention_pkg.pks",
+   "feature": "platform",
+   "file": "common/features/platform/db/package_specs/xxfnd_retention_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_retention_policies": {
    "application": "COMMON",
-   "feature": "retention",
-   "file": "common/features/retention/db/tables/xxfnd_retention_policies.sql",
+   "feature": "platform",
+   "file": "common/features/platform/db/tables/xxfnd_retention_policies.sql",
    "type": "table"
   },
   "xxfnd_rfi_pkg": {
    "application": "COMMON",
-   "feature": "information-requests",
-   "file": "common/features/information-requests/db/package_specs/xxfnd_rfi_pkg.pks",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/package_specs/xxfnd_rfi_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_rfi_rounds": {
    "application": "COMMON",
-   "feature": "information-requests",
-   "file": "common/features/information-requests/db/tables/xxfnd_rfi_rounds.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_rfi_rounds.sql",
    "type": "table"
   },
   "xxfnd_rfis": {
    "application": "COMMON",
-   "feature": "information-requests",
-   "file": "common/features/information-requests/db/tables/xxfnd_rfis.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_rfis.sql",
    "type": "table"
   },
   "xxfnd_rfis_bi": {
    "application": "COMMON",
-   "feature": "information-requests",
-   "file": "common/features/information-requests/db/triggers/xxfnd_rfis_bi.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/triggers/xxfnd_rfis_bi.sql",
    "type": "trigger"
   },
   "xxfnd_role_data_access": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/tables/xxfnd_role_data_access.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_role_data_access.sql",
    "type": "table"
   },
   "xxfnd_role_members": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/tables/xxfnd_role_members.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_role_members.sql",
    "type": "table"
   },
   "xxfnd_role_privileges": {
    "application": "COMMON",
-   "feature": "roles-privileges",
-   "file": "common/features/roles-privileges/db/tables/xxfnd_role_privileges.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_role_privileges.sql",
    "type": "table"
   },
   "xxfnd_roles": {
    "application": "COMMON",
-   "feature": "roles-privileges",
-   "file": "common/features/roles-privileges/db/tables/xxfnd_roles.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_roles.sql",
    "type": "table"
   },
   "xxfnd_roles_every_role": {
    "application": "COMMON",
-   "feature": "roles-privileges",
-   "file": "common/features/roles-privileges/db/triggers/xxfnd_roles_every_role.sql",
+   "feature": "security",
+   "file": "common/features/security/db/triggers/xxfnd_roles_every_role.sql",
    "type": "trigger"
   },
   "xxfnd_schema_pkg": {
@@ -782,14 +782,14 @@
   },
   "xxfnd_sod_rules": {
    "application": "COMMON",
-   "feature": "roles-privileges",
-   "file": "common/features/roles-privileges/db/tables/xxfnd_sod_rules.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_sod_rules.sql",
    "type": "table"
   },
   "xxfnd_sod_rules_order": {
    "application": "COMMON",
-   "feature": "roles-privileges",
-   "file": "common/features/roles-privileges/db/triggers/xxfnd_sod_rules_order.sql",
+   "feature": "security",
+   "file": "common/features/security/db/triggers/xxfnd_sod_rules_order.sql",
    "type": "trigger"
   },
   "xxfnd_storage_config": {
@@ -800,14 +800,14 @@
   },
   "xxfnd_task_alerts": {
    "application": "COMMON",
-   "feature": "workflow-setup",
-   "file": "common/features/workflow-setup/db/tables/xxfnd_task_alerts.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_task_alerts.sql",
    "type": "table"
   },
   "xxfnd_task_settings": {
    "application": "COMMON",
-   "feature": "workflow-setup",
-   "file": "common/features/workflow-setup/db/tables/xxfnd_task_settings.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_task_settings.sql",
    "type": "table"
   },
   "xxfnd_ui_pkg": {
@@ -818,50 +818,50 @@
   },
   "xxfnd_user_applications": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/tables/xxfnd_user_applications.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_user_applications.sql",
    "type": "table"
   },
   "xxfnd_user_data_access_v": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/views/xxfnd_user_data_access_v.sql",
+   "feature": "security",
+   "file": "common/features/security/db/views/xxfnd_user_data_access_v.sql",
    "type": "view"
   },
   "xxfnd_user_pkg": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/package_specs/xxfnd_user_pkg.pks",
+   "feature": "security",
+   "file": "common/features/security/db/package_specs/xxfnd_user_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_user_role_tree_v": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/views/xxfnd_user_role_tree_v.sql",
+   "feature": "security",
+   "file": "common/features/security/db/views/xxfnd_user_role_tree_v.sql",
    "type": "view"
   },
   "xxfnd_user_roles": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/tables/xxfnd_user_roles.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_user_roles.sql",
    "type": "table"
   },
   "xxfnd_user_roles_user": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/triggers/xxfnd_user_roles_user.sql",
+   "feature": "security",
+   "file": "common/features/security/db/triggers/xxfnd_user_roles_user.sql",
    "type": "trigger"
   },
   "xxfnd_user_roles_v": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/views/xxfnd_user_roles_v.sql",
+   "feature": "security",
+   "file": "common/features/security/db/views/xxfnd_user_roles_v.sql",
    "type": "view"
   },
   "xxfnd_users": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/tables/xxfnd_users.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxfnd_users.sql",
    "type": "table"
   },
   "xxfnd_util_pkg": {
@@ -872,26 +872,26 @@
   },
   "xxfnd_value_sets": {
    "application": "COMMON",
-   "feature": "flexfields",
-   "file": "common/features/flexfields/db/tables/xxfnd_value_sets.sql",
+   "feature": "reference-data",
+   "file": "common/features/reference-data/db/tables/xxfnd_value_sets.sql",
    "type": "table"
   },
   "xxfnd_vpd_pkg": {
    "application": "COMMON",
-   "feature": "data-security",
-   "file": "common/features/data-security/db/package_specs/xxfnd_vpd_pkg.pks",
+   "feature": "security",
+   "file": "common/features/security/db/package_specs/xxfnd_vpd_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_wf_delegations": {
    "application": "COMMON",
-   "feature": "workflow-setup",
-   "file": "common/features/workflow-setup/db/tables/xxfnd_wf_delegations.sql",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/tables/xxfnd_wf_delegations.sql",
    "type": "table"
   },
   "xxfnd_workflow_pkg": {
    "application": "COMMON",
-   "feature": "workflow-setup",
-   "file": "common/features/workflow-setup/db/package_specs/xxfnd_workflow_pkg.pks",
+   "feature": "workflow",
+   "file": "common/features/workflow/db/package_specs/xxfnd_workflow_pkg.pks",
    "type": "package spec"
   },
   "xxfnd_workflow_processes": {
@@ -926,8 +926,8 @@
   },
   "xxhr_organizations": {
    "application": "COMMON",
-   "feature": "users-access",
-   "file": "common/features/users-access/db/tables/xxhr_organizations.sql",
+   "feature": "security",
+   "file": "common/features/security/db/tables/xxhr_organizations.sql",
    "type": "table"
   }
  },
@@ -1485,7 +1485,6 @@
    "xxfnd_storage_config"
   ],
   "xxfnd_document_categories_vl": [
-   "apex:COMMON:pages/p00048-document.apx",
    "apex:COMMON:pages/p00049-add-documents.apx",
    "apex:COMMON:pages/p00132-document-categories.apx",
    "apex:COMMON:shared-components/lovs.apx",
@@ -1832,7 +1831,6 @@
    "xxfnd_workflow_pkg"
   ],
   "xxfnd_retention_policies": [
-   "apex:COMMON:pages/p00113-retention-policy.apx",
    "xxfnd_application_pkg",
    "xxfnd_setup_rows_v"
   ],
@@ -1979,7 +1977,6 @@
    "apex:COMMON:pages/p00000-global-page.apx"
   ],
   "xxfnd_setup_tables_v": [
-   "apex:COMMON:pages/p00113-retention-policy.apx",
    "apex:COMMON:pages/p00131-document-entity.apx",
    "apex:COMMON:pages/p00153-descriptive-flexfield.apx",
    "xxfnd_setup_columns_v",
@@ -2313,8 +2310,7 @@
   ],
   "apex:COMMON:pages/p00048-document.apx": [
    "xxfnd_attach_pkg",
-   "xxfnd_attached_documents_v",
-   "xxfnd_document_categories_vl"
+   "xxfnd_attached_documents_v"
   ],
   "apex:COMMON:pages/p00049-add-documents.apx": [
    "xxfnd_attach_pkg",
@@ -2397,10 +2393,6 @@
    "xxfnd_audit_log"
   ],
   "apex:COMMON:pages/p00112-retention-policies.apx": [],
-  "apex:COMMON:pages/p00113-retention-policy.apx": [
-   "xxfnd_retention_policies",
-   "xxfnd_setup_tables_v"
-  ],
   "apex:COMMON:pages/p00114-delegations.apx": [
    "xxfnd_wf_delegations"
   ],

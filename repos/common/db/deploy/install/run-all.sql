@@ -300,5 +300,14 @@ set define off
 @@2980-package-spec-xxfnd_data_tool_pkg.pks
 @@2990-package-body-xxfnd_data_tool_pkg.pkb
 @@3000-41g-data-tools-01-register-data-tools-feature.sql
-@@3010-99-share-with-applications-last-01-xxfnd_share_pkg-grant_to_applications.sql
-@@3020-99z-hr-old-names-drop-01-drop_object-xxfnd_employees.sql
+@@3010-42-feature-structure-01-documents-into-attachments.sql
+@@3020-42-feature-structure-02-communications-notifications.sql
+@@3030-42-feature-structure-03-feedback.sql
+@@3040-42-feature-structure-04-my-work.sql
+@@3050-42-feature-structure-05-platform.sql
+@@3060-42-feature-structure-06-reference-data.sql
+@@3070-42-feature-structure-07-security.sql
+@@3080-42-feature-structure-08-applications.sql
+@@3090-42-feature-structure-09-workflow.sql
+@@3100-99-share-with-applications-last-01-xxfnd_share_pkg-grant_to_applications.sql
+@@3110-99z-hr-old-names-drop-01-drop_object-xxfnd_employees.sql

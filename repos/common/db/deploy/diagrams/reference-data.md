@@ -1,4 +1,4 @@
-# flexfields
+# reference-data
 
 ```mermaid
 graph LR
@@ -29,6 +29,19 @@ graph LR
     xxfnd_dff_pkg --> xxfnd_lookup_values_vl
     xxfnd_dff_pkg --> xxfnd_util_pkg
     xxfnd_dff_pkg --> xxfnd_value_sets
+    xxfnd_lookup_pkg --> xxfnd_application_pkg
+    xxfnd_lookup_pkg --> xxfnd_error_pkg
+    xxfnd_lookup_pkg --> xxfnd_lookup_types
+    xxfnd_lookup_pkg --> xxfnd_lookup_values
+    xxfnd_lookup_pkg --> xxfnd_util_pkg
+    xxfnd_lookup_types --> xxfnd_ddl_pkg
+    xxfnd_lookup_values --> xxfnd_ddl_pkg
+    xxfnd_lookup_values --> xxfnd_lookup_types
+    xxfnd_lookup_values_lvl --> xxfnd_lookup_types
+    xxfnd_lookup_values_lvl --> xxfnd_lookup_values
+    xxfnd_lookup_values_lvl --> xxfnd_util_pkg
+    xxfnd_lookup_values_vl --> xxfnd_lookup_values
+    xxfnd_lookup_values_vl --> xxfnd_util_pkg
     xxfnd_value_sets --> xxfnd_ddl_pkg
     xxfnd_value_sets --> xxfnd_lookup_types
     xxfnd_value_sets --> xxfnd_lookup_values

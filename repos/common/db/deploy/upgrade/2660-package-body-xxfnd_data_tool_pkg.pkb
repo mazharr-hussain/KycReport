@@ -100,7 +100,7 @@ create or replace package body xxfnd_data_tool_pkg as
         l_n    pls_integer;
         l_id   number;
     begin
-        if not xxfnd_privilege_pkg.has_privilege('DATA_TOOLS', 'MANAGE') then
+        if not xxfnd_privilege_pkg.has_privilege('PLATFORM_ACTIVITY', 'MANAGE') then
             xxfnd_error_pkg.raise_error('XXFND_DATA_TOOL_NOT_ALLOWED');
         end if;
         begin

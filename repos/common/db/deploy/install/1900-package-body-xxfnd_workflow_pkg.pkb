@@ -207,7 +207,7 @@ create or replace package body xxfnd_workflow_pkg as
 
     function business_admins return varchar2 is
     begin
-        return users_with_privilege('WORKFLOW_MONITOR', 'MANAGE');
+        return users_with_privilege('WORKFLOW_SETUP', 'MANAGE');
     end business_admins;
 
     function due_date(p_task_definition in varchar2) return timestamp with time zone is
@@ -421,7 +421,7 @@ create or replace package body xxfnd_workflow_pkg as
 
     procedure assert_monitor is
     begin
-        if not xxfnd_privilege_pkg.has_privilege('WORKFLOW_MONITOR', 'MANAGE') then
+        if not xxfnd_privilege_pkg.has_privilege('WORKFLOW_SETUP', 'MANAGE') then
             raise_application_error(-20164, 'You are not allowed to act in the Workflow Monitor (Workflow Monitor - Manage).');
         end if;
     end assert_monitor;
@@ -480,7 +480,7 @@ create or replace package body xxfnd_workflow_pkg as
            and (upper(t.initiator) = l_user or upper(t.actual_owner) = l_user
                 or exists (select 1 from apex_task_participants p
                             where p.task_id = t.task_id and p.identity_type = 'USER' and upper(p.participant) = l_user)
-                or xxfnd_privilege_pkg.has_privilege_yn('WORKFLOW_MONITOR', 'MANAGE') = 'Y');
+                or xxfnd_privilege_pkg.has_privilege_yn('WORKFLOW_SETUP', 'MANAGE') = 'Y');
         return l_pk;
     end task_record;
 
