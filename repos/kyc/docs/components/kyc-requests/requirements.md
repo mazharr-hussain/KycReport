@@ -71,3 +71,7 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 ## Change - Add Document dialog (KYC 119, #346)
 
 - Add Document asks the server for the dialog URL (only while the request can be edited and adding is allowed) and opens COMMON's Add Documents dialog over the page; a message appears when it cannot be opened.
+
+## Change - Documents on the last step only (KYC 120)
+
+- On Create Request, Add Document, the Documents list (with Remove) and the Document Checklist are on step 3 (Review and Submit) only, not on the Counterparty and Questions steps. The request pages keep Documents.

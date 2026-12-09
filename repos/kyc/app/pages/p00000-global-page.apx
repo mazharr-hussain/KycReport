@@ -2654,7 +2654,7 @@ page 0 (
             language: plsql
             plsqlExpression:
                 ```plsql
-                :P0_REQUEST_ID is not null and (:APP_PAGE_ID in (201, 202, 203, 204)   -- release 116 (#356): the requester sees what to attach
+                :P0_REQUEST_ID is not null and (:APP_PAGE_ID = 203   -- release 120 (#356): the requester sees what to attach on the last step (Review and Submit) only
                   or (:APP_PAGE_ID in (205, 206) and xxfnd_privilege_pkg.has_privilege('CASES', 'VIEW')))
                 ```
         }
@@ -2924,7 +2924,7 @@ page 0 (
                        a.created_by, a.creation_date,
                        -- release 118: the requester removes a document while the request can still be edited (a Draft, or
                        -- information asked for): on the create / edit steps, as the page registration allows
-                       case when :APP_PAGE_ID in (201, 202, 203, 204)
+                       case when :APP_PAGE_ID = 203
                              and xxcmp_request_pkg.is_editable(:P0_REQUEST_ID) = 'Y'
                              and xxfnd_attach_pkg.block_permission(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', 'DELETE') = 'Y'
                             then a.attached_document_id end as removable_id
@@ -2952,7 +2952,7 @@ page 0 (
             language: plsql
             plsqlExpression:
                 ```plsql
-                :APP_PAGE_ID in (201, 202, 203, 204, 205, 206) and :P0_REQUEST_ID is not null
+                :APP_PAGE_ID in (203, 205, 206) and :P0_REQUEST_ID is not null   -- release 120: the documents of the request are on the last create step (203) and the request pages
                 ```
         }
         componentAppearance {
@@ -3097,6 +3097,7 @@ page 0 (
             buttonTemplate: @/text
             templateOptions: #DEFAULT#
             icon: fa-paperclip
+            cssClasses: kyc-add-documents
         }
         behavior {
             action: definedByDynamicAction
@@ -3109,7 +3110,7 @@ page 0 (
             language: plsql
             plsqlExpression:
                 ```plsql
-                :APP_PAGE_ID in (201, 202, 203, 204) and :P0_REQUEST_ID is not null   -- release 112 (#325): on every create / edit step
+                :APP_PAGE_ID = 203 and :P0_REQUEST_ID is not null   -- release 120: Add Document on the last create step only (was every step, release 112)
         and xxcmp_request_pkg.is_editable(:P0_REQUEST_ID) = 'Y'
         and xxfnd_attach_pkg.block_permission(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', 'INSERT') = 'Y'
                 ```

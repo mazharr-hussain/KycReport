@@ -299,7 +299,8 @@ window.kycQuestionnaire = (function ($) {
    Documents region refreshes when it closes (dynamic action on apexafterclosedialog). The dialog URL comes from the
    application process GET_ADD_DOCS_URL; a message says so when there is none. */
 (function ($) {
-    $(document).on("click", "#REQUEST_ATTACHMENTS_ADD", function (e) {
+    // a button has no fixed DOM id in APEX (it generates an internal one): the button carries the class kyc-add-documents
+    $(document).on("click", "button.kyc-add-documents", function (e) {
         e.preventDefault();
         apex.server.process("GET_ADD_DOCS_URL", {}).then(function (d) {
             if (!d || !d.url) {
