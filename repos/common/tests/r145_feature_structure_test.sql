@@ -80,7 +80,8 @@ begin
 
     ---------------------------------------------------------------- #402 security (the set is USERS_ACCESS, shown as Security)
     gone_('ROLES_PRIVILEGES'); gone_('DATA_SECURITY');
-    pages_('USERS_ACCESS', '103,104,105,106,107,108,180,181,182,183,184,186');
+    -- page 183 (Assign, a dialog) belongs to no feature: it was never mapped
+    pages_('USERS_ACCESS', '103,104,105,106,107,108,180,181,182,184,186');
     select count(*) into l_n from xxfnd_features where feature_code = 'USERS_ACCESS' and feature_name = 'Security';
     check_(l_n = 1, 'the feature is named Security');
     -- the Common Administrator is never without access to the security pages
