@@ -88,54 +88,6 @@ page 0 (
         }
     )
 
-    region add-documents-link (
-        name: Add Documents Link
-        type: staticContent
-        layout {
-            sequence: 42
-            slot: BODY
-        }
-        appearance {
-            template: @/blank-with-attributes
-            templateOptions: #DEFAULT#
-        }
-        advanced {
-            htmlDomId: add-documents-link
-        }
-        comments {
-            comments: Release 116 (#346): holds the URL of COMMON's Add Documents dialog (P0_ADD_DOCS_URL); shows nothing.
-        }
-        serverSideCondition {
-            type: expression
-            language: plsql
-            plsqlExpression:
-                ```plsql
-                :APP_PAGE_ID in (201, 202, 203, 204) and :P0_REQUEST_ID is not null
-                ```
-        }
-    )
-
-    pageItem P0_ADD_DOCS_URL (
-        type: hidden
-        layout {
-            sequence: 10
-            region: @add-documents-link
-            slot: regionBody
-        }
-        source {
-            type: expression
-            language: plsql
-            plsqlExpression:
-                ```plsql
-                case when :P0_REQUEST_ID is not null then
-                    apex_page.get_url(p_application => 'COMMON', p_page => 49, p_clear_cache => '49',
-                                      p_items  => 'P49_APP_ALIAS,P49_SOURCE_PAGE,P49_SOURCE_REGION,P49_ENTITY_NAME,P49_PK1_VALUE',
-                                      p_values => :APP_ALIAS || ',203,request_attachments,XXCMP_REQUESTS,' || :P0_REQUEST_ID) end
-                ```
-            used: always
-        }
-    )
-
     pageItem P0_PARTY_READ_ONLY (
         type: hidden
         layout {
@@ -3150,7 +3102,7 @@ page 0 (
             action: definedByDynamicAction
         }
         comments {
-            comments: Release 116 (#346): opens COMMON page 49 Add Documents as a dialog over this page (kyc-app.js, URL in P0_ADD_DOCS_URL); the Request Documents region refreshes when it closes.
+            comments: Release 116 (#346): opens COMMON page 49 Add Documents as a dialog over this page (kyc-app.js asks the application process GET_ADD_DOCS_URL for the dialog URL); the Request Documents region refreshes when it closes.
         }
         serverSideCondition {
             type: expression

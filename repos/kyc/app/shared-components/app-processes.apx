@@ -126,3 +126,34 @@ appProcess REMOVE_REQUEST_DOCUMENT (
         point: ajaxCallback
     }
 )
+
+appProcess GET_ADD_DOCS_URL (
+    name: GET_ADD_DOCS_URL
+    type: executeCode
+    source {
+        language: plsql
+        plsqlCode:
+            ```plsql
+            -- release 119: the URL of COMMON's Add Documents dialog (page 49) for the request of the page (kyc-app.js opens it
+            -- over the page). Only while the request can be edited and the page registration allows adding.
+            declare
+                l_request varchar2(30) := :P0_REQUEST_ID;
+            begin
+                apex_json.open_object;
+                if l_request is not null
+                   and xxcmp_request_pkg.is_editable(to_number(l_request)) = 'Y'
+                   and xxfnd_attach_pkg.block_permission(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', 'INSERT') = 'Y' then
+                    apex_json.write('url', apex_page.get_url(
+                        p_application => 'COMMON', p_page => 49, p_clear_cache => '49',
+                        p_items  => 'P49_APP_ALIAS,P49_SOURCE_PAGE,P49_SOURCE_REGION,P49_ENTITY_NAME,P49_PK1_VALUE',
+                        p_values => :APP_ALIAS || ',203,request_attachments,XXCMP_REQUESTS,' || l_request));
+                end if;
+                apex_json.close_object;
+            end;
+            ```
+    }
+    execution {
+        sequence: 50
+        point: ajaxCallback
+    }
+)

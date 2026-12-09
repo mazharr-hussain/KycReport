@@ -295,15 +295,22 @@ window.kycQuestionnaire = (function ($) {
     });
 })(apex.jQuery);
 
-/* Release 116 (#346): Add Document opens COMMON's Add Documents page (49) as a dialog over the same page; the
-   Request Documents region refreshes when it closes (dynamic action on apexafterclosedialog). */
+/* Release 116 (#346) / 119: Add Document opens COMMON's Add Documents page (49) as a dialog over the same page; the Request
+   Documents region refreshes when it closes (dynamic action on apexafterclosedialog). The dialog URL comes from the
+   application process GET_ADD_DOCS_URL; a message says so when there is none. */
 (function ($) {
     $(document).on("click", "#REQUEST_ATTACHMENTS_ADD", function (e) {
-        var url = apex.item("P0_ADD_DOCS_URL").getValue();
         e.preventDefault();
-        if (!url) { return; }
-        apex.navigation.dialog(url, { title: "Add Documents", height: "auto", width: "560", modal: true, resizable: true },
-                               "t-Dialog-page--standard", $("#request_attachments"));
+        apex.server.process("GET_ADD_DOCS_URL", {}).then(function (d) {
+            if (!d || !d.url) {
+                apex.message.alert("Documents cannot be added to this request now.");
+                return;
+            }
+            apex.navigation.dialog(d.url, { title: "Add Documents", height: "auto", width: "560", modal: true, resizable: true },
+                                   "t-Dialog-page--standard", $("#request_attachments"));
+        }).catch(function () {
+            apex.message.alert("The Add Documents dialog could not be opened. Please try again.");
+        });
     });
 })(apex.jQuery);
 
