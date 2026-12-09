@@ -7,7 +7,7 @@ plugin question (
         ]
         partial:
             ```html
-            {case ROW_KIND/}{when OPTION/}<label class="kyc-q-option"><input type="radio" name="kycq_#QUESTION_ID#" value="#OPTION_ID#"{if ?CHECKED/} checked{endif/}> <span>#OPTION_LABEL#</span></label>{when TEXT/}<textarea class="textarea apex-item-textarea kyc-q-input" rows="3" maxlength="4000" aria-label="#INPUT_LABEL#">#ANSWER_TEXT#</textarea>{when DATE/}<input class="text_field apex-item-text kyc-q-input" type="date" value="#ANSWER_TEXT#" aria-label="#INPUT_LABEL#">{when NUMBER/}<input class="text_field apex-item-text kyc-q-input" type="text" inputmode="decimal" value="#ANSWER_TEXT#" aria-label="#INPUT_LABEL#">{endcase/}
+            {case ROW_KIND/}{when OPTION/}<option value="#OPTION_ID#"{if ?CHECKED/} selected{endif/}>#OPTION_LABEL#</option>{when TEXT/}<textarea class="textarea apex-item-textarea kyc-q-input" rows="3" maxlength="4000" aria-label="#INPUT_LABEL#">#ANSWER_TEXT#</textarea>{when DATE/}<input class="text_field apex-item-text kyc-q-input" type="date" value="#ANSWER_TEXT#" aria-label="#INPUT_LABEL#">{when NUMBER/}<input class="text_field apex-item-text kyc-q-input" type="text" inputmode="decimal" value="#ANSWER_TEXT#" aria-label="#INPUT_LABEL#">{endcase/}
             ```
         reportBody:
             ```html
@@ -19,7 +19,7 @@ plugin question (
               {if ?SECTION_TITLE/}<h3 class="kyc-section-title">#SECTION_TITLE#</h3>{endif/}
               <fieldset class="kyc-q" data-kyc-q="#GROUP_QUESTION_ID#" data-kyc-type="#GROUP_ANSWER_TYPE#">
                 <legend class="kyc-q-text">#QUESTION_TEXT#{if ?REQUIRED/} <span class="kyc-q-required" title="Required">*</span>{endif/}</legend>
-                {if ?CHOICE/}<div class="kyc-q-options" role="radiogroup">#APEX$ROWS#</div>{else/}#APEX$ROWS#{endif/}
+                {if ?CHOICE/}<select class="selectlist apex-item-select kyc-q-select" aria-label="#QUESTION_TEXT#"><option value="">- Select -</option>#APEX$ROWS#</select>{else/}#APEX$ROWS#{endif/}
               </fieldset>
             </div>
             ```

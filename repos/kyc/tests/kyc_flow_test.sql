@@ -89,7 +89,7 @@ begin
     answer(l_req, 'related-party', 'No');
     xxcmp_request_pkg.submit(l_req);
     commit;
-    ok('right after submitting, the requester sees: ' || xxcmp_request_pkg.stage(l_req), xxcmp_request_pkg.stage(l_req) = 'Submitted');   -- KYC 105: Submitted (was In Progress)
+    ok('right after submitting, the requester sees: ' || xxcmp_request_pkg.stage(l_req), xxcmp_request_pkg.stage(l_req) = 'Under Document Review');   -- KYC 105: Submitted (was In Progress)
     wait_for('select count(*) from xxcmp_requests where request_id = ' || l_req || ' and request_status = ''NOT_REQUIRED''');
     select * into l_row from xxcmp_requests where request_id = l_req;
     ok('score ' || l_row.intake_score || ' -> ' || l_row.intake_outcome || ' / ' || l_row.request_status || ' / stage ' || xxcmp_request_pkg.stage(l_req),

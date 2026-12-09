@@ -80,20 +80,15 @@ page 1 (
                                 union all select 3, 'N', 'OPEN', 'Open Department Requests', 'fa-folder-open-o', 'u-info' from dual
                                 union all select 4, 'N', 'CLOSED', 'Closed Department Requests', 'fa-archive', 'u-info' from dual
                                 union all select 5, 'Y', 'TOTAL', 'My Requests (Total)', 'fa-file-text-o', 'u-info' from dual
-                                union all select 6, 'Y', 'INFO', 'My Requests Awaiting Information', 'fa-question-circle-o', 'u-warning' from dual
+                                union all select 6, 'Y', 'INFO', 'My Requests Awaiting Information', 'fa-question-circle-o', 'u-danger' from dual
                                 union all select 7, 'Y', 'OPEN', 'My Open Requests', 'fa-folder-open-o', 'u-info' from dual
                                 union all select 8, 'Y', 'CLOSED', 'My Closed Requests', 'fa-archive', 'u-info' from dual) g) s
                  where xxfnd_privilege_pkg.has_privilege('KYC_REQUESTS', 'VIEW') and not xxfnd_privilege_pkg.has_privilege('CASES', 'VIEW')
                 union all
-                -- release 105 (stage 1): L1's new requests - submitted and waiting for the user's initial assessment;
-                -- the tile opens KYC Requests, whose New Requests section lists them for Assign
-                select 25, 'New Requests', cnt, cnt, apex_page.get_url(p_page => 200, p_clear_cache => '200'),
-                       'fa-inbox', 'u-info'
-                  from (select count(*) cnt from table(apex_human_task.get_tasks(p_context => 'MY_TASKS', p_application_id => :APP_ID))
-                         where state_code in ('ASSIGNED', 'UNASSIGNED') and task_def_static_id = 'DOC_CHECKLIST_REVIEW')
-                 where xxfnd_privilege_pkg.has_privilege('CASE_ASSIGNMENT', 'MANAGE')
-                union all
-                select 30, 'Requests Awaiting My Approval', cnt, cnt, apex_page.get_url(p_application => 'COMMON', p_page => 40), 'fa-check-square-o', 'u-warning'
+                -- release 118 (#347): the tiles that wait for the user's action turn red when above 0 (My Requests Awaiting
+                -- Information, Requests Awaiting My Approval, Information requested from me). The New Requests tile is
+                -- removed with the bulk assignment (#361): a request is assigned on its approval task screen.
+                select 30, 'Requests Awaiting My Approval', cnt, cnt, apex_page.get_url(p_application => 'COMMON', p_page => 40), 'fa-check-square-o', 'u-danger'
                   from (select count(*) cnt from table(apex_human_task.get_tasks(p_context => 'MY_TASKS', p_application_id => :APP_ID))
                          where state_code in ('ASSIGNED', 'UNASSIGNED')
                            and task_def_static_id in ('DOC_CHECKLIST_REVIEW', 'CASE_APPROVAL', 'CASE_INVESTIGATION', 'COUNTERPARTY_MATCH'))
@@ -113,7 +108,7 @@ page 1 (
                 union all
                 -- release 89: the user's open steps of KYC RFIs in COMMON's RFI process (answer or review), in COMMON My Tasks
                 -- release 99 (A4): named for the user
-                select 60, 'Information requested from me', cnt, cnt, apex_page.get_url(p_application => 'COMMON', p_page => 40), 'fa-comments-o', 'u-warning'
+                select 60, 'Information requested from me', cnt, cnt, apex_page.get_url(p_application => 'COMMON', p_page => 40), 'fa-comments-o', 'u-danger'
                   from (select count(*) cnt
                           from table(apex_human_task.get_tasks(p_context        => 'MY_TASKS',
                                                                p_application_id => xxfnd_workflow_pkg.common_application_id)) t

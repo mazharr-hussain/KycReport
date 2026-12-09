@@ -239,6 +239,18 @@ page 26 (
             column: ISSUE_DATE
             dataType: date
         }
+        settings {
+            useDefaults: N
+            appearanceBehavior: [
+                monthPicker
+                yearPicker
+                showTodayButton
+            ]
+            minDate: static
+            minStatic: 1900-01-01
+            maxDate: static
+            maxStatic: +0d
+        }
     )
 
     pageItem P26_EXPIRY_DATE (
@@ -261,6 +273,16 @@ page 26 (
             formRegion: @form
             column: EXPIRY_DATE
             dataType: date
+        }
+        settings {
+            useDefaults: N
+            appearanceBehavior: [
+                monthPicker
+                yearPicker
+                showTodayButton
+            ]
+            minDate: static
+            minStatic: 1900-01-01
         }
     )
 
@@ -400,6 +422,18 @@ page 26 (
                 ```sql
                 select trunc(sysdate) from dual
                 ```
+        }
+        settings {
+            useDefaults: N
+            appearanceBehavior: [
+                monthPicker
+                yearPicker
+                showTodayButton
+            ]
+            minDate: static
+            minStatic: 1900-01-01
+            maxDate: static
+            maxStatic: +0d
         }
     )
 

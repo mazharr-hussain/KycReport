@@ -142,12 +142,12 @@ with sync_playwright() as p:
     for frag, label in answers.items():
         opts[frag] = db(f"""select o.answer_option_id from xxcmp_answer_options o join xxcmp_questions q on q.question_id = o.question_id
                              where q.questionnaire_code = 'CORPORATE' and q.question_text like '%{frag}%' and o.answer_label = '{label}'""")[0]
-    # the questionnaire form (page 202): click the answer under each question
+    # the questionnaire form (page 202): choose the answer in the drop down under each question
     set_count = 0
     for frag, label in answers.items():
         fs = pg.locator('fieldset.kyc-q', has_text=frag)
         if fs.count():
-            fs.first.locator('label.kyc-q-option', has_text=label).first.click()
+            fs.first.locator('select.kyc-q-select').select_option(label=label)   # KYC 118 (#355): a drop down
             set_count += 1
     click(pg, 'Next')
     ok(f'step 2 saved {set_count} answers and moved to review ({pg.title()})', set_count == 5 and 'Submit' in pg.title() and not errors(pg))
