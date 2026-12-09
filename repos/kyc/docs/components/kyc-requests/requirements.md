@@ -12,7 +12,7 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 ## KYC 105 - request stages
 - **Stages:** Draft > Submitted > Under Review > In Approval > Approved; also Information Needed, KYC Not Required (closed), Rejected, Cancelled. The request is the parent of the case: the case's progress updates the request stage.
 - **Create Request:** 201 request (Requesting Department, Requesting Country, Business Relationship, Business Justification - optional) and party, in two columns, no duplicate check; 204 the screening questions on one page; 203 review (request, party, answers, documents - mandatory) and submit; on submit a popup says KYC is required (submitted for the KYC report) or not required (closed).
-- **New Requests (200) and Assign (206):** L1 sees the new requests and assigns one or many to a contributor, which opens the case; Approve / Add Approver are hidden.
+- **Assign (206):** L1 assigns a request to a contributor one at a time on its approval task screen, which opens the case; Approve / Add Approver are hidden. (KYC 118: the New Requests bulk assignment on KYC Requests is removed.)
 - **Header card:** the requester sees KYC Required / Not Required; the score only for case viewers.
 
 ## KYC 107 - cancel after submit
@@ -57,3 +57,13 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 - Add Document opens COMMON's Add Documents dialog over the same page: one category, one or several files; the page does not change and the document list refreshes.
 - The requester sees the Document Checklist (mandatory documents, Present or Missing) on the create and edit steps.
 - After Submit and after Respond the user goes to the KYC Requests list with a message.
+
+## Change - Frozen business review items (KYC 118)
+
+- **Status labels (#354):** Submitted is shown as Under Document Review and Under Review as Under Report Production, everywhere (the codes do not change).
+- **KYC Requests list (#353, #361):** Age (Days) is the days since the request was created (open requests); the former Age is Action Pending For (Days). The New Requests box with its checkboxes and Assign button is removed.
+- **Questions (#355):** each answer of a choice question is a drop down under its question text.
+- **Requesting department (#348):** it is the user's own department and cannot be changed, unless the user has access to several departments or is in Risk Management / Compliance.
+- **Documents (#362, #346, #356):** requesters see one Documents section (the request's documents); Party Documents is shown only to Compliance. On the create / edit steps the requester removes a document while the request can still be edited. The Document Checklist is visible to the requester.
+- **Dates (#357):** date fields use the date picker with month and year pickers; past dates from 01-01-1900 to today (an expiry date has no upper limit).
+- **Autosave:** Next, Previous and Save as Draft on the question and party steps already save the answers; Add Document opens a dialog over the page, so nothing is lost.

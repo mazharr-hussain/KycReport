@@ -371,6 +371,18 @@ page 0 (
             template: @/optional-above
             templateOptions: #DEFAULT#
         }
+        settings {
+            useDefaults: false
+            appearanceBehavior: [
+                monthPicker
+                yearPicker
+                showTodayButton
+            ]
+            minDate: static
+            minStatic: 1900-01-01
+            maxDate: static
+            maxStatic: +0d
+        }
     )
 
     pageItem P0_PARTY_EMAIL (
@@ -2058,6 +2070,7 @@ page 0 (
             plsqlExpression:
                 ```plsql
                 (:APP_PAGE_ID in (21, 25, 205, 206, 211) and (:APP_PAGE_ID <> 211 or :P211_SECTION in ('DOCUMENTS', 'REVIEW'))) and :P0_SUMMARY_PARTY_ID is not null
+                and (:APP_PAGE_ID in (21, 25, 211) or xxfnd_privilege_pkg.has_privilege('CASES', 'VIEW'))   -- release 118 (#362): on the request pages only Compliance sees the party's documents
                 ```
         }
         componentAppearance {
@@ -2943,7 +2956,7 @@ page 0 (
     )
 
     region request-documents (
-        name: Request Documents
+        name: Documents
         type: classicReport
         source {
             location: localDatabase
@@ -2956,7 +2969,13 @@ page 0 (
                            apex_page.get_url(p_page => 1, p_request => 'APPLICATION_PROCESS=DOWNLOAD_DOCUMENT',
                                              p_items => 'G_DOCUMENT_ID', p_values => to_char(a.document_id))
                             when a.datatype_code = 'WEB_PAGE' then a.url end as open_url,
-                       a.created_by, a.creation_date
+                       a.created_by, a.creation_date,
+                       -- release 118: the requester removes a document while the request can still be edited (a Draft, or
+                       -- information asked for): on the create / edit steps, as the page registration allows
+                       case when :APP_PAGE_ID in (201, 202, 203, 204)
+                             and xxcmp_request_pkg.is_editable(:P0_REQUEST_ID) = 'Y'
+                             and xxfnd_attach_pkg.block_permission(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', 'DELETE') = 'Y'
+                            then a.attached_document_id end as removable_id
                   from xxfnd_attached_documents_v a
                  where a.entity_name = 'XXCMP_REQUESTS' and a.pk1_value = :P0_REQUEST_ID
                  order by a.seq_num, a.creation_date
@@ -3093,6 +3112,22 @@ page 0 (
             }
             layout {
                 sequence: 70
+            }
+        )
+
+        column REMOVABLE_ID (
+            type: plainText
+            heading {
+                heading: Action
+            }
+            layout {
+                sequence: 80
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <a href="#" class="kyc-doc-remove" data-id="#REMOVABLE_ID#">Remove</a>
+                    ```
             }
         )
 

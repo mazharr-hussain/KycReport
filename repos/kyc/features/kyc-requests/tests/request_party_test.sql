@@ -171,7 +171,7 @@ begin
     wait_for('select count(*) from apex_tasks where task_def_static_id = ''DOC_CHECKLIST_REVIEW'' and detail_pk = ''' || l_req || '''');
     ok('high risk: KYC Required = ' || xxcmp_request_pkg.kyc_required(l_req), xxcmp_request_pkg.kyc_required(l_req) = 'Yes');
     ok('Pending With: ' || xxcmp_request_pkg.pending_with(l_req), xxcmp_request_pkg.pending_with(l_req) in ('Compliance', 'OFFICER1'));  -- one approver: the task is assigned to them
-    ok('status shown: ' || xxcmp_request_pkg.stage(l_req), xxcmp_request_pkg.stage(l_req) = 'Submitted');
+    ok('status shown: ' || xxcmp_request_pkg.stage(l_req), xxcmp_request_pkg.stage(l_req) = 'Under Document Review');
 
     ---------------------------------------------------------------- Information Needed and back
     xxcmp_request_pkg.info_requested(l_req);
@@ -187,7 +187,7 @@ begin
         ok('the counterparty of a submitted request cannot be replaced: ' || err(sqlerrm), sqlcode = -20617);
     end;
     xxcmp_request_pkg.info_submitted(l_req);
-    ok('answered: Submitted again', xxcmp_request_pkg.stage(l_req) = 'Submitted');
+    ok('answered: Submitted again', xxcmp_request_pkg.stage(l_req) = 'Under Document Review');
 
     ---------------------------------------------------------------- withdraw, then cancel (release 25)
     -- release 107 (I-004): a submitted request can be cancelled without withdrawing it first

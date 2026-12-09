@@ -237,3 +237,5 @@
 .kyc-q-options { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .kyc-q-option { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; }
 .kyc-q-input { width: 100%; max-width: 40rem; }
+/* release 118 (#355): a choice question is a drop down under its text */
+.kyc-q-select { width: 100%; max-width: 40rem; }

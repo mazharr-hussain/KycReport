@@ -204,11 +204,14 @@ page 201 (
             language: plsql
             plsqlExpression:
                 ```plsql
+                -- release 118 (#348): the user's own department, fixed - unless the user has access to several departments
+                -- (data security lists more than one) or is in the Risk Management / Compliance team (can_choose_department)
                 xxcmp_request_pkg.can_choose_department = 'N' and xxcmp_request_pkg.default_department is not null
+                and instr(nvl(xxcmp_request_pkg.allowed_departments, ' '), ',') = 0
                 ```
         }
         help {
-            helpText: The departments you may raise requests for (the departments of your requesting entity role, e.g. Requesting Entity1 = Finance), or the department of your employee profile. Level 1 approvers and Compliance can raise requests for any department.
+            helpText: The departments you may raise requests for (the departments of your requesting entity role, e.g. Requesting Entity1 = Finance), or the department of your employee profile. The department is fixed to your own; only a user with access to several departments, and Compliance (Risk Management), can choose another.
         }
     )
 

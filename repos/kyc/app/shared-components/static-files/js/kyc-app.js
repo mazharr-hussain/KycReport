@@ -25,11 +25,11 @@ window.kycQuestionnaire = (function ($) {
         var answers = [];
         $("#" + regionId).find("fieldset[data-kyc-q]").each(function () {
             var fs = $(this),
-                checked = fs.find("input[type=radio]:checked"),
+                select = fs.find("select.kyc-q-select"),   // release 118 (#355): the answer of a choice question is a drop down
                 input = fs.find(".kyc-q-input");
             answers.push({
                 q: Number(fs.data("kyc-q")),
-                o: checked.length ? Number(checked.val()) : null,
+                o: select.length && select.val() ? Number(select.val()) : null,
                 t: input.length ? input.val() : null
             });
         });
@@ -304,5 +304,18 @@ window.kycQuestionnaire = (function ($) {
         if (!url) { return; }
         apex.navigation.dialog(url, { title: "Add Documents", height: "auto", width: "560", modal: true, resizable: true },
                                "t-Dialog-page--standard", $("#request_attachments"));
+    });
+})(apex.jQuery);
+
+/* Release 118: Remove on a document row of the request (create / edit steps): asks, removes the document on the server
+   (application process REMOVE_REQUEST_DOCUMENT) and refreshes the list - no page change. */
+(function ($) {
+    $(document).on("click", "a.kyc-doc-remove", function (e) {
+        var id = $(this).data("id");
+        e.preventDefault();
+        if (!id || !window.confirm("Remove this document?")) { return; }
+        apex.server.process("REMOVE_REQUEST_DOCUMENT", { x01: String(id) }).then(function () {
+            apex.region("request_attachments").refresh();
+        });
     });
 })(apex.jQuery);

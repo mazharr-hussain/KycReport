@@ -274,6 +274,18 @@ page 23 (
         help {
             helpText: Choose the start Date.
         }
+        settings {
+            useDefaults: false
+            appearanceBehavior: [
+                monthPicker
+                yearPicker
+                showTodayButton
+            ]
+            minDate: static
+            minStatic: 1900-01-01
+            maxDate: static
+            maxStatic: +0d
+        }
     )
 
     pageItem P23_END_DATE (
@@ -299,6 +311,16 @@ page 23 (
         }
         help {
             helpText: Choose the end Date.
+        }
+        settings {
+            useDefaults: false
+            appearanceBehavior: [
+                monthPicker
+                yearPicker
+                showTodayButton
+            ]
+            minDate: static
+            minStatic: 1900-01-01
         }
     )
 

@@ -93,3 +93,36 @@ appProcess PERSON_CARD (
         authorizationScheme: @kyc-user
     }
 )
+
+appProcess REMOVE_REQUEST_DOCUMENT (
+    name: REMOVE_REQUEST_DOCUMENT
+    type: executeCode
+    source {
+        language: plsql
+        plsqlCode:
+            ```plsql
+            -- release 118: the requester removes a document of a request while it can still be edited (X01 = the attached
+            -- document). The page registration decides (as for adding); COMMON's package removes it (the stored file stays).
+            declare
+                l_id  number := to_number(apex_application.g_x01);
+                l_pk1 xxfnd_attached_documents.pk1_value%type;
+            begin
+                select pk1_value into l_pk1
+                  from xxfnd_attached_documents
+                 where attached_document_id = l_id and entity_name = 'XXCMP_REQUESTS' and expiration_date is null;
+                if xxcmp_request_pkg.is_editable(to_number(l_pk1)) <> 'Y' then
+                    raise_application_error(-20332, 'The documents of this request can no longer be changed.');
+                end if;
+                xxfnd_attach_pkg.assert_change(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', l_pk1, 'DELETE', l_id);
+                xxfnd_attach_pkg.remove(l_id);
+                apex_json.open_object;
+                apex_json.write('ok', true);
+                apex_json.close_object;
+            end;
+            ```
+    }
+    execution {
+        sequence: 40
+        point: ajaxCallback
+    }
+)

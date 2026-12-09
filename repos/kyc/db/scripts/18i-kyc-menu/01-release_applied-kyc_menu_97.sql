@@ -37,6 +37,12 @@ begin
         end loop;
         xxfnd_ddl_pkg.mark_release('KYC_MENU_97', 'KYC menu in COMMON: COMMON''s default entries shown elsewhere hidden once');
     end if;
+    -- release 118 (#352): My Tasks is removed from KYC's side menu (Home shows My Pending Tasks); once, so an administrator
+    -- may show it again
+    if not xxfnd_ddl_pkg.release_applied('KYC_MENU_118') then
+        xxfnd_application_pkg.save_menu_entry(c_app, 'MY_TASKS', null, null, null, 'N');
+        xxfnd_ddl_pkg.mark_release('KYC_MENU_118', 'KYC menu: My Tasks removed from the side menu');
+    end if;
     commit;
 end;
 /

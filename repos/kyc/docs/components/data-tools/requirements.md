@@ -14,3 +14,7 @@ Functional requirements of the component. Source of truth: this file (changed in
 ## Change - Run log (KYC 117)
 
 - The KYC purge and the sample data write their progress to the run log (`XXFND_UTIL_PKG.LOG`); the Data Tools run shows it.
+
+## Change - Sample data log (KYC 118, #381)
+
+- A session that cannot be ended during the sample data is written to the run log instead of being ignored.

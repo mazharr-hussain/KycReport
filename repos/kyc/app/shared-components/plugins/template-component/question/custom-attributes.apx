@@ -6,7 +6,7 @@ customAttribute ROW_KIND (
         sequence: 10
     }
     help {
-        helpText: OPTION (a radio button), TEXT, NUMBER or DATE (the answer input); empty for nothing.
+        helpText: OPTION (an entry of the drop down), TEXT, NUMBER or DATE (the answer input); empty for nothing.
     }
 )
 
@@ -51,7 +51,7 @@ customAttribute CHECKED (
         sequence: 50
     }
     help {
-        helpText: Y: the saved answer (radio button checked).
+        helpText: Y: the saved answer (drop down entry selected).
     }
 )
 
@@ -145,7 +145,7 @@ customAttribute CHOICE (
         sequence: 120
     }
     help {
-        helpText: Y: the answer is one of the options (radio buttons).
+        helpText: Y: the answer is one of the options (a drop down).
     }
 )
 
