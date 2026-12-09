@@ -644,6 +644,7 @@
    "apex:KYC:pages/p00204-create-request-party-details.apx",
    "apex:KYC:pages/p00205-kyc-request.apx",
    "apex:KYC:pages/p00206-kyc-request-approval.apx",
+   "apex:KYC:shared-components/app-processes.apx",
    "apex:KYC:shared-components/task-definitions/COUNTERPARTY-MATCH.apx",
    "apex:KYC:shared-components/task-definitions/DOC-CHECKLIST-REVIEW.apx",
    "apex:KYC:shared-components/workflows/KYC-REQUEST.apx",
@@ -1050,6 +1051,7 @@
   "apex:KYC:shared-components/app-processes.apx": [
    "xxcmp_parties",
    "xxcmp_party_pkg",
+   "xxcmp_request_pkg",
    "xxcmp_requests",
    "xxcmp_rfis",
    "xxfnd_attach_pkg",
