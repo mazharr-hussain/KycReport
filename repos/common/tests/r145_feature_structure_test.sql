@@ -56,5 +56,17 @@ begin
     check_(l_n = 3, 'MY_TASKS has VIEW, MANAGE and CREATE (the COMMON Home)');
     select count(*) into l_n from xxfnd_role_privileges where role_code = 'COMMON_ADMIN' and privilege_code = 'MY_TASKS.CREATE';
     check_(l_n = 1, 'the Common Administrator sees the COMMON Home');
+
+    ---------------------------------------------------------------- #400 platform (the set is PLATFORM_ACTIVITY, shown as Platform)
+    gone_('DATA_MODEL'); gone_('DATA_TOOLS'); gone_('AUDIT_LOG'); gone_('RETENTION');
+    pages_('PLATFORM_ACTIVITY', '111,112,170,175,176,177,178');
+    select count(*) into l_n from xxfnd_feature_pages where app_alias = 'COMMON' and page_id = 113;
+    check_(l_n = 0, 'page 113 is no longer mapped');
+    select count(*) into l_n from apex_application_pages where application_id = (select application_id from xxfnd_applications where application_code = 'COMMON') and page_id = 113;
+    check_(l_n = 0, 'page 113 is gone from the application');
+    select count(*) into l_n from xxfnd_features where feature_code = 'PLATFORM_ACTIVITY' and feature_name = 'Platform' and feature_group = 'PLATFORM';
+    check_(l_n = 1, 'the feature is Platform, in the module Platform');
+    select count(*) into l_n from xxfnd_setup_types where feature_code in ('AUDIT_LOG', 'RETENTION') or form_page_id = 113;
+    check_(l_n = 0, 'no setup type points to a retired feature or page 113');
 end;
 /

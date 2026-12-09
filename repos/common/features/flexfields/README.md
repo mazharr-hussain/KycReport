@@ -12,7 +12,7 @@ Pages 150-153: value sets, flexfields, contexts, segments.
 Extra fields on a record without a database change.
 
 ## Depends on (objects of these components are named in its files)
-applications, attachments, integrations, lookups, retention
+applications, attachments, integrations, lookups, platform
 
 ## Used by (COMMON components)
 applications, change-approvals, users-access

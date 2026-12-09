@@ -12,7 +12,7 @@ Pages 103 / 104 maintain users (local or SSO, mapped to employees); page 183 ass
 One user record and one role assignment for all applications; sign-in and authorization rules in one place.
 
 ## Depends on (objects of these components are named in its files)
-applications, attachments, audit-log, change-approvals, data-security, flexfields, integrations, lookups, retention, roles-privileges
+applications, attachments, platform, change-approvals, data-security, flexfields, integrations, lookups, roles-privileges
 
 ## Used by (COMMON components)
 applications, change-approvals, data-security, my-work, lookups, communications, roles-privileges, workflow-setup

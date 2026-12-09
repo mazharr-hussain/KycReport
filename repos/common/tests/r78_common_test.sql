@@ -45,8 +45,9 @@ begin
     check_(l_n = 0, 'old groups no longer used by COMMON features (' || l_n || ')');
     select feature_group into l_v from xxfnd_features where feature_code = 'NOTIFICATIONS';
     check_(l_v = 'WORKFLOW', 'Notifications is in Workflow');
-    select feature_group into l_v from xxfnd_features where feature_code = 'RETENTION';
-    check_(l_v = 'DOCUMENTS_RECORDS', 'Retention is in Documents and Records');
+    -- release 145: Retention is part of Platform (feature code PLATFORM_ACTIVITY)
+    select feature_group into l_v from xxfnd_features where feature_code = 'PLATFORM_ACTIVITY';
+    check_(l_v = 'PLATFORM', 'Retention is in Platform');
 
     -- Approval Setup and Optional Features: own feature, pages, the same rights as before
     select max(feature_code) into l_v from xxfnd_feature_pages where app_alias = 'COMMON' and page_id = 148;

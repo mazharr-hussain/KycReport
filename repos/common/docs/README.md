@@ -15,10 +15,8 @@ This file is synced to the README of the GitHub Project "Common Application" on 
 | Applications | one register of every application that uses COMMON. | [requirements](components/applications/requirements.md) · [technical](components/applications/technical.md) |
 | Approval Setup | who approves which record, step by step. | [requirements](components/approval-setup/requirements.md) · [technical](components/approval-setup/technical.md) |
 | Attachments | document categories, storage, where attachments appear, and the documents of a record (add, replace, view). | [requirements](components/attachments/requirements.md) · [technical](components/attachments/technical.md) |
-| Audit Log | who changed what and when. | [requirements](components/audit-log/requirements.md) · [technical](components/audit-log/technical.md) |
 | Change Approvals | maker-checker on setup data of every application. | [requirements](components/change-approvals/requirements.md) · [technical](components/change-approvals/technical.md) |
 | Communications | e-mails with outside people about a record, and the notification templates, delivery rules and log. | [requirements](components/communications/requirements.md) · [technical](components/communications/technical.md) |
-| Data Model | live documentation of every application's database objects. | [requirements](components/data-model/requirements.md) · [technical](components/data-model/technical.md) |
 | Data Security | which rows each user and role can see. | [requirements](components/data-security/requirements.md) · [technical](components/data-security/technical.md) |
 | Flexfields | extra fields on a record without a database change. | [requirements](components/flexfields/requirements.md) · [technical](components/flexfields/technical.md) |
 | Information Requests | ask a colleague or an outside person for information on a record. | [requirements](components/information-requests/requirements.md) · [technical](components/information-requests/technical.md) |
@@ -26,8 +24,7 @@ This file is synced to the README of the GitHub Project "Common Application" on 
 | Lookups | the lists of values used across applications. | [requirements](components/lookups/requirements.md) · [technical](components/lookups/technical.md) |
 | My Work | the COMMON home page and one inbox for the signed-in user: tasks and notifications from every application. | [requirements](components/my-work/requirements.md) · [technical](components/my-work/technical.md) |
 | Optional Features | switch optional parts of an application on or off. | [requirements](components/optional-features/requirements.md) · [technical](components/optional-features/technical.md) |
-| Platform Activity | how every application is used and performs. | [requirements](components/platform-activity/requirements.md) · [technical](components/platform-activity/technical.md) |
-| Retention | how long records and documents are kept. | [requirements](components/retention/requirements.md) · [technical](components/retention/technical.md) |
+| Platform | how every application is used and performs, its data model, the data tools (test and sample data, purge), the audit log and the retention policies. | [requirements](components/platform/requirements.md) · [technical](components/platform/technical.md) |
 | Roles Privileges | roles, the privileges they grant, and segregation of duties. | [requirements](components/roles-privileges/requirements.md) · [technical](components/roles-privileges/technical.md) |
 | Feedback | give feedback on any page of any application, and read and follow it up. | [requirements](components/feedback/requirements.md) · [technical](components/feedback/technical.md) |
 | Users Access | users, their roles and their data access. | [requirements](components/users-access/requirements.md) · [technical](components/users-access/technical.md) |

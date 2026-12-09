@@ -12,10 +12,10 @@ Pages 101 / 102: lookup types and their values.
 Lists of values are data, maintained from the console, with translations and levels.
 
 ## Depends on (objects of these components are named in its files)
-applications, attachments, audit-log, communications, information-requests, integrations, roles-privileges, users-access
+applications, attachments, platform, communications, information-requests, integrations, roles-privileges, users-access
 
 ## Used by (COMMON components)
-applications, approval-setup, attachments, change-approvals, data-security, flexfields, information-requests, integrations, retention, roles-privileges, users-access, workflow-setup
+applications, approval-setup, attachments, change-approvals, data-security, flexfields, information-requests, integrations, platform, roles-privileges, users-access, workflow-setup
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema).

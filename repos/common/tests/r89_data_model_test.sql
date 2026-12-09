@@ -27,11 +27,12 @@ begin
     dbms_output.put_line('INFO the views read the ' || case l_full when 'Y' then 'DBA_' else 'ALL_' end || ' dictionary');
 
     ---------------------------------------------------------------- the feature
-    select count(*) into l_n from xxfnd_features where feature_code = 'DATA_MODEL' and admin_flag = 'Y' and home_page_id = 175;
-    check_(l_n = 1, 'feature DATA_MODEL (Platform, page 175)');
-    select count(*) into l_n from xxfnd_feature_pages where app_alias = 'COMMON' and feature_code = 'DATA_MODEL' and page_id in (175, 176, 177);
+    -- release 145: the Data Model is part of the feature Platform (code PLATFORM_ACTIVITY)
+    select count(*) into l_n from xxfnd_features where feature_code = 'PLATFORM_ACTIVITY' and admin_flag = 'Y';
+    check_(l_n = 1, 'feature Platform (PLATFORM_ACTIVITY)');
+    select count(*) into l_n from xxfnd_feature_pages where app_alias = 'COMMON' and feature_code = 'PLATFORM_ACTIVITY' and page_id in (175, 176, 177);
     check_(l_n = 3, 'pages 175, 176 and 177 belong to it');
-    select count(*) into l_n from xxfnd_role_privileges where role_code = 'COMMON_ADMIN' and privilege_code in ('DATA_MODEL.VIEW', 'DATA_MODEL.MANAGE');
+    select count(*) into l_n from xxfnd_role_privileges where role_code = 'COMMON_ADMIN' and privilege_code in ('PLATFORM_ACTIVITY.VIEW', 'PLATFORM_ACTIVITY.MANAGE');
     check_(l_n = 2, 'Common Administrator has View and Manage');
     -- release 106: no managed menu entry per application any more (FN_DATA_MODEL, I-059)
 

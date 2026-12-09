@@ -12,7 +12,7 @@ Pages 130-137: document entities, categories, attachment pages (who may change w
 One document store and one set of rules (types, sizes, permissions) for every application.
 
 ## Depends on (objects of these components are named in its files)
-applications, audit-log, data-security, integrations, lookups
+applications, platform, data-security, integrations, lookups
 
 ## Used by (COMMON components)
 applications, change-approvals, flexfields, integrations, lookups, my-work, communications, roles-privileges, users-access
