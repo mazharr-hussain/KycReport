@@ -75,3 +75,8 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 ## Change - Documents on the last step only (KYC 120)
 
 - On Create Request, Add Document, the Documents list (with Remove) and the Document Checklist are on step 3 (Review and Submit) only, not on the Counterparty and Questions steps. The request pages keep Documents.
+
+## Change - Submit message (KYC 121, #409)
+
+- After Submit the user lands on the KYC Requests list with the message "The KYC request for [name of the individual or company] has been submitted for the Risk Management Division review". A request closed as KYC Not Required keeps "KYC is not needed. Kindly proceed."
+

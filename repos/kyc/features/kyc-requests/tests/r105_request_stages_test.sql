@@ -89,7 +89,8 @@ begin
     xxcmp_request_pkg.close_without_case(l_b);
     ok('KYC not required = KYC Not Required', status(l_b) = 'NOT_REQUIRED');
     ok('the not-required message', xxcmp_request_pkg.submit_message(l_b) = 'KYC is not needed. Kindly proceed.');
-    ok('the required message', xxcmp_request_pkg.submit_message(l_a) = 'The request is submitted for KYC report.');
+    ok('the required message names the counterparty (KYC 121)', xxcmp_request_pkg.submit_message(l_a)
+       like 'The KYC request for % has been submitted for the Risk Management Division review');
     ok('status tones', xxcmp_request_pkg.status_tone('UNDER_REVIEW') = 'info' and xxcmp_request_pkg.status_tone('NOT_REQUIRED') = 'exempt');   -- KYC 110: purple
 
     -- KYC 107 (I-004, G2): the requester can cancel a request after it is submitted, until it is decided
