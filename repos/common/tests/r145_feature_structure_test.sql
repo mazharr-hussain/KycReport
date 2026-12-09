@@ -3,6 +3,7 @@
 set serveroutput on feedback off
 declare
     l_n number;
+    l_n2 number;
     procedure check_(p_ok in boolean, p_text in varchar2) is
     begin
         dbms_output.put_line(case when p_ok then 'PASS ' else 'FAIL ' end || p_text);
@@ -76,5 +77,18 @@ begin
     check_(l_n = 1, 'the feature is named Reference Data');
     select count(*) into l_n from xxfnd_setup_types where feature_code = 'FLEXFIELDS';
     check_(l_n = 0, 'the flexfield setup types belong to Reference Data');
+
+    ---------------------------------------------------------------- #402 security (the set is USERS_ACCESS, shown as Security)
+    gone_('ROLES_PRIVILEGES'); gone_('DATA_SECURITY');
+    pages_('USERS_ACCESS', '103,104,105,106,107,108,180,181,182,183,184,186');
+    select count(*) into l_n from xxfnd_features where feature_code = 'USERS_ACCESS' and feature_name = 'Security';
+    check_(l_n = 1, 'the feature is named Security');
+    -- the Common Administrator is never without access to the security pages
+    select count(*) into l_n from xxfnd_role_privileges where role_code = 'COMMON_ADMIN'
+       and privilege_code in ('USERS_ACCESS.VIEW', 'USERS_ACCESS.CREATE', 'USERS_ACCESS.MANAGE');
+    check_(l_n = 3, 'the Common Administrator holds View, Create and Manage of Security');
+    select count(*) into l_n from xxfnd_feature_pages where app_alias = 'COMMON' and feature_code = 'USERS_ACCESS' and tab_label is not null;
+    select count(distinct tab_sequence) into l_n2 from xxfnd_feature_pages where app_alias = 'COMMON' and feature_code = 'USERS_ACCESS' and tab_label is not null;
+    check_(l_n = l_n2, 'the tabs of Security have their own order (' || l_n || ' tabs)');
 end;
 /

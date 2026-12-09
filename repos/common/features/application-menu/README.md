@@ -12,7 +12,7 @@ Page 169: all pages of every application (privilege, In Menus Of, Linked From, O
 One place to manage every navigation; entries are shown by the privileges of the pages they open.
 
 ## Depends on (objects of these components are named in its files)
-applications, roles-privileges
+applications, security
 
 ## Used by (COMMON components)
 -

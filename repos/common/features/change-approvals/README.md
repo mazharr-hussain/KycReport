@@ -12,10 +12,10 @@ A change to a controlled setup table waits for approval; the approver acts on CO
 Maker-checker on setup data for every application without code in the application.
 
 ## Depends on (objects of these components are named in its files)
-applications, attachments, platform, data-security, reference-data, integrations, communications, roles-privileges, users-access, workflow-setup
+applications, attachments, platform, security, reference-data, integrations, communications, workflow-setup
 
 ## Used by (COMMON components)
-integrations, my-work, users-access, workflow-setup
+integrations, my-work, security, workflow-setup
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema).

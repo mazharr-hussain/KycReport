@@ -273,8 +273,7 @@ create or replace package body xxfnd_user_pkg as
         if g_app_grant then
             return;
         end if;
-        if not (xxfnd_privilege_pkg.has_privilege('USERS_ACCESS', 'MANAGE')
-                or xxfnd_privilege_pkg.has_privilege('ROLES_PRIVILEGES', 'MANAGE')) then
+        if not xxfnd_privilege_pkg.has_privilege('USERS_ACCESS', 'MANAGE') then   -- release 145: one Security set
             raise_application_error(-20072, 'You are not allowed to assign roles.');
         end if;
     end check_assign;

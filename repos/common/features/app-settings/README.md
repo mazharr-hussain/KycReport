@@ -12,7 +12,7 @@ Pages 10022 / 10023 list and change the APEX application settings of the running
 Settings are changed from the console, not in App Builder.
 
 ## Depends on (objects of these components are named in its files)
-applications, roles-privileges
+applications, security
 
 ## Used by (COMMON components)
 optional-features

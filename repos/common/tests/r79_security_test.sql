@@ -39,7 +39,7 @@ begin
     apex_util.set_workspace('XXCUS');
     select max(application_id) into l_app from apex_applications where workspace = 'XXCUS' and upper(alias) = 'COMMON';
     select min(column_value) into l_admin
-      from table(apex_string.split(xxfnd_workflow_pkg.users_with_privilege('DATA_SECURITY', 'MANAGE'), ','))
+      from table(apex_string.split(xxfnd_workflow_pkg.users_with_privilege('USERS_ACCESS', 'MANAGE'), ','))
      where column_value in (select user_name from xxfnd_user_roles_v where role_code = 'COMMON_ADMIN' and active_flag = 'Y');
     apex_session.create_session(l_app, 1, l_admin);
     xxfnd_vpd_pkg.begin_trusted;

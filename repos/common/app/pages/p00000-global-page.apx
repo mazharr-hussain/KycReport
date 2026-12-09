@@ -307,7 +307,7 @@ page 0 (
                        (select count(distinct ur.user_id) from xxfnd_user_roles_v ur
                          where ur.role_code = r.role_code and ur.active_flag = 'Y') as users,
                        (select count(*) from xxfnd_role_privileges rp where rp.role_code = r.role_code) as privileges,
-                       case when xxfnd_privilege_pkg.has_privilege_yn('ROLES_PRIVILEGES', 'MANAGE') = 'Y'
+                       case when xxfnd_privilege_pkg.has_privilege_yn('USERS_ACCESS', 'MANAGE') = 'Y'
                             then apex_page.get_url(p_page => 106, p_items => 'P106_ROLE_CODE', p_values => r.role_code,
                                                    p_clear_cache => '106') end as edit_url
                   from xxfnd_roles r
@@ -456,7 +456,7 @@ page 0 (
             language: plsql
             plsqlExpression:
                 ```plsql
-                xxfnd_privilege_pkg.has_privilege_yn('ROLES_PRIVILEGES', 'CREATE') = 'Y'
+                xxfnd_privilege_pkg.has_privilege_yn('USERS_ACCESS', 'CREATE') = 'Y'
                 ```
         }
     )

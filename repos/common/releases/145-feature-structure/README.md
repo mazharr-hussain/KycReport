@@ -12,8 +12,8 @@ On top of COMMON 144. Built one issue at a time; each section below is added whe
 | #399 | my-work | done (offline checks) |
 | #400 | platform | done (offline checks) |
 | #401 | reference-data | done (offline checks) |
-| #402 | security | next |
-| #403 | workflow | todo |
+| #402 | security | done (offline checks) |
+| #403 | workflow | next |
 
 Rules: page numbers, names, aliases, package and table names stay; one privilege code per feature; upgrade scripts add, copy, then delete.
 
@@ -55,3 +55,10 @@ Rules: page numbers, names, aliases, package and table names stay; one privilege
 - Lookups and flexfields (value sets, descriptive flexfields) are one feature folder `features/reference-data`; docs merged into `docs/components/reference-data/`. The LOV `jurisdiction` moved here from platform (KYC's page 139 uses it). `deployment/checks/selftest.py` fixture paths follow (self test still passes).
 - Privileges: the surviving set is `LOOKUPS` (shown as "Reference Data"). Roles that held the retired `FLEXFIELDS` set keep the same level; pages (with their tabs), setup types and menu entries move to it; the managed-in-app switch is kept for the set (script `42-feature-structure/06`). Because it is one set, a role that held only Lookups now also reaches value sets and flexfields.
 - KYC's `kyc_functions_test.sql` still switches the function `FLEXFIELDS` (an old test of the removed `XXFND_APP_FUNCTION_PKG`); it is not changed here.
+
+## #402 security
+
+- Users and access, roles and privileges (with segregation of duties) and data security are one feature folder `features/security`; docs merged into `docs/components/security/`.
+- Privileges: the surviving set is `USERS_ACCESS` (shown as "Security"); `ROLES_PRIVILEGES` and `DATA_SECURITY` are retired. Grants are copied first, pages (with their tabs, in one order: Roles, Privileges, Segregation of Duties, Data Objects, Organizations), setup types and menu entries move, the old features go last (script `42-feature-structure/07`). Whoever manages users now also manages roles, SoD rules and data objects (accepted).
+- Code now asking for `USERS_ACCESS` only: `xxfnd_user_pkg` (assign roles), `xxfnd_vpd_pkg` (data access rules), page 186 (organizations), the global page (role edit and create links); tests r79 and r123 follow.
+- The two data-access models (release-79 rules, release-96 data objects) are untouched; a separate check follows.

@@ -12,7 +12,7 @@ Pages 45 (history of a record) and 46 (E-mail), opened from the application. Pag
 One e-mail history for every record and one set of notification templates and rules, sent the same way for every application, without e-mail screens in the application.
 
 ## Depends on (objects of these components are named in its files)
-applications, attachments, data-security, integrations, my-work, roles-privileges, security, workflow
+applications, attachments, security, integrations, my-work, workflow
 
 ## Used by (COMMON components)
 applications, my-work, platform, reference-data, security, workflow

@@ -58,7 +58,7 @@ page 186 (
             language: plsql
             plsqlExpression:
                 ```plsql
-                xxfnd_privilege_pkg.has_privilege('DATA_SECURITY', 'MANAGE')
+                xxfnd_privilege_pkg.has_privilege('USERS_ACCESS', 'MANAGE')
                 ```
         }
     )

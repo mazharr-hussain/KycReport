@@ -12,10 +12,10 @@ Pages 114 / 115 (delegations), 145 / 146 (task deadlines and escalation), 147 (p
 One workflow engine around APEX workflows and tasks: start / end / state, deadlines, delegations, notifications.
 
 ## Depends on (objects of these components are named in its files)
-applications, approval-setup, platform, change-approvals, communications, data-security, information-requests, reference-data, roles-privileges, users-access
+applications, approval-setup, platform, change-approvals, communications, security, information-requests, reference-data
 
 ## Used by (COMMON components)
-applications, approval-setup, change-approvals, data-security, my-work, information-requests, communications, workflow-monitor
+applications, approval-setup, change-approvals, security, my-work, information-requests, communications, workflow-monitor
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema). APEX workflows and human tasks; COMMON runs the task-deadlines automation for every application.
