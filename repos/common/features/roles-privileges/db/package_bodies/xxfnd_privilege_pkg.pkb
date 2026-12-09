@@ -378,8 +378,7 @@ create or replace package body xxfnd_privilege_pkg as
         merge into xxfnd_role_privileges t
         using (select upper(p_role_code) role_code, p.privilege_code
                  from xxfnd_privileges p
-                where p.privilege_code in ('MY_TASKS.VIEW', 'MY_TASKS.MANAGE',
-                                           'GIVE_FEEDBACK.VIEW', 'GIVE_FEEDBACK.CREATE')) s
+                where p.privilege_code in ('MY_TASKS.VIEW', 'MY_TASKS.MANAGE')) s
            on (t.role_code = s.role_code and t.privilege_code = s.privilege_code)
          when not matched then insert (role_code, privilege_code) values (s.role_code, s.privilege_code);
     end give_every_role_privileges;

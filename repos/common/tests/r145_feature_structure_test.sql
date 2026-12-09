@@ -42,5 +42,11 @@ begin
     pages_('NOTIFICATIONS', '45,46,109,110,116,117');
     select count(*) into l_n from xxfnd_features where feature_code = 'NOTIFICATIONS' and feature_name = 'Communications';
     check_(l_n = 1, 'the feature is named Communications');
+
+    ---------------------------------------------------------------- #397 feedback (the set is USAGE_FEEDBACK, shown as Feedback)
+    gone_('GIVE_FEEDBACK');
+    pages_('USAGE_FEEDBACK', '171,172,173');
+    select count(*) into l_n from xxfnd_features where feature_code = 'USAGE_FEEDBACK' and feature_name = 'Feedback';
+    check_(l_n = 1, 'the feature is named Feedback');
 end;
 /

@@ -6,8 +6,8 @@ On top of COMMON 144. Built one issue at a time; each section below is added whe
 |---|---|---|
 | #395 | attachments | done (offline checks) |
 | #396 | communications | done (offline checks) |
-| #397 | feedback | next |
-| #394 | applications | todo |
+| #397 | feedback | done (offline checks) |
+| #394 | applications | next |
 | #398 | integrations | todo |
 | #399 | my-work | todo |
 | #400 | platform | todo |
@@ -30,3 +30,9 @@ Rules: page numbers, names, aliases, package and table names stay; one privilege
 - Notifications folder (pages 109, 110, 116, 117, notification package, 6 tables, 2 LOVs) moved into `features/communications`; docs merged into `docs/components/communications/`; READMEs of other features now say `communications` instead of `notifications`.
 - Privileges: the surviving set is the code `NOTIFICATIONS` (admin set, shown as "Communications"); pages 45 and 46 moved to it and `COMMUNICATIONS` is retired (script `42-feature-structure/02`). Reason: the old `COMMUNICATIONS.VIEW/CREATE` were given to every role by script 26 on every run; the admin pages in the same set would then open for every user. Pages 45/46 are open to every signed-in user and nothing checked those privileges; the Manage holders are the same people. `give_every_role_privileges` no longer lists them.
 - The old steps 21, 26, 27 still register the retired codes on every run; steps 42/01 and 42/02 take them away again (a re-run changes nothing). Cleaning those seeds is left for a later release.
+
+## #397 feedback
+
+- Pages 171, 172 (from usage-feedback) and 173 (from give-feedback) are one feature folder `features/feedback`; docs merged into `docs/components/feedback/`.
+- Privileges: the surviving set is `USAGE_FEEDBACK` (administrators, shown as "Feedback"); page 173 moved to it and `GIVE_FEEDBACK` is retired (script `42-feature-structure/03`). Page 173 is open to every signed-in user and nothing checked the retired privileges. `give_every_role_privileges` no longer lists them. The menu entry `GIVE_FEEDBACK` is a menu entry and stays.
+- Tests: `r85_shared_test.sql` (page 173 on `USAGE_FEEDBACK`, three screens with two privileges) and `r145_feature_structure_test.sql`.

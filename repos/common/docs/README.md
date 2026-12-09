@@ -21,7 +21,6 @@ This file is synced to the README of the GitHub Project "Common Application" on 
 | Data Model | live documentation of every application's database objects. | [requirements](components/data-model/requirements.md) · [technical](components/data-model/technical.md) |
 | Data Security | which rows each user and role can see. | [requirements](components/data-security/requirements.md) · [technical](components/data-security/technical.md) |
 | Flexfields | extra fields on a record without a database change. | [requirements](components/flexfields/requirements.md) · [technical](components/flexfields/technical.md) |
-| Give Feedback | anyone gives feedback on the page they are on, in any application. | [requirements](components/give-feedback/requirements.md) · [technical](components/give-feedback/technical.md) |
 | Home | the landing page of COMMON. | [requirements](components/home/requirements.md) · [technical](components/home/technical.md) |
 | Information Requests | ask a colleague or an outside person for information on a record. | [requirements](components/information-requests/requirements.md) · [technical](components/information-requests/technical.md) |
 | Integrations | outbound connections and their log. | [requirements](components/integrations/requirements.md) · [technical](components/integrations/technical.md) |
@@ -31,7 +30,7 @@ This file is synced to the README of the GitHub Project "Common Application" on 
 | Platform Activity | how every application is used and performs. | [requirements](components/platform-activity/requirements.md) · [technical](components/platform-activity/technical.md) |
 | Retention | how long records and documents are kept. | [requirements](components/retention/requirements.md) · [technical](components/retention/technical.md) |
 | Roles Privileges | roles, the privileges they grant, and segregation of duties. | [requirements](components/roles-privileges/requirements.md) · [technical](components/roles-privileges/technical.md) |
-| Usage Feedback | follow up the feedback people gave. | [requirements](components/usage-feedback/requirements.md) · [technical](components/usage-feedback/technical.md) |
+| Feedback | give feedback on any page of any application, and read and follow it up. | [requirements](components/feedback/requirements.md) · [technical](components/feedback/technical.md) |
 | Users Access | users, their roles and their data access. | [requirements](components/users-access/requirements.md) · [technical](components/users-access/technical.md) |
 | Workflow Monitor | business administration of running workflows and tasks. | [requirements](components/workflow-monitor/requirements.md) · [technical](components/workflow-monitor/technical.md) |
 | Workflow Setup | the workflow engine around APEX workflows and tasks. | [requirements](components/workflow-setup/requirements.md) · [technical](components/workflow-setup/technical.md) |

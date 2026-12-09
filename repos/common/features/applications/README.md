@@ -15,7 +15,7 @@ One register of every application: COMMON knows each application, its APEX ID an
 approval-setup, attachments, data-model, data-security, flexfields, integrations, lookups, communications, retention, roles-privileges, users-access, workflow-setup
 
 ## Used by (COMMON components)
-app-settings, application-menu, approval-setup, attachments, change-approvals, data-model, data-security, flexfields, give-feedback, information-requests, integrations, lookups, communications, optional-features, platform-activity, retention, roles-privileges, usage-feedback, users-access, workflow-monitor, workflow-setup
+app-settings, application-menu, approval-setup, attachments, change-approvals, data-model, data-security, flexfields, feedback, information-requests, integrations, lookups, communications, optional-features, platform-activity, retention, roles-privileges, users-access, workflow-monitor, workflow-setup
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema). Script `db/admin/onboard-application.sql` (as XXFUSION) registers a new application; its schema then gets the grants.
