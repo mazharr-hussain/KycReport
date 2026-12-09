@@ -223,7 +223,7 @@ a one-line change per workflow, made on purpose and tested by a run.
 | `db/ci-password.sql` | new random password of the pipeline user for each job (ADMIN) |
 | `db/needs-bootstrap.sql` | is the environment complete? (pipeline user, read only) |
 | `db/backup-schema.sql` | 3.3: drops the backup schemas earlier pipelines made (refuses any name not ending in `_BKP`) |
-| `db/snapshot.sql`, `db/snapshot_compare.py`, `db/keys-checked.sql` | upgrade test: the snapshot before the upgrade (6.4) and the nothing-lost and key checks after it (6.6) |
+| `db/snapshot.sql`, `db/snapshot_compare.py`, `db/retired-rows.txt` (rows a release removes on purpose, listed with the numbered step; step 6.6 shows them as INFO), `db/keys-checked.sql` | upgrade test: the snapshot before the upgrade (6.4) and the nothing-lost and key checks after it (6.6) |
 | `db/load_data.py`, `db/load-data.sql`, `../db/admin/test-data.json` | the test data: merged into the database in 5.2b, 6.3, 6.7 |
 | `db/schema-summary.sql` | the structure lines of 5.5 / 6.8 (upgrade = fresh) |
 | `checks/test_data.py` | 1.6a: every test row fits the install - columns, NOT NULL, checks, keys, foreign keys |

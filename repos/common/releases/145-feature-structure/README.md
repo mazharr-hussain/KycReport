@@ -89,3 +89,7 @@ Rules: page numbers, names, aliases, package and table names stay; one privilege
 ## Guides for applications
 
 - Each feature has `docs/components/<feature>/app-guide.md`: step by step how another application uses it (what to register, the routines with real signatures, the COMMON pages to link to and their items, privileges, what not to do). Linked from every feature README and from `docs/README.md`. Examples use KYC.
+
+## Pipeline: rows removed on purpose
+
+- Step 6.6 (nothing lost) failed the upgrade because this release deliberately removes the retired features, their privileges, role grants, application switches and page 113. `db/snapshot_compare.py` now reads `db/retired-rows.txt` (TABLE, key pattern) and reports those rows as INFO; every other lost row still fails. The list is added in the same PR as the numbered step that removes the rows. Self test extended.
