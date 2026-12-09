@@ -58,15 +58,15 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00001-home.apx": [
   {
    "from": 0,
-   "target": "common/features/home/pages/p00001-home.apx",
-   "to": 8206,
+   "target": "common/features/my-work/pages/p00001-home.apx",
+   "to": 8238,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00040-my-tasks.apx": [
   {
    "from": 0,
-   "target": "common/features/my-tasks/pages/p00040-my-tasks.apx",
+   "target": "common/features/my-work/pages/p00040-my-tasks.apx",
    "to": 5664,
    "whole": true
   }
@@ -74,7 +74,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00043-notifications.apx": [
   {
    "from": 0,
-   "target": "common/features/my-tasks/pages/p00043-notifications.apx",
+   "target": "common/features/my-work/pages/p00043-notifications.apx",
    "to": 10223,
    "whole": true
   }
@@ -98,23 +98,23 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00047-attachments.apx": [
   {
    "from": 0,
-   "target": "common/features/documents/pages/p00047-attachments.apx",
-   "to": 17963,
+   "target": "common/features/attachments/pages/p00047-attachments.apx",
+   "to": 18520,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00048-document.apx": [
   {
    "from": 0,
-   "target": "common/features/documents/pages/p00048-document.apx",
-   "to": 12180,
+   "target": "common/features/attachments/pages/p00048-document.apx",
+   "to": 9552,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00050-provide-information.apx": [
   {
    "from": 0,
-   "target": "common/features/information-requests/pages/p00050-provide-information.apx",
+   "target": "common/features/workflow/pages/p00050-provide-information.apx",
    "to": 5350,
    "whole": true
   }
@@ -130,7 +130,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00101-lookups.apx": [
   {
    "from": 0,
-   "target": "common/features/lookups/pages/p00101-lookups.apx",
+   "target": "common/features/reference-data/pages/p00101-lookups.apx",
    "to": 5303,
    "whole": true
   }
@@ -138,31 +138,31 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00102-lookup-type.apx": [
   {
    "from": 0,
-   "target": "common/features/lookups/pages/p00102-lookup-type.apx",
-   "to": 24072,
+   "target": "common/features/reference-data/pages/p00102-lookup-type.apx",
+   "to": 24928,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00103-users.apx": [
   {
    "from": 0,
-   "target": "common/features/users-access/pages/p00103-users.apx",
-   "to": 7429,
+   "target": "common/features/security/pages/p00103-users.apx",
+   "to": 8268,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00104-user.apx": [
   {
    "from": 0,
-   "target": "common/features/users-access/pages/p00104-user.apx",
-   "to": 44212,
+   "target": "common/features/security/pages/p00104-user.apx",
+   "to": 47965,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00105-roles.apx": [
   {
    "from": 0,
-   "target": "common/features/roles-privileges/pages/p00105-roles.apx",
+   "target": "common/features/security/pages/p00105-roles.apx",
    "to": 5895,
    "whole": true
   }
@@ -170,7 +170,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00106-role.apx": [
   {
    "from": 0,
-   "target": "common/features/roles-privileges/pages/p00106-role.apx",
+   "target": "common/features/security/pages/p00106-role.apx",
    "to": 35522,
    "whole": true
   }
@@ -178,7 +178,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00107-segregation-of-duties.apx": [
   {
    "from": 0,
-   "target": "common/features/roles-privileges/pages/p00107-segregation-of-duties.apx",
+   "target": "common/features/security/pages/p00107-segregation-of-duties.apx",
    "to": 6540,
    "whole": true
   }
@@ -186,7 +186,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00108-segregation-of-duties-rule.apx": [
   {
    "from": 0,
-   "target": "common/features/roles-privileges/pages/p00108-segregation-of-duties-rule.apx",
+   "target": "common/features/security/pages/p00108-segregation-of-duties-rule.apx",
    "to": 9475,
    "whole": true
   }
@@ -194,7 +194,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00109-notification-templates.apx": [
   {
    "from": 0,
-   "target": "common/features/notifications/pages/p00109-notification-templates.apx",
+   "target": "common/features/communications/pages/p00109-notification-templates.apx",
    "to": 8129,
    "whole": true
   }
@@ -202,7 +202,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00110-notification-template.apx": [
   {
    "from": 0,
-   "target": "common/features/notifications/pages/p00110-notification-template.apx",
+   "target": "common/features/communications/pages/p00110-notification-template.apx",
    "to": 19144,
    "whole": true
   }
@@ -210,7 +210,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00111-audit-log.apx": [
   {
    "from": 0,
-   "target": "common/features/audit-log/pages/p00111-audit-log.apx",
+   "target": "common/features/platform/pages/p00111-audit-log.apx",
    "to": 4978,
    "whole": true
   }
@@ -218,23 +218,15 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00112-retention-policies.apx": [
   {
    "from": 0,
-   "target": "common/features/retention/pages/p00112-retention-policies.apx",
+   "target": "common/features/platform/pages/p00112-retention-policies.apx",
    "to": 1985,
-   "whole": true
-  }
- ],
- "apex/src/database/xxfusion/apex_apps/f135/pages/p00113-retention-policy.apx": [
-  {
-   "from": 0,
-   "target": "common/features/retention/pages/p00113-retention-policy.apx",
-   "to": 11325,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00114-delegations.apx": [
   {
    "from": 0,
-   "target": "common/features/workflow-setup/pages/p00114-delegations.apx",
+   "target": "common/features/workflow/pages/p00114-delegations.apx",
    "to": 6012,
    "whole": true
   }
@@ -242,7 +234,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00115-delegation.apx": [
   {
    "from": 0,
-   "target": "common/features/workflow-setup/pages/p00115-delegation.apx",
+   "target": "common/features/workflow/pages/p00115-delegation.apx",
    "to": 9867,
    "whole": true
   }
@@ -250,15 +242,15 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00116-notification-delivery.apx": [
   {
    "from": 0,
-   "target": "common/features/notifications/pages/p00116-notification-delivery.apx",
-   "to": 25790,
+   "target": "common/features/communications/pages/p00116-notification-delivery.apx",
+   "to": 25124,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00117-notification-log.apx": [
   {
    "from": 0,
-   "target": "common/features/notifications/pages/p00117-notification-log.apx",
+   "target": "common/features/communications/pages/p00117-notification-log.apx",
    "to": 6404,
    "whole": true
   }
@@ -378,7 +370,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00141-workflow-monitor.apx": [
   {
    "from": 0,
-   "target": "common/features/workflow-monitor/pages/p00141-workflow-monitor.apx",
+   "target": "common/features/workflow/pages/p00141-workflow-monitor.apx",
    "to": 6847,
    "whole": true
   }
@@ -386,7 +378,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00142-workflow.apx": [
   {
    "from": 0,
-   "target": "common/features/workflow-monitor/pages/p00142-workflow.apx",
+   "target": "common/features/workflow/pages/p00142-workflow.apx",
    "to": 14632,
    "whole": true
   }
@@ -394,7 +386,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00143-information-request.apx": [
   {
    "from": 0,
-   "target": "common/features/my-tasks/pages/p00143-information-request.apx",
+   "target": "common/features/my-work/pages/p00143-information-request.apx",
    "to": 18925,
    "whole": true
   }
@@ -402,7 +394,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00144-configuration-change.apx": [
   {
    "from": 0,
-   "target": "common/features/my-tasks/pages/p00144-configuration-change.apx",
+   "target": "common/features/my-work/pages/p00144-configuration-change.apx",
    "to": 12704,
    "whole": true
   }
@@ -410,7 +402,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00145-deadlines-and-escalation.apx": [
   {
    "from": 0,
-   "target": "common/features/workflow-setup/pages/p00145-deadlines-and-escalation.apx",
+   "target": "common/features/workflow/pages/p00145-deadlines-and-escalation.apx",
    "to": 6474,
    "whole": true
   }
@@ -418,7 +410,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00146-task-deadline.apx": [
   {
    "from": 0,
-   "target": "common/features/workflow-setup/pages/p00146-task-deadline.apx",
+   "target": "common/features/workflow/pages/p00146-task-deadline.apx",
    "to": 9764,
    "whole": true
   }
@@ -426,31 +418,31 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00147-process-catalogue.apx": [
   {
    "from": 0,
-   "target": "common/features/workflow-setup/pages/p00147-process-catalogue.apx",
-   "to": 21224,
+   "target": "common/features/workflow/pages/p00147-process-catalogue.apx",
+   "to": 19538,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00148-approval-setup.apx": [
   {
    "from": 0,
-   "target": "common/features/approval-setup/pages/p00148-approval-setup.apx",
-   "to": 7466,
+   "target": "common/features/workflow/pages/p00148-approval-setup.apx",
+   "to": 7485,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00149-approval-rule.apx": [
   {
    "from": 0,
-   "target": "common/features/approval-setup/pages/p00149-approval-rule.apx",
-   "to": 28594,
+   "target": "common/features/workflow/pages/p00149-approval-rule.apx",
+   "to": 30003,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00150-value-sets.apx": [
   {
    "from": 0,
-   "target": "common/features/flexfields/pages/p00150-value-sets.apx",
+   "target": "common/features/reference-data/pages/p00150-value-sets.apx",
    "to": 6448,
    "whole": true
   }
@@ -458,7 +450,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00151-value-set.apx": [
   {
    "from": 0,
-   "target": "common/features/flexfields/pages/p00151-value-set.apx",
+   "target": "common/features/reference-data/pages/p00151-value-set.apx",
    "to": 17652,
    "whole": true
   }
@@ -466,7 +458,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00152-descriptive-flexfields.apx": [
   {
    "from": 0,
-   "target": "common/features/flexfields/pages/p00152-descriptive-flexfields.apx",
+   "target": "common/features/reference-data/pages/p00152-descriptive-flexfields.apx",
    "to": 6390,
    "whole": true
   }
@@ -474,7 +466,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00153-descriptive-flexfield.apx": [
   {
    "from": 0,
-   "target": "common/features/flexfields/pages/p00153-descriptive-flexfield.apx",
+   "target": "common/features/reference-data/pages/p00153-descriptive-flexfield.apx",
    "to": 48581,
    "whole": true
   }
@@ -530,7 +522,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00167-application-menu.apx": [
   {
    "from": 0,
-   "target": "common/features/application-menu/pages/p00167-application-menu.apx",
+   "target": "common/features/applications/pages/p00167-application-menu.apx",
    "to": 13333,
    "whole": true
   }
@@ -538,7 +530,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00168-menu-entry.apx": [
   {
    "from": 0,
-   "target": "common/features/application-menu/pages/p00168-menu-entry.apx",
+   "target": "common/features/applications/pages/p00168-menu-entry.apx",
    "to": 16773,
    "whole": true
   }
@@ -546,15 +538,15 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00169-all-pages.apx": [
   {
    "from": 0,
-   "target": "common/features/application-menu/pages/p00169-all-pages.apx",
-   "to": 6824,
+   "target": "common/features/applications/pages/p00169-all-pages.apx",
+   "to": 6886,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00170-platform-activity.apx": [
   {
    "from": 0,
-   "target": "common/features/platform-activity/pages/p00170-platform-activity.apx",
+   "target": "common/features/platform/pages/p00170-platform-activity.apx",
    "to": 12122,
    "whole": true
   }
@@ -562,7 +554,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00171-feedback.apx": [
   {
    "from": 0,
-   "target": "common/features/usage-feedback/pages/p00171-feedback.apx",
+   "target": "common/features/feedback/pages/p00171-feedback.apx",
    "to": 5378,
    "whole": true
   }
@@ -570,7 +562,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00172-feedback-follow-up.apx": [
   {
    "from": 0,
-   "target": "common/features/usage-feedback/pages/p00172-feedback-follow-up.apx",
+   "target": "common/features/feedback/pages/p00172-feedback-follow-up.apx",
    "to": 9906,
    "whole": true
   }
@@ -578,7 +570,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00173-give-feedback.apx": [
   {
    "from": 0,
-   "target": "common/features/give-feedback/pages/p00173-give-feedback.apx",
+   "target": "common/features/feedback/pages/p00173-give-feedback.apx",
    "to": 6956,
    "whole": true
   }
@@ -586,15 +578,15 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00175-data-model.apx": [
   {
    "from": 0,
-   "target": "common/features/data-model/pages/p00175-data-model.apx",
-   "to": 10989,
+   "target": "common/features/platform/pages/p00175-data-model.apx",
+   "to": 10768,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00176-database-object.apx": [
   {
    "from": 0,
-   "target": "common/features/data-model/pages/p00176-database-object.apx",
+   "target": "common/features/platform/pages/p00176-database-object.apx",
    "to": 32743,
    "whole": true
   }
@@ -602,15 +594,15 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00177-data-model-diagram.apx": [
   {
    "from": 0,
-   "target": "common/features/data-model/pages/p00177-data-model-diagram.apx",
-   "to": 9925,
+   "target": "common/features/platform/pages/p00177-data-model-diagram.apx",
+   "to": 9519,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00180-data-security.apx": [
   {
    "from": 0,
-   "target": "common/features/data-security/pages/p00180-data-security.apx",
+   "target": "common/features/security/pages/p00180-data-security.apx",
    "to": 10278,
    "whole": true
   }
@@ -618,7 +610,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00181-data-security-rule.apx": [
   {
    "from": 0,
-   "target": "common/features/data-security/pages/p00181-data-security-rule.apx",
+   "target": "common/features/security/pages/p00181-data-security-rule.apx",
    "to": 17228,
    "whole": true
   }
@@ -626,7 +618,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00182-privileges.apx": [
   {
    "from": 0,
-   "target": "common/features/roles-privileges/pages/p00182-privileges.apx",
+   "target": "common/features/security/pages/p00182-privileges.apx",
    "to": 5464,
    "whole": true
   }
@@ -634,7 +626,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00183-assign.apx": [
   {
    "from": 0,
-   "target": "common/features/users-access/pages/p00183-assign.apx",
+   "target": "common/features/security/pages/p00183-assign.apx",
    "to": 9873,
    "whole": true
   }
@@ -642,7 +634,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00184-data-access-values.apx": [
   {
    "from": 0,
-   "target": "common/features/users-access/pages/p00184-data-access-values.apx",
+   "target": "common/features/security/pages/p00184-data-access-values.apx",
    "to": 11821,
    "whole": true
   }
@@ -650,8 +642,8 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00186-organizations.apx": [
   {
    "from": 0,
-   "target": "common/features/data-security/pages/p00186-organizations.apx",
-   "to": 14165,
+   "target": "common/features/security/pages/p00186-organizations.apx",
+   "to": 14164,
    "whole": true
   }
  ],
@@ -666,7 +658,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p10020-optional-features.apx": [
   {
    "from": 0,
-   "target": "common/features/optional-features/pages/p10020-optional-features.apx",
+   "target": "common/features/applications/pages/p10020-optional-features.apx",
    "to": 5508,
    "whole": true
   }
@@ -674,7 +666,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p10021-optional-feature.apx": [
   {
    "from": 0,
-   "target": "common/features/optional-features/pages/p10021-optional-feature.apx",
+   "target": "common/features/applications/pages/p10021-optional-feature.apx",
    "to": 6064,
    "whole": true
   }
@@ -682,7 +674,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p10022-application-settings.apx": [
   {
    "from": 0,
-   "target": "common/features/app-settings/pages/p10022-application-settings.apx",
+   "target": "common/features/applications/pages/p10022-application-settings.apx",
    "to": 4969,
    "whole": true
   }
@@ -690,8 +682,8 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p10023-application-setting.apx": [
   {
    "from": 0,
-   "target": "common/features/app-settings/pages/p10023-application-setting.apx",
-   "to": 5717,
+   "target": "common/features/applications/pages/p10023-application-setting.apx",
+   "to": 9060,
    "whole": true
   }
  ],
@@ -774,7 +766,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/shared-components/automations/fusion-hcm-sync.apx": [
   {
    "from": 0,
-   "target": "common/features/users-access/shared-components/automations/fusion-hcm-sync.apx",
+   "target": "common/features/security/shared-components/automations/fusion-hcm-sync.apx",
    "to": 833,
    "whole": true
   }
@@ -782,7 +774,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/shared-components/automations/task-deadlines.apx": [
   {
    "from": 0,
-   "target": "common/features/workflow-setup/shared-components/automations/task-deadlines.apx",
+   "target": "common/features/workflow/shared-components/automations/task-deadlines.apx",
    "to": 818,
    "whole": true
   }
@@ -870,26 +862,8 @@
   },
   {
    "from": 0,
-   "target": "common/features/roles-privileges/shared-components/lovs/lov-privileges.apx",
-   "to": 981,
-   "whole": true
-  },
-  {
-   "from": 0,
    "target": "common/app/shared-components/lovs/lov-roles.apx",
    "to": 630,
-   "whole": true
-  },
-  {
-   "from": 0,
-   "target": "common/features/roles-privileges/shared-components/lovs/lov-sod-scope.apx",
-   "to": 520,
-   "whole": true
-  },
-  {
-   "from": 0,
-   "target": "common/features/workflow-setup/shared-components/lovs/lov-task-definitions.apx",
-   "to": 753,
    "whole": true
   },
   {
@@ -902,30 +876,6 @@
    "from": 0,
    "target": "common/app/shared-components/lovs/lov-lookup-types.apx",
    "to": 437,
-   "whole": true
-  },
-  {
-   "from": 0,
-   "target": "common/features/flexfields/shared-components/lovs/lov-df-default-type.apx",
-   "to": 538,
-   "whole": true
-  },
-  {
-   "from": 0,
-   "target": "common/features/flexfields/shared-components/lovs/lov-value-sets.apx",
-   "to": 447,
-   "whole": true
-  },
-  {
-   "from": 0,
-   "target": "common/features/flexfields/shared-components/lovs/lov-vs-format-type.apx",
-   "to": 535,
-   "whole": true
-  },
-  {
-   "from": 0,
-   "target": "common/features/flexfields/shared-components/lovs/lov-vs-validation-type.apx",
-   "to": 547,
    "whole": true
   },
   {
@@ -978,38 +928,74 @@
   },
   {
    "from": 0,
-   "target": "common/features/retention/shared-components/lovs/lov-jurisdiction.apx",
-   "to": 529,
-   "whole": true
-  },
-  {
-   "from": 0,
-   "target": "common/features/retention/shared-components/lovs/lov-retention-action.apx",
-   "to": 541,
-   "whole": true
-  },
-  {
-   "from": 0,
    "target": "common/app/shared-components/lovs/lov-applications.apx",
    "to": 1042,
    "whole": true
   },
   {
    "from": 0,
-   "target": "common/features/notifications/shared-components/lovs/lov-applications-enabled.apx",
+   "target": "common/features/communications/shared-components/lovs/lov-applications-enabled.apx",
    "to": 555,
    "whole": true
   },
   {
    "from": 0,
-   "target": "common/features/notifications/shared-components/lovs/lov-notification-templates.apx",
+   "target": "common/features/communications/shared-components/lovs/lov-notification-templates.apx",
    "to": 510,
    "whole": true
   },
   {
    "from": 0,
-   "target": "common/features/data-model/shared-components/lovs/lov-dm-applications.apx",
+   "target": "common/features/platform/shared-components/lovs/lov-dm-applications.apx",
    "to": 576,
+   "whole": true
+  },
+  {
+   "from": 0,
+   "target": "common/features/reference-data/shared-components/lovs/lov-df-default-type.apx",
+   "to": 538,
+   "whole": true
+  },
+  {
+   "from": 0,
+   "target": "common/features/reference-data/shared-components/lovs/lov-jurisdiction.apx",
+   "to": 529,
+   "whole": true
+  },
+  {
+   "from": 0,
+   "target": "common/features/reference-data/shared-components/lovs/lov-value-sets.apx",
+   "to": 447,
+   "whole": true
+  },
+  {
+   "from": 0,
+   "target": "common/features/reference-data/shared-components/lovs/lov-vs-format-type.apx",
+   "to": 535,
+   "whole": true
+  },
+  {
+   "from": 0,
+   "target": "common/features/reference-data/shared-components/lovs/lov-vs-validation-type.apx",
+   "to": 547,
+   "whole": true
+  },
+  {
+   "from": 0,
+   "target": "common/features/security/shared-components/lovs/lov-privileges.apx",
+   "to": 981,
+   "whole": true
+  },
+  {
+   "from": 0,
+   "target": "common/features/security/shared-components/lovs/lov-sod-scope.apx",
+   "to": 520,
+   "whole": true
+  },
+  {
+   "from": 0,
+   "target": "common/features/workflow/shared-components/lovs/lov-task-definitions.apx",
+   "to": 753,
    "whole": true
   }
  ],
@@ -1104,15 +1090,15 @@
  "apex/src/database/xxfusion/apex_apps/f135/shared-components/task-definitions/CONFIG-CHANGE.apx": [
   {
    "from": 0,
-   "target": "common/features/change-approvals/shared-components/task-definitions/CONFIG-CHANGE.apx",
-   "to": 4381,
+   "target": "common/features/workflow/shared-components/task-definitions/CONFIG-CHANGE.apx",
+   "to": 4379,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/shared-components/task-definitions/RFI-RESPONSE.apx": [
   {
    "from": 0,
-   "target": "common/features/information-requests/shared-components/task-definitions/RFI-RESPONSE.apx",
+   "target": "common/features/workflow/shared-components/task-definitions/RFI-RESPONSE.apx",
    "to": 2137,
    "whole": true
   }
@@ -1120,7 +1106,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/shared-components/task-definitions/RFI-REVIEW.apx": [
   {
    "from": 0,
-   "target": "common/features/information-requests/shared-components/task-definitions/RFI-REVIEW.apx",
+   "target": "common/features/workflow/shared-components/task-definitions/RFI-REVIEW.apx",
    "to": 2189,
    "whole": true
   }
@@ -1136,7 +1122,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/shared-components/workflows/CONFIG-CHANGE.apx": [
   {
    "from": 0,
-   "target": "common/features/change-approvals/shared-components/workflows/CONFIG-CHANGE.apx",
+   "target": "common/features/workflow/shared-components/workflows/CONFIG-CHANGE.apx",
    "to": 2839,
    "whole": true
   }
@@ -1144,7 +1130,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/shared-components/workflows/RFI.apx": [
   {
    "from": 0,
-   "target": "common/features/information-requests/shared-components/workflows/RFI.apx",
+   "target": "common/features/workflow/shared-components/workflows/RFI.apx",
    "to": 6758,
    "whole": true
   }
@@ -1584,15 +1570,15 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00154-process.apx": [
   {
    "from": 0,
-   "target": "common/features/approval-setup/pages/p00154-process.apx",
-   "to": 12349,
+   "target": "common/features/workflow/pages/p00154-process.apx",
+   "to": 12368,
    "whole": true
   }
  ],
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00155-approval-group.apx": [
   {
    "from": 0,
-   "target": "common/features/approval-setup/pages/p00155-approval-group.apx",
+   "target": "common/features/workflow/pages/p00155-approval-group.apx",
    "to": 12737,
    "whole": true
   }
@@ -1640,8 +1626,8 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00178-data-tools.apx": [
   {
    "from": 0,
-   "target": "common/features/data-tools/pages/p00178-data-tools.apx",
-   "to": 15430,
+   "target": "common/features/platform/pages/p00178-data-tools.apx",
+   "to": 15218,
    "whole": true
   }
  ],
@@ -1656,7 +1642,7 @@
  "apex/src/database/xxfusion/apex_apps/f135/pages/p00049-add-documents.apx": [
   {
    "from": 0,
-   "target": "common/features/documents/pages/p00049-add-documents.apx",
+   "target": "common/features/attachments/pages/p00049-add-documents.apx",
    "to": 8871,
    "whole": true
   }
@@ -1666,6 +1652,14 @@
    "from": 0,
    "target": "common/tests/r140_add_files_test.sql",
    "to": 1241,
+   "whole": true
+  }
+ ],
+ "apex/tests/r145_feature_structure_test.sql": [
+  {
+   "from": 0,
+   "target": "common/tests/r145_feature_structure_test.sql",
+   "to": 7793,
    "whole": true
   }
  ]

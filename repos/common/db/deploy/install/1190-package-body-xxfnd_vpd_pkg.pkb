@@ -180,7 +180,7 @@ create or replace package body xxfnd_vpd_pkg as
     -- only Data Security administrators change who a rule applies to
     procedure check_manage is
     begin
-        if not xxfnd_privilege_pkg.has_privilege('DATA_SECURITY', 'MANAGE') then
+        if not xxfnd_privilege_pkg.has_privilege('USERS_ACCESS', 'MANAGE') then
             raise_application_error(-20070, 'You are not allowed to assign data access rules.');
         end if;
     end check_manage;

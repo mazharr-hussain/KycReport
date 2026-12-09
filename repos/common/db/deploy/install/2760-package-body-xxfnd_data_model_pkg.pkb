@@ -77,7 +77,7 @@ create or replace package body xxfnd_data_model_pkg as
 
     procedure check_manage is
     begin
-        if xxfnd_util_pkg.in_apex_session and xxfnd_privilege_pkg.has_privilege('DATA_MODEL', 'MANAGE') = false then
+        if xxfnd_util_pkg.in_apex_session and xxfnd_privilege_pkg.has_privilege('PLATFORM_ACTIVITY', 'MANAGE') = false then
             xxfnd_error_pkg.raise_error('XXFND_NOT_ALLOWED');
         end if;
     end check_manage;

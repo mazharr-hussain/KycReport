@@ -47,3 +47,8 @@ The Fusion Objects engine (BICC / REST metadata harvester, replicas, drift) was 
 
 - Server (page 121): picking another APEX Remote Server shows its name, URL, OCI region and namespace, and its REST Data Sources at once, before the server is saved (I-020).
 - Purpose (page 123): the Catalog Service field explains that it lists the services of the REST Source Catalogs linked to the server, and is empty until the server has one (I-022).
+
+## Change - Feature structure (COMMON 145, #398)
+
+- No change to Integrations itself (pages 120 - 125, one privilege set `INTEGRATIONS`, its tables and package stay). The other features were regrouped (ten features); the README now names them: Applications, Attachments, Platform (audit log), Reference Data (lookups), Security (roles and privileges) and Workflow (change approvals).
+

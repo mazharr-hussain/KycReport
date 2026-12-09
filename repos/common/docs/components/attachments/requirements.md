@@ -16,6 +16,18 @@ application summary is `repos/common/docs/README.md`.
 
 * **Shared components:** App items: G\_ADMIN\_APP, G\_ADMIN\_LOCK; Authorizations: page-create, page-manage, page-submit, page-view; Breadcrumb: breadcrumb; LOVs: lov-applications, lov-categories, lov-doc-datatype, lov-entities; Lists: administration; Page groups: administration.
 
+## Documents of a record (merged from the former Documents component)
+
+- **Purpose:** the documents of a record of any application.
+- **What it does:** adds (page 49, one or several files), views and replaces (page 48, new version) a record's documents, with versions, opened from the application with the record's entity and key (page 47).
+- **Why:** applications need no document screens of their own.
+
+* **How it works:** the application opens the COMMON page with the record's entity and key; COMMON checks the record's rules and shows its documents. The calling page's attachment registration decides who may add, replace or remove.
+* **How it's built:** *APEX:* modal dialog page, reports, file upload. *Custom:* `XXFND_ATTACH_PKG` (ADD_FILE, ADD_FILES, ADD_VERSION).
+
+- **DB objects:** *Own:* none beyond the Attachments objects above.
+- **Privileges:** one set, `ATTACHMENTS` (VIEW, CREATE, MANAGE), for pages 47 - 49 and 130 - 137. Pages 47 - 49 stay open to every signed-in user (they check the record and the calling page's registration, not a privilege).
+
 ## Change - Cleanup done (COMMON 108 / KYC 101)
 
 - Removed: authorization `admin-app`, LOV `lov-dff-columns`, table `XXFND_TRANSMISSIONS` (dropped on a database only while it is empty), and the 5 wrapper routines (the install calls `XXFND_SCHEMA_PKG` directly).
@@ -23,3 +35,15 @@ application summary is `repos/common/docs/README.md`.
 - Page 116 (Notification Delivery) uses the shared LOVs `ENABLED_APPLICATIONS` and `NOTIFICATION_TEMPLATES`.
 - COMMON no longer names KYC: the party-details access rule moved to the KYC party package, there is no `KYC` fallback for upload limits, KYC lookups are registered by KYC only, the KYC-dependent tests moved to KYC, and the comments use generic examples.
 - Lists, LOVs and authorizations are one file per component.
+
+## Change - Feature structure (COMMON 145, #395)
+
+- The Documents component is part of Attachments: pages 47 (Attachments of a record), 48 (Document) and 49 (Add Documents) are in this feature; its requirements are the section above. No page number, name or alias changed.
+- Page 47 Add Document opens the Add Documents dialog (page 49) and refreshes the list when it closes. The file name is the title of a new document.
+- Page 48 only replaces a document with a new version (the Category item and the add branch are gone).
+- The privilege set `DOCUMENTS` is retired; pages 47 - 49 belong to `ATTACHMENTS` (upgrade script 42/01). No code checked `DOCUMENTS`; the pages are open to every signed-in user as before.
+
+## Change - Several files at once, inline (COMMON 140, #359, #363)
+
+- Page 49 Add Documents is a dialog any application opens over its own page: the user chooses a category and one or several files (optional issue and expiry dates), all are kept in one step (`XXFND_ATTACH_PKG.ADD_FILES`, all or none), the dialog closes and the calling page refreshes its documents. No page change.
+- The calling page's attachment registration decides who may add (same rule as page 47); category and file rules apply to every file.

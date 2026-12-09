@@ -10,33 +10,16 @@ This file is synced to the README of the GitHub Project "Common Application" on 
 
 | Component | Purpose | Documents |
 |---|---|---|
-| App Settings | the settings of the running application. | [requirements](components/app-settings/requirements.md) · [technical](components/app-settings/technical.md) |
-| Application Menu | the navigation (side menu and top bar) of every application, managed in one place. | [requirements](components/application-menu/requirements.md) · [technical](components/application-menu/technical.md) |
-| Applications | one register of every application that uses COMMON. | [requirements](components/applications/requirements.md) · [technical](components/applications/technical.md) |
-| Approval Setup | who approves which record, step by step. | [requirements](components/approval-setup/requirements.md) · [technical](components/approval-setup/technical.md) |
-| Attachments | document categories, storage and where attachments appear. | [requirements](components/attachments/requirements.md) · [technical](components/attachments/technical.md) |
-| Audit Log | who changed what and when. | [requirements](components/audit-log/requirements.md) · [technical](components/audit-log/technical.md) |
-| Change Approvals | maker-checker on setup data of every application. | [requirements](components/change-approvals/requirements.md) · [technical](components/change-approvals/technical.md) |
-| Communications | e-mails with outside people about a record. | [requirements](components/communications/requirements.md) · [technical](components/communications/technical.md) |
-| Data Model | live documentation of every application's database objects. | [requirements](components/data-model/requirements.md) · [technical](components/data-model/technical.md) |
-| Data Security | which rows each user and role can see. | [requirements](components/data-security/requirements.md) · [technical](components/data-security/technical.md) |
-| Documents | the documents of a record of any application. | [requirements](components/documents/requirements.md) · [technical](components/documents/technical.md) |
-| Flexfields | extra fields on a record without a database change. | [requirements](components/flexfields/requirements.md) · [technical](components/flexfields/technical.md) |
-| Give Feedback | anyone gives feedback on the page they are on, in any application. | [requirements](components/give-feedback/requirements.md) · [technical](components/give-feedback/technical.md) |
-| Home | the landing page of COMMON. | [requirements](components/home/requirements.md) · [technical](components/home/technical.md) |
-| Information Requests | ask a colleague or an outside person for information on a record. | [requirements](components/information-requests/requirements.md) · [technical](components/information-requests/technical.md) |
-| Integrations | outbound connections and their log. | [requirements](components/integrations/requirements.md) · [technical](components/integrations/technical.md) |
-| Lookups | the lists of values used across applications. | [requirements](components/lookups/requirements.md) · [technical](components/lookups/technical.md) |
-| My Tasks | one inbox for the signed-in user. | [requirements](components/my-tasks/requirements.md) · [technical](components/my-tasks/technical.md) |
-| Notifications | messages to users when something happens. | [requirements](components/notifications/requirements.md) · [technical](components/notifications/technical.md) |
-| Optional Features | switch optional parts of an application on or off. | [requirements](components/optional-features/requirements.md) · [technical](components/optional-features/technical.md) |
-| Platform Activity | how every application is used and performs. | [requirements](components/platform-activity/requirements.md) · [technical](components/platform-activity/technical.md) |
-| Retention | how long records and documents are kept. | [requirements](components/retention/requirements.md) · [technical](components/retention/technical.md) |
-| Roles Privileges | roles, the privileges they grant, and segregation of duties. | [requirements](components/roles-privileges/requirements.md) · [technical](components/roles-privileges/technical.md) |
-| Usage Feedback | follow up the feedback people gave. | [requirements](components/usage-feedback/requirements.md) · [technical](components/usage-feedback/technical.md) |
-| Users Access | users, their roles and their data access. | [requirements](components/users-access/requirements.md) · [technical](components/users-access/technical.md) |
-| Workflow Monitor | business administration of running workflows and tasks. | [requirements](components/workflow-monitor/requirements.md) · [technical](components/workflow-monitor/technical.md) |
-| Workflow Setup | the workflow engine around APEX workflows and tasks. | [requirements](components/workflow-setup/requirements.md) · [technical](components/workflow-setup/technical.md) |
+| Applications | registered applications, their setup types, subscriptions and journey, application settings, optional features and the menu of every application. | [requirements](components/applications/requirements.md) · [technical](components/applications/technical.md) · [guide for applications](components/applications/app-guide.md) |
+| Attachments | document categories, storage, where attachments appear, and the documents of a record (add, replace, view). | [requirements](components/attachments/requirements.md) · [technical](components/attachments/technical.md) · [guide for applications](components/attachments/app-guide.md) |
+| Communications | e-mails with outside people about a record, and the notification templates, delivery rules and log. | [requirements](components/communications/requirements.md) · [technical](components/communications/technical.md) · [guide for applications](components/communications/app-guide.md) |
+| Feedback | give feedback on any page of any application, and read and follow it up. | [requirements](components/feedback/requirements.md) · [technical](components/feedback/technical.md) · [guide for applications](components/feedback/app-guide.md) |
+| Integrations | outbound connections and their log. | [requirements](components/integrations/requirements.md) · [technical](components/integrations/technical.md) · [guide for applications](components/integrations/app-guide.md) |
+| My Work | the COMMON home page and one inbox for the signed-in user: tasks and notifications from every application. | [requirements](components/my-work/requirements.md) · [technical](components/my-work/technical.md) · [guide for applications](components/my-work/app-guide.md) |
+| Platform | how every application is used and performs, its data model, the data tools (test and sample data, purge), the audit log and the retention policies. | [requirements](components/platform/requirements.md) · [technical](components/platform/technical.md) · [guide for applications](components/platform/app-guide.md) |
+| Reference Data | lookups (lists of values), and the value sets and descriptive flexfields that use them. | [requirements](components/reference-data/requirements.md) · [technical](components/reference-data/technical.md) · [guide for applications](components/reference-data/app-guide.md) |
+| Security | users, their roles and data access, roles and the privileges they grant, segregation of duties, and which rows each user and role can see. | [requirements](components/security/requirements.md) · [technical](components/security/technical.md) · [guide for applications](components/security/app-guide.md) |
+| Workflow | delegations, deadlines and the process catalogue, approval rules, the workflow monitor, configuration-change approvals, and information requests. | [requirements](components/workflow/requirements.md) · [technical](components/workflow/technical.md) · [guide for applications](components/workflow/app-guide.md) |
 
 ## Application-wide components - In use
 

@@ -229,12 +229,12 @@ begin
 
     ---------------------------------------------------------------- configuration change: maker-checker in a workflow
     select min(column_value) into l_approver
-      from table(apex_string.split(xxfnd_workflow_pkg.users_with_privilege('CHANGE_APPROVALS', 'MANAGE'), ','))
+      from table(apex_string.split(xxfnd_workflow_pkg.users_with_privilege('WORKFLOW_SETUP', 'MANAGE'), ','))
      where column_value <> 'ADMIN';
     if l_approver is null then
         -- a second person for the test: a user with the role that approves configuration changes
         session_as('ADMIN');
-        select min(role_code) into l_role from xxfnd_role_privileges where privilege_code = 'CHANGE_APPROVALS.MANAGE';
+        select min(role_code) into l_role from xxfnd_role_privileges where privilege_code = 'WORKFLOW_SETUP.MANAGE';
         select max(user_id) into l_n from xxfnd_users where user_name = 'R84_APPROVER';
         if l_n is null and apex_util.get_user_id('R84_APPROVER') is not null then
             -- the APEX account outlives the schemas (a fresh install): the user record only

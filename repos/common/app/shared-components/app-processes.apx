@@ -101,12 +101,13 @@ appProcess USER_HOME (
         language: plsql
         plsqlCode:
             ```plsql
-            -- release 103: the user's Home, once per session - COMMON Home for a user who may open it; a user who may
+            -- release 103: the user's Home, once per session - COMMON Home for a user who may open it (privilege My Work - Create,
+            -- release 145; before it COMMON_HOME); a user who may
             -- not (e.g. a KYC requester on My Tasks) goes home to the own application (logo, Home breadcrumb, page 1)
             declare
                 l_alias varchar2(255);
             begin
-                if xxfnd_privilege_pkg.has_privilege('COMMON_HOME', 'VIEW') then
+                if xxfnd_privilege_pkg.has_privilege('MY_TASKS', 'CREATE') then
                     :G_USER_HOME_URL := apex_page.get_url(p_page => 1);
                 else
                     l_alias := xxfnd_user_pkg.home_application;

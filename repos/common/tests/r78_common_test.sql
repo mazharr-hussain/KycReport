@@ -45,26 +45,15 @@ begin
     check_(l_n = 0, 'old groups no longer used by COMMON features (' || l_n || ')');
     select feature_group into l_v from xxfnd_features where feature_code = 'NOTIFICATIONS';
     check_(l_v = 'WORKFLOW', 'Notifications is in Workflow');
-    select feature_group into l_v from xxfnd_features where feature_code = 'RETENTION';
-    check_(l_v = 'DOCUMENTS_RECORDS', 'Retention is in Documents and Records');
+    -- release 145: Retention is part of Platform (feature code PLATFORM_ACTIVITY)
+    select feature_group into l_v from xxfnd_features where feature_code = 'PLATFORM_ACTIVITY';
+    check_(l_v = 'PLATFORM', 'Retention is in Platform');
 
-    -- Approval Setup and Optional Features: own feature, pages, the same rights as before
+    -- release 145: Approval Setup is part of Workflow and Optional Features part of Applications (one set each)
     select max(feature_code) into l_v from xxfnd_feature_pages where app_alias = 'COMMON' and page_id = 148;
-    check_(l_v = 'APPROVAL_SETUP', 'page 148 belongs to Approval Setup');
+    check_(l_v = 'WORKFLOW_SETUP', 'page 148 belongs to Workflow');
     select max(feature_code) into l_v from xxfnd_feature_pages where app_alias = 'COMMON' and page_id = 10020;
-    check_(l_v = 'OPTIONAL_FEATURES', 'page 10020 belongs to Optional Features');
-    select count(*) into l_n from xxfnd_role_privileges rp
-     where rp.privilege_code like 'WORKFLOW_SETUP.%'
-       and not exists (select 1 from xxfnd_role_privileges n
-                        where n.role_code = rp.role_code
-                          and n.privilege_code = replace(rp.privilege_code, 'WORKFLOW_SETUP.', 'APPROVAL_SETUP.'));
-    check_(l_n = 0, 'every role with a Workflow Setup right has the same Approval Setup right');
-    select count(*) into l_n from xxfnd_role_privileges rp
-     where rp.privilege_code like 'APP_SETTINGS.%'
-       and not exists (select 1 from xxfnd_role_privileges n
-                        where n.role_code = rp.role_code
-                          and n.privilege_code = replace(rp.privilege_code, 'APP_SETTINGS.', 'OPTIONAL_FEATURES.'));
-    check_(l_n = 0, 'every role with an Application Settings right has the same Optional Features right');
+    check_(l_v = 'APPLICATIONS', 'page 10020 belongs to Applications');
     select max(feature_code) into l_v from xxfnd_feature_pages where app_alias = 'COMMON' and page_id = 164;
     check_(l_v = 'APPLICATIONS', 'Subscriptions (164) is a page of Applications');
 

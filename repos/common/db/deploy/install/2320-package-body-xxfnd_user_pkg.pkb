@@ -273,8 +273,7 @@ create or replace package body xxfnd_user_pkg as
         if g_app_grant then
             return;
         end if;
-        if not (xxfnd_privilege_pkg.has_privilege('USERS_ACCESS', 'MANAGE')
-                or xxfnd_privilege_pkg.has_privilege('ROLES_PRIVILEGES', 'MANAGE')) then
+        if not xxfnd_privilege_pkg.has_privilege('USERS_ACCESS', 'MANAGE') then   -- release 145: one Security set
             raise_application_error(-20072, 'You are not allowed to assign roles.');
         end if;
     end check_assign;
@@ -685,7 +684,7 @@ create or replace package body xxfnd_user_pkg as
                    when 'PAGE_MANAGE'          then xxfnd_privilege_pkg.has_page_privilege(page_id, 'MANAGE')
                    -- processes that change data: request CREATE needs CREATE, any other request MANAGE
                    when 'PAGE_SUBMIT'          then xxfnd_privilege_pkg.has_page_request_privilege(page_id, v('REQUEST'))
-                   when 'WORKFLOW_ADMINISTER'  then xxfnd_privilege_pkg.has_privilege('WORKFLOW_MONITOR', 'MANAGE')
+                   when 'WORKFLOW_ADMINISTER'  then xxfnd_privilege_pkg.has_privilege('WORKFLOW_SETUP', 'MANAGE')
                    when 'ADMIN_AREA'           then case when upper(v('APP_ALIAS')) = 'COMMON'
                                                          then xxfnd_application_pkg.is_common_admin = 'Y'   -- release 71
                                                          else xxfnd_privilege_pkg.has_any_admin_privilege end

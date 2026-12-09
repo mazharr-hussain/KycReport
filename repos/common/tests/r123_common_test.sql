@@ -163,8 +163,7 @@ begin
     if l_role is null then
         dbms_output.put_line('SKIP no active grant of an application role');
     else
-        if not (xxfnd_privilege_pkg.has_privilege('USERS_ACCESS', 'MANAGE')
-                or xxfnd_privilege_pkg.has_privilege('ROLES_PRIVILEGES', 'MANAGE')) then
+        if not xxfnd_privilege_pkg.has_privilege('USERS_ACCESS', 'MANAGE') then
             begin
                 xxfnd_user_pkg.set_role_enabled(l_app, l_user, l_role, 'N');
                 ok('in an APEX session without the privilege the change is refused', false);

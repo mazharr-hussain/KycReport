@@ -3,19 +3,19 @@
 COMMON component, module Platform (feature `APPLICATIONS`).
 
 ## Purpose
-Registered applications, the common functions switched on for each, their setup.
+Registered applications, the common functions switched on for each, their setup, the application settings and optional features of each, and the navigation (menu) of every application.
 
 ## Usage
-IT registers (onboards) every application here (pages 160, 166), defines setup types and levels (162, 163), sees which applications subscribe to COMMON masters (164) and follows the application journey (165). Release 106: access to COMMON screens comes from the privileges of the application's roles (no "managed in the application").
+IT registers (onboards) every application here (pages 160, 166), defines setup types and levels (162, 163), sees which applications subscribe to COMMON masters (164) and follows the application journey (165). Pages 10022 / 10023 list and change the APEX application settings of the running application; 10020 / 10021 include or exclude an application's build options named "Feature - ..."; 167 / 168 the menu of one application and 169 every page of every application (privilege, In Menus Of, Linked From, Opened From). Release 106: access to COMMON screens comes from the privileges of the application's roles (no "managed in the application").
 
 ## Benefit
 One register of every application: COMMON knows each application, its APEX ID and schema, and grants and scopes everything (security, setup, workflow) by it.
 
 ## Depends on (objects of these components are named in its files)
-approval-setup, attachments, data-model, data-security, flexfields, integrations, lookups, notifications, retention, roles-privileges, users-access, workflow-setup
+attachments, communications, integrations, platform, reference-data, security, workflow
 
 ## Used by (COMMON components)
-app-settings, application-menu, approval-setup, attachments, change-approvals, data-model, data-security, flexfields, give-feedback, information-requests, integrations, lookups, notifications, optional-features, platform-activity, retention, roles-privileges, usage-feedback, users-access, workflow-monitor, workflow-setup
+attachments, communications, feedback, integrations, platform, reference-data, security, workflow
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema). Script `db/admin/onboard-application.sql` (as XXFUSION) registers a new application; its schema then gets the grants.
@@ -28,6 +28,9 @@ COMMON (application 135) is installed in schema XXFUSION in the install order of
 - 164 Subscriptions (`pages/p00164-subscriptions.apx`)
 - 165 Application Journey (`pages/p00165-application-journey.apx`)
 - 166 Application (`pages/p00166-application.apx`)
+- 167 Application Menu (`pages/p00167-application-menu.apx`), 168 Menu Entry (`pages/p00168-menu-entry.apx`), 169 All Pages (`pages/p00169-all-pages.apx`)
+- 10020 Optional Features (`pages/p10020-optional-features.apx`), 10021 Optional Feature (`pages/p10021-optional-feature.apx`)
+- 10022 Application Settings (`pages/p10022-application-settings.apx`), 10023 Application Setting (`pages/p10023-application-setting.apx`)
 
 ### Shared components
 - `shared-components/lists.apx`
@@ -35,16 +38,18 @@ COMMON (application 135) is installed in schema XXFUSION in the install order of
 ## Database objects (schema XXFUSION)
 - tables: `XXFND_APPLICATIONS`, `XXFND_APPLICATION_FUNCTIONS`, `XXFND_SETUP_TYPES`
 - views: `XXFND_ADMIN_APPLICATIONS_V`, `XXFND_ADMIN_MENU_V`, `XXFND_MODULES_V`, `XXFND_SETUP_COLUMNS_V`, `XXFND_SETUP_ROWS_V`, `XXFND_SETUP_TABLES_V`
-- packages: `XXFND_APPLICATION_PKG`, `XXFND_SETUP_TYPE_PKG`
+- packages: `XXFND_APPLICATION_PKG`, `XXFND_APP_SETTING_PKG`, `XXFND_SETUP_TYPE_PKG`
 - sequences: `XXFND_APPLICATIONS_S`
 - triggers: `XXFND_APPLICATIONS_ID`
 - seed: `XXFND_APPLICATIONS`
 
 ## Roles and privileges
-Privileges `APPLICATIONS.<action>` for VIEW, CREATE, MANAGE (VIEW opens its pages, CREATE adds, MANAGE changes and deletes); a page opens with the privilege on the feature it is mapped to.
+Privileges `APPLICATIONS.<action>` for VIEW, CREATE, MANAGE (one set for the whole feature: pages 160, 162 - 169 and 10020 - 10023). The earlier `APP_SETTINGS`, `OPTIONAL_FEATURES` and `APPLICATION_MENU` privileges are retired (COMMON 145).
 Roles at install: Common Administrator (COMMON_ADMIN) holds every privilege of an admin feature (19c); other roles get them from the COMMON console.
 
 ## How another application uses it
+Step by step for an application: `repos/common/docs/components/applications/app-guide.md`.
+
 1. The application is onboarded (Applications, or its own install with the generic script 00c-onboard-with-common.sql). 2. Its schema gets the grants (SELECT, REFERENCES, EXECUTE - no INSERT, UPDATE or DELETE) and creates synonyms for the COMMON objects (script 00c does both). 3. It registers its rows through the COMMON REGISTER_* routines and changes COMMON data only through COMMON routines (golden rule; no direct SQL). 4. It links to COMMON pages with link type "page in a different application" (`app: COMMON`, same session). 5. Its users get the privileges through roles in the COMMON console.
 
 Before anything else an application is onboarded: `XXFND_APPLICATION_PKG.ONBOARD` (or `apex/db/admin/onboard-application.sql`) with its APEX application ID and code. That grants the application schema the COMMON objects (`XXFND_SHARE_PKG.GRANT_TO`); the application then creates synonyms for them (KYC: script 03). Its own pages call PAGE_ALLOWED / IS_DELEGATED to respect what IT lets it manage. Release 87: the application's own install can register it with the generic script `00c-onboard-with-common.sql` (XXFND_ONBOARD_PKG.ONBOARD_SELF; IT switch: COMMON setting ONBOARD_SELF_ALLOWED), and its navigation list for the common functions is `select * from xxfnd_app_menu_v where app_alias = :APP_ALIAS` (entries maintained here; the application adds its own with REGISTER_MENU_ENTRY). Release 88: every REGISTER_* routine has an UNREGISTER_* routine, and deleting a disabled application removes the setup it registered.

@@ -4,6 +4,8 @@
 graph LR
     xxfnd_admin_menu_v --> xxfnd_features
     xxfnd_admin_menu_v --> xxfnd_privilege_pkg
+    xxfnd_app_setting_pkg --> xxfnd_application_pkg
+    xxfnd_app_setting_pkg --> xxfnd_privilege_pkg
     xxfnd_application_functions --> xxfnd_application_pkg
     xxfnd_application_functions --> xxfnd_applications
     xxfnd_application_functions --> xxfnd_ddl_pkg

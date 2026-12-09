@@ -39,7 +39,7 @@ create or replace package body xxfnd_rfi_pkg as
         select max(created_by) into l_maker from xxfnd_rfis where rfi_id = p_rfi_id;
         xxfnd_vpd_pkg.end_trusted;
         if l_seen = 0 and upper(nvl(l_maker, '#')) <> upper(xxfnd_util_pkg.current_user)
-           and xxfnd_privilege_pkg.has_privilege_yn('WORKFLOW_MONITOR', 'MANAGE') = 'N' then
+           and xxfnd_privilege_pkg.has_privilege_yn('WORKFLOW_SETUP', 'MANAGE') = 'N' then
             raise_application_error(-20511, 'You may not review this request for information.');
         end if;
     exception

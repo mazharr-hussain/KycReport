@@ -378,9 +378,7 @@ create or replace package body xxfnd_privilege_pkg as
         merge into xxfnd_role_privileges t
         using (select upper(p_role_code) role_code, p.privilege_code
                  from xxfnd_privileges p
-                where p.privilege_code in ('MY_TASKS.VIEW', 'MY_TASKS.MANAGE', 'COMMUNICATIONS.VIEW',
-                                           'COMMUNICATIONS.CREATE', 'DOCUMENTS.VIEW', 'DOCUMENTS.CREATE',
-                                           'DOCUMENTS.MANAGE', 'GIVE_FEEDBACK.VIEW', 'GIVE_FEEDBACK.CREATE')) s
+                where p.privilege_code in ('MY_TASKS.VIEW', 'MY_TASKS.MANAGE')) s
            on (t.role_code = s.role_code and t.privilege_code = s.privilege_code)
          when not matched then insert (role_code, privilege_code) values (s.role_code, s.privilege_code);
     end give_every_role_privileges;
@@ -405,17 +403,46 @@ create or replace package body xxfnd_privilege_pkg as
                 nvl(p_view_sensitive_flag, 'N'));
     end register_role;
 
+    -- release 145: the privilege sets that were merged into one per feature. An application's install script that still
+    -- names a retired privilege gets the privilege that replaced it (VIEW stays VIEW, MANAGE stays MANAGE; a retired CREATE
+    -- becomes VIEW where the new set has no matching action); a retired privilege nothing replaces gives nothing (null).
+    function replaced_privilege(p_code in varchar2) return varchar2 is
+        l_feature varchar2(100) := substr(p_code, 1, instr(p_code, '.') - 1);
+        l_action  varchar2(100) := substr(p_code, instr(p_code, '.') + 1);
+    begin
+        return case
+            when l_feature in ('DOCUMENTS', 'GIVE_FEEDBACK') then null
+            when l_feature = 'COMMUNICATIONS' then case when l_action = 'MANAGE' then 'NOTIFICATIONS.MANAGE' end
+            when l_feature = 'COMMON_HOME' then 'MY_TASKS.CREATE'
+            when l_feature in ('DATA_MODEL', 'DATA_TOOLS', 'AUDIT_LOG', 'RETENTION')
+                then 'PLATFORM_ACTIVITY.' || case when l_action = 'MANAGE' then 'MANAGE' else 'VIEW' end
+            when l_feature = 'FLEXFIELDS' then 'LOOKUPS.' || l_action
+            when l_feature in ('ROLES_PRIVILEGES', 'DATA_SECURITY') then 'USERS_ACCESS.' || l_action
+            when l_feature in ('APP_SETTINGS', 'OPTIONAL_FEATURES', 'APPLICATION_MENU') then 'APPLICATIONS.' || l_action
+            when l_feature in ('APPROVAL_SETUP', 'WORKFLOW_MONITOR', 'CHANGE_APPROVALS') then 'WORKFLOW_SETUP.' || l_action
+            else p_code
+        end;
+    end replaced_privilege;
+
     procedure add_role_privilege(p_application_code in varchar2, p_role_code in varchar2, p_privilege_code in varchar2) is
-        l_app xxfnd_applications%rowtype := app_row(p_application_code);
-        l_n   pls_integer;
+        l_app  xxfnd_applications%rowtype := app_row(p_application_code);
+        l_n    pls_integer;
+        l_code varchar2(240) := upper(p_privilege_code);
     begin
         same_application('Role', upper(p_role_code), role_application(p_role_code), l_app.application_code);
-        select count(*) into l_n from xxfnd_privileges where privilege_code = upper(p_privilege_code);
+        select count(*) into l_n from xxfnd_privileges where privilege_code = l_code;
+        if l_n = 0 then
+            l_code := replaced_privilege(l_code);
+            if l_code is null then
+                return;
+            end if;
+            select count(*) into l_n from xxfnd_privileges where privilege_code = l_code;
+        end if;
         if l_n = 0 then
             xxfnd_error_pkg.raise_error('XXFND_REG_UNKNOWN', apex_t_varchar2('Privilege', upper(p_privilege_code)));
         end if;
         merge into xxfnd_role_privileges t
-        using (select upper(p_role_code) role_code, upper(p_privilege_code) privilege_code from dual) s
+        using (select upper(p_role_code) role_code, l_code privilege_code from dual) s
            on (t.role_code = s.role_code and t.privilege_code = s.privilege_code)
          when not matched then insert (role_code, privilege_code) values (s.role_code, s.privilege_code);
     end add_role_privilege;
