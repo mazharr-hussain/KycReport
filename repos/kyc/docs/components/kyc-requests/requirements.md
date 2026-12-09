@@ -67,3 +67,7 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 - **Documents (#362, #346, #356):** requesters see one Documents section (the request's documents); Party Documents is shown only to Compliance. On the create / edit steps the requester removes a document while the request can still be edited. The Document Checklist is visible to the requester.
 - **Dates (#357):** date fields use the date picker with month and year pickers; past dates from 01-01-1900 to today (an expiry date has no upper limit).
 - **Autosave:** Next, Previous and Save as Draft on the question and party steps already save the answers; Add Document opens a dialog over the page, so nothing is lost.
+
+## Change - Add Document dialog (KYC 119, #346)
+
+- Add Document asks the server for the dialog URL (only while the request can be edited and adding is allowed) and opens COMMON's Add Documents dialog over the page; a message appears when it cannot be opened.
