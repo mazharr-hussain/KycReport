@@ -12,7 +12,7 @@ A change to a controlled setup table waits for approval; the approver acts on CO
 Maker-checker on setup data for every application without code in the application.
 
 ## Depends on (objects of these components are named in its files)
-applications, attachments, audit-log, data-security, flexfields, integrations, lookups, notifications, retention, roles-privileges, users-access, workflow-setup
+applications, attachments, audit-log, data-security, flexfields, integrations, lookups, communications, retention, roles-privileges, users-access, workflow-setup
 
 ## Used by (COMMON components)
 integrations, my-tasks, users-access, workflow-setup

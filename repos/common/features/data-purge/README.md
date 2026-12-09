@@ -12,7 +12,7 @@ Called by the application's own purge package (KYC: `XXCMP_PURGE_PKG`); can also
 One tested clean-up routine for every application; an application never deletes COMMON rows with its own SQL.
 
 ## Depends on (objects of these components are named in its files)
-information-requests, notifications, change-approvals, attachments, audit-log, workflow-monitor
+information-requests, communications, change-approvals, attachments, audit-log, workflow-monitor
 
 ## Used by
 Application purge packages (KYC).

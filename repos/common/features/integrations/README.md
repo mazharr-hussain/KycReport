@@ -15,7 +15,7 @@ Every outbound call is logged and can be retried; servers and credentials are se
 applications, attachments, audit-log, change-approvals, lookups, roles-privileges
 
 ## Used by (COMMON components)
-applications, attachments, change-approvals, flexfields, lookups, notifications, users-access
+applications, attachments, change-approvals, flexfields, lookups, communications, users-access
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema). APEX web credentials and remote servers of the workspace; Fusion HCM sync needs FUSION_BASE_URL and its credential.

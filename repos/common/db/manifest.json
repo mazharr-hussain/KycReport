@@ -73,7 +73,7 @@
    "common/features/roles-privileges/db/tables/xxfnd_roles.sql",
    "common/features/users-access/db/tables/xxfnd_user_roles.sql",
    "common/features/roles-privileges/db/tables/xxfnd_sod_rules.sql",
-   "common/features/notifications/db/tables/xxfnd_notification_templates.sql",
+   "common/features/communications/db/tables/xxfnd_notification_templates.sql",
    "common/db/scripts/01-common-tables-xxfnd-part-1-of-3/09-ensure_table-xxfnd_notification_templates_tl.sql",
    "common/features/audit-log/db/tables/xxfnd_audit_log.sql",
    "common/features/retention/db/tables/xxfnd_retention_policies.sql",
@@ -476,11 +476,11 @@
    "common/db/scripts/15-workflow/06-ensure_index-xxfnd_communications_n3.sql",
    "common/db/scripts/15-workflow/07-add_column-xxfnd_notification_templates.sql",
    "common/db/scripts/15-workflow/08-add_column-xxfnd_notification_templates.sql",
-   "common/features/notifications/db/tables/xxfnd_notify_channels.sql",
-   "common/features/notifications/db/tables/xxfnd_notify_events.sql",
-   "common/features/notifications/db/tables/xxfnd_notify_recipient_types.sql",
-   "common/features/notifications/db/tables/xxfnd_notify_rules.sql",
-   "common/features/notifications/db/tables/xxfnd_notifications.sql",
+   "common/features/communications/db/tables/xxfnd_notify_channels.sql",
+   "common/features/communications/db/tables/xxfnd_notify_events.sql",
+   "common/features/communications/db/tables/xxfnd_notify_recipient_types.sql",
+   "common/features/communications/db/tables/xxfnd_notify_rules.sql",
+   "common/features/communications/db/tables/xxfnd_notifications.sql",
    "common/db/scripts/15-workflow/14-xxfnd_schema_pkg-create_who_trigger.sql",
    "common/db/tables/xxfnd_contact_sources.sql",
    "common/db/types/xxfnd_contact_row.sql",
@@ -488,8 +488,8 @@
    "common/features/information-requests/db/types/xxfnd_qa_row.sql",
    "common/features/information-requests/db/types/xxfnd_qa_tab.sql",
    "common/features/workflow-setup/db/package_specs/xxfnd_workflow_pkg.pks",
-   "common/features/notifications/db/package_specs/xxfnd_notify_pkg.pks",
-   "common/features/notifications/db/package_bodies/xxfnd_notify_pkg.pkb",
+   "common/features/communications/db/package_specs/xxfnd_notify_pkg.pks",
+   "common/features/communications/db/package_bodies/xxfnd_notify_pkg.pkb",
    "common/features/workflow-setup/db/package_bodies/xxfnd_workflow_pkg.pkb",
    "common/db/scripts/15-workflow/24-step.sql",
    "common/features/change-approvals/db/package_bodies/xxfnd_approval_pkg.pkb",
@@ -1161,7 +1161,8 @@
   ],
   "source_index": 118,
   "units": [
-   "common/db/scripts/42-feature-structure/01-documents-into-attachments.sql"
+   "common/db/scripts/42-feature-structure/01-documents-into-attachments.sql",
+   "common/db/scripts/42-feature-structure/02-communications-notifications.sql"
   ]
  }
 ]

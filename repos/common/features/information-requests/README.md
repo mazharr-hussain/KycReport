@@ -12,10 +12,10 @@ The RFI is created by the application; the answer is given on COMMON page 143 (f
 One RFI process, with e-mail and an answer page, for every application.
 
 ## Depends on (objects of these components are named in its files)
-applications, approval-setup, data-security, lookups, notifications, roles-privileges, workflow-setup
+applications, approval-setup, data-security, lookups, communications, roles-privileges, workflow-setup
 
 ## Used by (COMMON components)
-lookups, my-tasks, notifications, roles-privileges, workflow-setup
+lookups, my-tasks, communications, roles-privileges, workflow-setup
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema). The RFI process switched on for the application (Workflow Setup > Process Catalogue); e-mail for outside people.

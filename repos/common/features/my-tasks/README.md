@@ -12,7 +12,7 @@ Page 40 (the task list), 43 (notifications), 143 (answer / review an information
 One inbox for all applications.
 
 ## Depends on (objects of these components are named in its files)
-approval-setup, attachments, change-approvals, information-requests, notifications, workflow-setup
+approval-setup, attachments, change-approvals, information-requests, communications, workflow-setup
 
 ## Used by (COMMON components)
 -

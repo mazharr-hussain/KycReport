@@ -12,10 +12,10 @@ Pages 105-108 and 182: roles, their privileges (feature x VIEW / CREATE / MANAGE
 Page access is data driven: every page is mapped to a feature and opened with the privilege on it; SoD is enforced once for all applications.
 
 ## Depends on (objects of these components are named in its files)
-applications, attachments, audit-log, communications, data-security, information-requests, lookups, notifications, users-access
+applications, attachments, audit-log, communications, data-security, information-requests, lookups, users-access
 
 ## Used by (COMMON components)
-app-settings, application-menu, applications, approval-setup, change-approvals, data-model, data-security, information-requests, integrations, lookups, notifications, users-access, workflow-setup
+app-settings, application-menu, applications, approval-setup, change-approvals, data-model, data-security, information-requests, integrations, lookups, communications, users-access, workflow-setup
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema).

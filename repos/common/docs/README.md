@@ -17,7 +17,7 @@ This file is synced to the README of the GitHub Project "Common Application" on 
 | Attachments | document categories, storage, where attachments appear, and the documents of a record (add, replace, view). | [requirements](components/attachments/requirements.md) · [technical](components/attachments/technical.md) |
 | Audit Log | who changed what and when. | [requirements](components/audit-log/requirements.md) · [technical](components/audit-log/technical.md) |
 | Change Approvals | maker-checker on setup data of every application. | [requirements](components/change-approvals/requirements.md) · [technical](components/change-approvals/technical.md) |
-| Communications | e-mails with outside people about a record. | [requirements](components/communications/requirements.md) · [technical](components/communications/technical.md) |
+| Communications | e-mails with outside people about a record, and the notification templates, delivery rules and log. | [requirements](components/communications/requirements.md) · [technical](components/communications/technical.md) |
 | Data Model | live documentation of every application's database objects. | [requirements](components/data-model/requirements.md) · [technical](components/data-model/technical.md) |
 | Data Security | which rows each user and role can see. | [requirements](components/data-security/requirements.md) · [technical](components/data-security/technical.md) |
 | Flexfields | extra fields on a record without a database change. | [requirements](components/flexfields/requirements.md) · [technical](components/flexfields/technical.md) |
@@ -27,7 +27,6 @@ This file is synced to the README of the GitHub Project "Common Application" on 
 | Integrations | outbound connections and their log. | [requirements](components/integrations/requirements.md) · [technical](components/integrations/technical.md) |
 | Lookups | the lists of values used across applications. | [requirements](components/lookups/requirements.md) · [technical](components/lookups/technical.md) |
 | My Tasks | one inbox for the signed-in user. | [requirements](components/my-tasks/requirements.md) · [technical](components/my-tasks/technical.md) |
-| Notifications | messages to users when something happens. | [requirements](components/notifications/requirements.md) · [technical](components/notifications/technical.md) |
 | Optional Features | switch optional parts of an application on or off. | [requirements](components/optional-features/requirements.md) · [technical](components/optional-features/technical.md) |
 | Platform Activity | how every application is used and performs. | [requirements](components/platform-activity/requirements.md) · [technical](components/platform-activity/technical.md) |
 | Retention | how long records and documents are kept. | [requirements](components/retention/requirements.md) · [technical](components/retention/technical.md) |

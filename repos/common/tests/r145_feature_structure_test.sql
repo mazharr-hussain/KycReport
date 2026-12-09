@@ -36,5 +36,11 @@ begin
     pages_('ATTACHMENTS', '47,48,49,130,131,132,133,134,135,136,137');
     select count(*) into l_n from xxfnd_privileges where feature_code = 'ATTACHMENTS' and action_code in ('VIEW', 'CREATE', 'MANAGE');
     check_(l_n = 3, 'ATTACHMENTS has VIEW, CREATE and MANAGE');
+
+    ---------------------------------------------------------------- #396 communications (the set is NOTIFICATIONS, shown as Communications)
+    gone_('COMMUNICATIONS');
+    pages_('NOTIFICATIONS', '45,46,109,110,116,117');
+    select count(*) into l_n from xxfnd_features where feature_code = 'NOTIFICATIONS' and feature_name = 'Communications';
+    check_(l_n = 1, 'the feature is named Communications');
 end;
 /
