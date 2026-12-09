@@ -108,8 +108,8 @@ begin
     -- language preference and Super Administrator
     select language_code into l_v from xxfnd_users where user_id = l_user;
     check_(l_v = 'en', 'a new user''s language is English');
-    select count(*) into l_n from xxfnd_role_privileges where role_code = 'SUPER_ADMIN' and privilege_code = 'WORKFLOW_MONITOR.MANAGE';
-    check_(l_n = 1, 'Super Administrator holds WORKFLOW_MONITOR.MANAGE (business administrator of every task)');
+    select count(*) into l_n from xxfnd_role_privileges where role_code = 'SUPER_ADMIN' and privilege_code = 'WORKFLOW_SETUP.MANAGE';
+    check_(l_n = 1, 'Super Administrator holds WORKFLOW_SETUP.MANAGE (business administrator of every task, release 145: one Workflow set)');
     -- I-059: the test users hold it on the validation database (ADMIN of tests/setup, TALL_ACCESS of db/admin/test-users.sql)
     select count(*) into l_n from xxfnd_user_roles ur          -- a removed grant stays, disabled
      where ur.role_code = 'SUPER_ADMIN' and ur.enabled_flag = 'Y'

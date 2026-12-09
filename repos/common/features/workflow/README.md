@@ -1,6 +1,6 @@
 # Workflow
 
-COMMON component, module Workflow (feature codes `WORKFLOW_SETUP`, `APPROVAL_SETUP`, `WORKFLOW_MONITOR`, `CHANGE_APPROVALS`: privileges not merged yet, see Roles and privileges).
+COMMON component, module Workflow (feature code `WORKFLOW_SETUP`, shown as "Workflow").
 
 ## Purpose
 One workflow engine around APEX workflows and tasks: start / end / state, deadlines and escalation, delegations, the process catalogue (which application workflows are switched on), approval rules (who approves which record, step by step), the monitor of running workflows and tasks, maker-checker approval of configuration changes, and information requests (RFI) with the answer loop.
@@ -42,7 +42,7 @@ COMMON (application 135) is installed in schema XXFUSION in the install order of
 - triggers: `XXFND_APPROVAL_RULES_BI`, `XXFND_APPROVAL_RULE_STEPS_TYPE`, `XXFND_RFIS_BI`
 
 ## Roles and privileges
-Privileges today: `WORKFLOW_SETUP.<action>` (delegations, deadlines, process catalogue), `APPROVAL_SETUP.<action>` (approval rules), `WORKFLOW_MONITOR.<action>` (VIEW, MANAGE: business administrator of every workflow and task; Super Administrator, granted from the console only) and `CHANGE_APPROVALS.<action>` (the approvers of configuration changes). They are NOT merged into one set yet: one set would make every setup administrator a business administrator of every task, and every approver a setup administrator. Page 50 has no privilege (public). Decision pending (COMMON 145, #403).
+Privileges `WORKFLOW_SETUP.<action>` for VIEW, CREATE, MANAGE (one set for the whole feature: delegations, deadlines, process catalogue, approval rules, the monitor). MANAGE also makes a person a business administrator of every task and an approver of configuration changes. Page 50 has no privilege (public). The earlier `APPROVAL_SETUP`, `WORKFLOW_MONITOR` and `CHANGE_APPROVALS` privileges are retired (COMMON 145); an install script that still names one gets its replacement.
 Roles at install: Common Administrator (COMMON_ADMIN) holds every privilege of an admin feature (19c); other roles get them from the COMMON console.
 
 ## How another application uses it

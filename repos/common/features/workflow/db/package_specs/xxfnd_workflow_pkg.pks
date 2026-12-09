@@ -52,7 +52,7 @@ create or replace package xxfnd_workflow_pkg authid definer as
     function users_in_role(p_role_code in varchar2, p_exclude in varchar2 default null) return varchar2;
     function users_with_privilege(p_feature_code in varchar2, p_action in varchar2,
                                   p_exclude in varchar2 default null) return varchar2;
-    -- Business administrators of every task: holders of WORKFLOW_MONITOR.MANAGE.
+    -- Business administrators of every task: holders of WORKFLOW_SETUP.MANAGE.
     function business_admins return varchar2;
 
     -- Due date from XXFND_TASK_SETTINGS (null = no deadline).
@@ -103,10 +103,10 @@ create or replace package xxfnd_workflow_pkg authid definer as
     -- Open tasks of the user (default: the signed-in one) in every application of the workspace (COMMON Home, D20).
     function open_task_count(p_user_name in varchar2 default null) return number;
     -- Workflow Monitor (D19): acts on a workflow of any application on anyone's behalf - SUSPEND, RESUME, RETRY or
-    -- TERMINATE. Needs WORKFLOW_MONITOR.MANAGE (ORA-20164 otherwise).
+    -- TERMINATE. Needs WORKFLOW_SETUP.MANAGE (ORA-20164 otherwise).
     procedure monitor_workflow(p_workflow_id in number, p_action in varchar2);
     -- Workflow Monitor: REASSIGN (the task's owner becomes p_user_name), DELEGATE (p_user_name may also act on it) or
-    -- RELEASE (back to its potential owners) a task of any application. Needs WORKFLOW_MONITOR.MANAGE.
+    -- RELEASE (back to its potential owners) a task of any application. Needs WORKFLOW_SETUP.MANAGE.
     procedure monitor_task(p_task_id in number, p_action in varchar2, p_user_name in varchar2 default null);
     -- Release 84 (data security of the task pages 143 / 144): the record (detail key) of a task when the signed-in
     -- user takes part in it (participant, owner or initiator) or is a workflow administrator; null otherwise.

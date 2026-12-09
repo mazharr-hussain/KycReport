@@ -110,8 +110,8 @@ begin
     check_(l_n = 2, 'My Tasks has View and Manage');
     select count(*) into l_n from xxfnd_feature_pages
      where app_alias = 'COMMON' and ((page_id = 40 and feature_code = 'MY_TASKS')
-                                  or (page_id in (141, 142) and feature_code = 'WORKFLOW_MONITOR'));
-    check_(l_n = 3, 'pages 40, 141 and 142 belong to My Tasks and Workflow Monitor');
+                                  or (page_id in (141, 142) and feature_code = 'WORKFLOW_SETUP'));
+    check_(l_n = 3, 'pages 40, 141 and 142 belong to My Tasks and Workflow (release 145)');
     select count(*) into l_n from xxfnd_roles r
      where not exists (select 1 from xxfnd_role_privileges p where p.role_code = r.role_code and p.privilege_code = 'MY_TASKS.VIEW');
     check_(l_n = 0, 'every role may open My Tasks');

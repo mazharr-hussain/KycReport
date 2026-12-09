@@ -7,13 +7,13 @@ On top of COMMON 144. Built one issue at a time; each section below is added whe
 | #395 | attachments | done (offline checks) |
 | #396 | communications | done (offline checks) |
 | #397 | feedback | done (offline checks) |
-| #394 | applications | folders and docs done; privilege merge waiting for a decision |
+| #394 | applications | done (offline checks) |
 | #398 | integrations | done (docs only) |
 | #399 | my-work | done (offline checks) |
 | #400 | platform | done (offline checks) |
 | #401 | reference-data | done (offline checks) |
 | #402 | security | done (offline checks) |
-| #403 | workflow | folders and docs done; privilege merge waiting for a decision |
+| #403 | workflow | done (offline checks) |
 
 Rules: page numbers, names, aliases, package and table names stay; one privilege code per feature; upgrade scripts add, copy, then delete.
 
@@ -63,15 +63,19 @@ Rules: page numbers, names, aliases, package and table names stay; one privilege
 - Code now asking for `USERS_ACCESS` only: `xxfnd_user_pkg` (assign roles), `xxfnd_vpd_pkg` (data access rules), page 186 (organizations), the global page (role edit and create links); tests r79 and r123 follow.
 - The two data-access models (release-79 rules, release-96 data objects) are untouched; a separate check follows.
 
-## #403 workflow (folders and docs; privileges not merged yet)
+## #403 workflow
 
 - Workflow setup, approval setup, workflow monitor, change approvals and information requests (page 50, RFI package, tables, types, task definitions, workflow) are one feature folder `features/workflow`; docs merged into `docs/components/workflow/`. Page 143 stays in My Work.
-- Privileges are NOT merged yet: `WORKFLOW_MONITOR.MANAGE` makes a person the business administrator of every task (Super Administrator; used in `xxfnd_workflow_pkg`, `xxfnd_rfi_pkg`, `xxfnd_user_pkg`) and `CHANGE_APPROVALS` is the approver privilege of KYC's compliance roles; one set would give every setup administrator task administration, and every approver the setup pages. Waiting for a decision.
+- Privileges (user decision: merge all four): the surviving set is `WORKFLOW_SETUP` (shown as "Workflow"); `APPROVAL_SETUP`, `WORKFLOW_MONITOR` and `CHANGE_APPROVALS` are retired (script `42-feature-structure/09`). Code that asked for `WORKFLOW_MONITOR.MANAGE` (business administrators, terminate / release a task, RFI, user functions) and the CONFIG_CHANGE task definition (`CHANGE_APPROVALS`) now ask for `WORKFLOW_SETUP.MANAGE`. Consequence: a setup administrator is a business administrator of every task, and KYC's System Administrator and compliance roles reach the setup pages.
 
-## #394 applications (folders and docs; privileges not merged yet)
+## #394 applications
 
 - Application settings (10022, 10023), optional features (10020, 10021) and application menu (167 - 169) are part of `features/applications`; docs merged into `docs/components/applications/`.
-- Privileges are NOT merged yet: KYC's System Administrator holds `APP_SETTINGS.VIEW/MANAGE` to maintain the settings of its own application, and one set with `APPLICATIONS` would give that role the Applications pages too. Waiting for a decision.
+- Privileges (user decision: merge anyway): the surviving set is `APPLICATIONS`; `APP_SETTINGS`, `OPTIONAL_FEATURES`, `APPLICATION_MENU` retired (script `42-feature-structure/08`). `xxfnd_app_setting_pkg` and page 166 ask for `APPLICATIONS`. KYC's System Administrator (Application Settings) now also reaches the Applications pages.
+
+## Old privilege names in application scripts
+
+- `XXFND_PRIVILEGE_PKG.ADD_ROLE_PRIVILEGE` maps a retired privilege to its replacement (VIEW to VIEW, MANAGE to MANAGE; nothing for the retired Documents, Give Feedback and Communications View / Create). Without it KYC's install script 18h (grants `WORKFLOW_MONITOR`, `APP_SETTINGS`, `CHANGE_APPROVALS` to its roles) would fail on a fresh install after COMMON. KYC itself is not changed.
 
 ## #398 integrations
 

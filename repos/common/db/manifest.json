@@ -1167,7 +1167,9 @@
    "common/db/scripts/42-feature-structure/04-my-work.sql",
    "common/db/scripts/42-feature-structure/05-platform.sql",
    "common/db/scripts/42-feature-structure/06-reference-data.sql",
-   "common/db/scripts/42-feature-structure/07-security.sql"
+   "common/db/scripts/42-feature-structure/07-security.sql",
+   "common/db/scripts/42-feature-structure/08-applications.sql",
+   "common/db/scripts/42-feature-structure/09-workflow.sql"
   ]
  }
 ]

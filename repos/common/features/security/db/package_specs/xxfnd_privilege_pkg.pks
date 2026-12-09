@@ -78,7 +78,8 @@ create or replace package xxfnd_privilege_pkg authid definer as
                             p_role_name           in varchar2,
                             p_description         in varchar2 default null,
                             p_view_sensitive_flag in varchar2 default 'N');
-    -- Gives one privilege (any application's, e.g. COMMON's DOCUMENTS.VIEW) to a role of the application. Additive:
+    -- Gives one privilege (any application's, e.g. COMMON's LOOKUPS.VIEW) to a role of the application. A privilege that was
+    -- merged into another set in release 145 (e.g. WORKFLOW_MONITOR.MANAGE) gives the privilege that replaced it. Additive:
     -- the role's other privileges stay (SET_ROLE_PRIVILEGES replaces them all).
     procedure add_role_privilege(p_application_code in varchar2, p_role_code in varchar2, p_privilege_code in varchar2);
     -- Two roles one person may not combine (stored in canonical order; scope SAME_RECORD or GLOBAL); at least one

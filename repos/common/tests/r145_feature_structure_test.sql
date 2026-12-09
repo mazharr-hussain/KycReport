@@ -90,5 +90,22 @@ begin
     select count(*) into l_n from xxfnd_feature_pages where app_alias = 'COMMON' and feature_code = 'USERS_ACCESS' and tab_label is not null;
     select count(distinct tab_sequence) into l_n2 from xxfnd_feature_pages where app_alias = 'COMMON' and feature_code = 'USERS_ACCESS' and tab_label is not null;
     check_(l_n = l_n2, 'the tabs of Security have their own order (' || l_n || ' tabs)');
+
+    ---------------------------------------------------------------- #394 applications (the set is APPLICATIONS)
+    gone_('APP_SETTINGS'); gone_('OPTIONAL_FEATURES'); gone_('APPLICATION_MENU');
+    pages_('APPLICATIONS', '160,162,163,164,165,166,167,168,169,10020,10021,10022,10023');
+
+    ---------------------------------------------------------------- #403 workflow (the set is WORKFLOW_SETUP, shown as Workflow)
+    gone_('APPROVAL_SETUP'); gone_('WORKFLOW_MONITOR'); gone_('CHANGE_APPROVALS');
+    pages_('WORKFLOW_SETUP', '114,115,141,142,145,146,147,148,149,154,155');
+    select count(*) into l_n from xxfnd_role_privileges where role_code = 'SUPER_ADMIN' and privilege_code = 'WORKFLOW_SETUP.MANAGE';
+    check_(l_n = 1, 'the Super Administrator is a business administrator of every task');
+
+    ---------------------------------------------------------------- an application's install script that names a retired privilege still works
+    select count(*) into l_n from xxfnd_privileges where feature_code in
+           ('DOCUMENTS', 'COMMUNICATIONS', 'GIVE_FEEDBACK', 'COMMON_HOME', 'DATA_MODEL', 'DATA_TOOLS', 'AUDIT_LOG', 'RETENTION', 'FLEXFIELDS',
+            'ROLES_PRIVILEGES', 'DATA_SECURITY', 'APP_SETTINGS', 'OPTIONAL_FEATURES', 'APPLICATION_MENU', 'APPROVAL_SETUP', 'WORKFLOW_MONITOR',
+            'CHANGE_APPROVALS');
+    check_(l_n = 0, 'no retired privilege is left (' || l_n || ')');
 end;
 /

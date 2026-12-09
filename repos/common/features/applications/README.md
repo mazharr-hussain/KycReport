@@ -44,7 +44,7 @@ COMMON (application 135) is installed in schema XXFUSION in the install order of
 - seed: `XXFND_APPLICATIONS`
 
 ## Roles and privileges
-Privileges today: `APPLICATIONS.<action>` (pages 160, 162 - 166), `APP_SETTINGS.<action>` (10022, 10023), `OPTIONAL_FEATURES.<action>` (10020, 10021) and `APPLICATION_MENU.<action>` (167 - 169), each VIEW, CREATE, MANAGE (APP_SETTINGS and OPTIONAL_FEATURES: VIEW, MANAGE). They are NOT merged into one set yet: KYC's System Administrator holds `APP_SETTINGS` for the settings of its own application, and one set would give it the Applications pages (register applications, setup types, subscriptions) too. Decision pending (COMMON 145, #394).
+Privileges `APPLICATIONS.<action>` for VIEW, CREATE, MANAGE (one set for the whole feature: pages 160, 162 - 169 and 10020 - 10023). The earlier `APP_SETTINGS`, `OPTIONAL_FEATURES` and `APPLICATION_MENU` privileges are retired (COMMON 145).
 Roles at install: Common Administrator (COMMON_ADMIN) holds every privilege of an admin feature (19c); other roles get them from the COMMON console.
 
 ## How another application uses it
