@@ -372,7 +372,7 @@ page 0 (
             templateOptions: #DEFAULT#
         }
         settings {
-            useDefaults: N
+            useDefaults: false
             appearanceBehavior: [
                 monthPicker
                 yearPicker

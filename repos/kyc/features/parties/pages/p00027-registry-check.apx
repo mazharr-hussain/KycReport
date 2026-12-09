@@ -313,7 +313,7 @@ page 27 (
             dataType: date
         }
         settings {
-            useDefaults: N
+            useDefaults: false
             appearanceBehavior: [
                 monthPicker
                 yearPicker
@@ -510,7 +510,7 @@ page 27 (
                 ```
         }
         settings {
-            useDefaults: N
+            useDefaults: false
             appearanceBehavior: [
                 monthPicker
                 yearPicker

@@ -275,7 +275,7 @@ page 23 (
             helpText: Choose the start Date.
         }
         settings {
-            useDefaults: N
+            useDefaults: false
             appearanceBehavior: [
                 monthPicker
                 yearPicker
@@ -313,7 +313,7 @@ page 23 (
             helpText: Choose the end Date.
         }
         settings {
-            useDefaults: N
+            useDefaults: false
             appearanceBehavior: [
                 monthPicker
                 yearPicker

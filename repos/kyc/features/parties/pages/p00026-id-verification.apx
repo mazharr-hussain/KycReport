@@ -240,7 +240,7 @@ page 26 (
             dataType: date
         }
         settings {
-            useDefaults: N
+            useDefaults: false
             appearanceBehavior: [
                 monthPicker
                 yearPicker
@@ -275,7 +275,7 @@ page 26 (
             dataType: date
         }
         settings {
-            useDefaults: N
+            useDefaults: false
             appearanceBehavior: [
                 monthPicker
                 yearPicker
@@ -424,7 +424,7 @@ page 26 (
                 ```
         }
         settings {
-            useDefaults: N
+            useDefaults: false
             appearanceBehavior: [
                 monthPicker
                 yearPicker
