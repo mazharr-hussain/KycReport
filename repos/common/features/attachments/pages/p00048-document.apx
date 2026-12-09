@@ -4,8 +4,12 @@ page 48 (
     title: Document
     pageGroup: @administration
     appearance {
-        pageTemplate: @/standard
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
         templateOptions: #DEFAULT#
+    }
+    dialog {
+        chained: false
     }
     security {
         authorizationScheme: @signed-in-user
@@ -15,30 +19,10 @@ page 48 (
     help {
         helpText:
             ```
-            Replace a document of the record with a new version (the earlier versions are kept). New documents are added
-            with Add Document on the Attachments page.
+            Replace a document of the record with a new version (the earlier versions are kept). A dialog: the calling page
+            opens it and refreshes its documents when it closes. New documents are added with Add Documents.
             ```
     }
-
-    region breadcrumb (
-        name: Document
-        type: breadcrumb
-        source {
-            breadcrumb: @breadcrumb
-        }
-        layout {
-            sequence: 10
-            slot: REGION_POSITION_01
-        }
-        appearance {
-            template: @/title-bar
-            templateOptions: #DEFAULT#
-        }
-        componentAppearance {
-            breadcrumbTemplate: @/breadcrumb
-            templateOptions: #DEFAULT#
-        }
-    )
 
     region doc (
         name: Document
@@ -269,6 +253,22 @@ page 48 (
             helpText: For documents that expire, such as passports and licences.
         }
     )
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 5
+            region: @doc
+            slot: CLOSE
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
     button save (
         buttonName: SAVE
         label: Save
@@ -326,23 +326,34 @@ page 48 (
             authorizationScheme: @signed-in-user
         }
     )
-    branch (
-        name: Back to the documents
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        execution {
+            sequence: 90
+            point: processing
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: SAVE
+        }
+    )
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
         execution {
             sequence: 10
         }
-        behavior {
-            target: {
-                page: 47
-                items: {
-                    P47_APP_ALIAS: &P48_APP_ALIAS.
-                    P47_SOURCE_PAGE: &P48_SOURCE_PAGE.
-                    P47_SOURCE_REGION: &P48_SOURCE_REGION.
-                    P47_ENTITY_NAME: &P48_ENTITY_NAME.
-                    P47_PK1_VALUE: &P48_PK1_VALUE.
-                }
-                clearCache: 47
-            }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
         }
+        action cancel-dialog-action (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
     )
 )

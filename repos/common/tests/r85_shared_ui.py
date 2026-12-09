@@ -134,12 +134,16 @@ with sync_playwright() as p:
         pg.wait_for_load_state('networkidle')
         check(title in pg.inner_text('#documents'), 'a document is added in the dialog and the list refreshes')
         row = pg.locator('#documents tr', has_text=title)
-        row.locator('a', has_text='Replace').click(); pg.wait_for_load_state('networkidle')
-        check(pg.locator('#P48_CURRENT_DISPLAY, #P48_CURRENT').count() > 0, 'Replace shows the current version')
+        # release 147: Replace opens the Document dialog (page 48) over the list
+        row.locator('a', has_text='Replace').click()
+        pg.wait_for_selector('iframe')
+        dlg = pg.frame_locator('iframe').first
+        dlg.locator('#P48_FILE').wait_for(state='attached')
+        check(dlg.locator('#P48_CURRENT_DISPLAY, #P48_CURRENT').count() > 0, 'Replace shows the current version')
         pdf(2)
-        pg.set_input_files('input[type=file]', '/tmp/r85_file.pdf')
-        with pg.expect_navigation():
-            pg.locator('button', has_text='Save').click()
+        dlg.locator('input[type=file]').set_input_files('/tmp/r85_file.pdf')
+        dlg.locator('button', has_text='Save').last.click()
+        pg.wait_for_selector('iframe', state='detached')
         pg.wait_for_load_state('networkidle')
         row = pg.locator('#documents tr', has_text=title)
         check(row.count() == 1 and re.search(r'\b2\b', row.inner_text()) is not None, 'the new version replaces it (version 2)')
