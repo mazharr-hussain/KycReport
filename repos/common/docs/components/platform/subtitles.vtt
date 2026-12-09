@@ -1,3 +1,28 @@
 WEBVTT
 
-NOTE To be written: subtitles of the training video, timed to the recording (from narration.md).
+00:00:00.000 --> 00:00:04.000
+Platform
+
+00:00:04.000 --> 00:00:12.000
+Page 111 - Audit Log: Append-only history of configuration changes.
+
+00:00:12.000 --> 00:00:20.000
+Page 112 - Retention: Retention is not active yet: no record is flagged, archived or deleted, and no policy applies. When it is built, each policy will send records to a review stage first, then archive or delete them as configured.
+
+00:00:20.000 --> 00:00:28.000
+Page 170 - Platform Activity: How every registered application is used, from the APEX activity log (last 30 days): page views, the people who use it most, the errors and the slowest pages.
+
+00:00:28.000 --> 00:00:36.000
+Page 175 - Data Model: The database objects of a registered application, read live from the database dictionary: tables, views, packages, types, sequences and triggers.
+
+00:00:36.000 --> 00:00:44.000
+Page 176 - Database Object: One database object of the application: its columns, constraints, indexes and triggers (tables), its procedures and functions with their parameters (packages), its attributes (types), the grants on it, and the objects it uses and that use it.
+
+00:00:44.000 --> 00:00:52.000
+Page 177 - Data Model Diagram: The entity-relationship diagram of the application's tables, read live from the database dictionary. Each table shows only its key columns (primary key, foreign keys, unique and indexed columns).
+
+00:00:52.000 --> 00:01:00.000
+Page 178 - Data Tools: Run an application's data tools - delete its test data, create sample data. The applications register their tools; a run is checked (privilege, confirm text, the setting the tool needs), queued and run by a job, and kept with its output.
+
+00:01:00.000 --> 00:01:07.000
+How another application uses it

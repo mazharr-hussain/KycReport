@@ -1,3 +1,22 @@
 WEBVTT
 
-NOTE To be written: subtitles of the training video, timed to the recording (from narration.md).
+00:00:00.000 --> 00:00:04.000
+My Work
+
+00:00:04.000 --> 00:00:12.000
+Page 1 - Home: Your open and overdue tasks from every application and your unread notifications (each tile opens the list), and the COMMON modules you may open, each with its state. A module card opens the module and its components.
+
+00:00:12.000 --> 00:00:20.000
+Page 40 - My Tasks: Your open tasks from every application in one list (approvals, requests for information and other tasks). Open a task to work on it in its own application; you stay signed in. Filter by Application to see one application only.
+
+00:00:20.000 --> 00:00:28.000
+Page 43 - Notifications: Your notifications from every application: tasks assigned to you, decisions on your requests, reminders, answers to your requests for information. Open one to go to its task or record; it is then marked as read.
+
+00:00:28.000 --> 00:00:36.000
+Page 143 - Information Request: A step of the request for information process (workflow RFI): answer the question when it is addressed to you, or - when you raised it - review the answer: resolve it, return it, cancel it, or ask again (the process asks the same person once more).
+
+00:00:36.000 --> 00:00:44.000
+Page 144 - Configuration Change: A configuration change waiting for a second person's approval (workflow CONFIG_CHANGE). Approve applies it; Reject sends it back to the person who made it with your reason. The person who made the change cannot approve it.
+
+00:00:44.000 --> 00:00:51.000
+How another application uses it
