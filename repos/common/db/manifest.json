@@ -1150,5 +1150,18 @@
    "common/features/data-tools/db/package_bodies/xxfnd_data_tool_pkg.pkb",
    "common/db/scripts/41g-data-tools/01-register-data-tools-feature.sql"
   ]
+ },
+ {
+  "name": "42 Feature structure - one privilege set per feature",
+  "file": "42-feature-structure.sql",
+  "install_sequence": 260,
+  "upgrade_sequence": 260,
+  "apps": [
+   "COMMON"
+  ],
+  "source_index": 118,
+  "units": [
+   "common/db/scripts/42-feature-structure/01-documents-into-attachments.sql"
+  ]
  }
 ]

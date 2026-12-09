@@ -41,11 +41,11 @@ begin
     check_(l_n = 6, 'the six shared screens are in COMMON (' || l_n || ')');
     select count(*) into l_n from xxfnd_feature_pages
      where app_alias = 'COMMON' and (feature_code, page_id) in
-           (('DOCUMENTS', 47), ('DOCUMENTS', 48), ('PLATFORM_ACTIVITY', 170), ('USAGE_FEEDBACK', 171),
+           (('ATTACHMENTS', 47), ('ATTACHMENTS', 48), ('PLATFORM_ACTIVITY', 170), ('USAGE_FEEDBACK', 171),
             ('USAGE_FEEDBACK', 172), ('GIVE_FEEDBACK', 173));
     check_(l_n = 6, 'each screen belongs to its feature (' || l_n || ')');
     select count(*) into l_n from xxfnd_features f
-     where f.feature_code in ('DOCUMENTS', 'PLATFORM_ACTIVITY', 'USAGE_FEEDBACK', 'GIVE_FEEDBACK')
+     where f.feature_code in ('ATTACHMENTS', 'PLATFORM_ACTIVITY', 'USAGE_FEEDBACK', 'GIVE_FEEDBACK')
        and (select count(*) from xxfnd_privileges p where p.feature_code = f.feature_code) >= 2;
     check_(l_n = 4, 'every screen has at least two privileges');
     select count(*) into l_n from apex_application_pages

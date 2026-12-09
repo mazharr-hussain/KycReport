@@ -15,8 +15,8 @@ page 48 (
     help {
         helpText:
             ```
-            Add a document to the record, or replace a document with a new version (the earlier versions are kept). The
-            categories offered are those the calling page allows.
+            Replace a document of the record with a new version (the earlier versions are kept). New documents are added
+            with Add Document on the Attachments page.
             ```
     }
 
@@ -121,47 +121,6 @@ page 48 (
             sessionStateProtection: checksumRequiredSessionLevel
         }
     )
-    pageItem P48_CATEGORY_CODE (
-        type: selectList
-        label {
-            label: Category
-            alignment: left
-        }
-        lov {
-            type: sqlQuery
-            sqlQuery:
-                ```sql
-                select c.category_name as display_value, c.category_code as return_value
-                  from xxfnd_document_categories_vl c
-                 where c.enabled_flag = 'Y'
-                   and trunc(sysdate) between c.start_date_active and nvl(c.end_date_active, trunc(sysdate))
-                   and xxfnd_attach_pkg.category_allowed(:P48_APP_ALIAS, to_number(:P48_SOURCE_PAGE), c.category_code) = 'Y'
-                 order by c.category_name
-                ```
-            displayNullValue: true
-            nullDisplayValue: - Select -
-        }
-        layout {
-            sequence: 10
-            region: @doc
-            slot: regionBody
-            alignment: left
-        }
-        appearance {
-            template: @/required-above
-            templateOptions: #DEFAULT#
-        }
-        validation {
-            valueRequired: true
-        }
-        serverSideCondition {
-            type: itemIsNull
-            item: P48_ATTACHED_DOCUMENT_ID
-        }
-        help {
-            helpText: The category of the document (those the calling page allows).
-        }
-    )
     pageItem P48_CURRENT (
         type: displayOnly
         label {
@@ -190,10 +149,6 @@ page 48 (
                   from xxfnd_attached_documents_v where attached_document_id = to_number(:P48_ATTACHED_DOCUMENT_ID)
                 ```
             used: always
-        }
-        serverSideCondition {
-            type: itemIsNotNull
-            item: P48_ATTACHED_DOCUMENT_ID
         }
         help {
             helpText: The current version.
@@ -332,40 +287,26 @@ page 48 (
         }
     )
     process save (
-        name: Add or replace the document
+        name: Replace the document
         type: executeCode
         source {
             language: plsql
             plsqlCode:
                 ```plsql
-                -- release 85: the attachment package keeps the file (its store, its limits); the calling page's registration decides
-                declare
-                    l_id number;
+                -- release 145: adding is page 49 (several files at once); this page only replaces a document with a new
+                -- version (the earlier versions are kept). The attachment package keeps the file (its store, its limits); the
+                -- calling page's registration decides who may.
                 begin
-                    if :P48_ATTACHED_DOCUMENT_ID is null then
-                        xxfnd_attach_pkg.assert_change(:P48_APP_ALIAS, to_number(:P48_SOURCE_PAGE), :P48_SOURCE_REGION, :P48_ENTITY_NAME,
-                                                       :P48_PK1_VALUE, 'INSERT');
-                        l_id := xxfnd_attach_pkg.add_file(p_entity_name    => :P48_ENTITY_NAME,
-                                                          p_pk1_value      => :P48_PK1_VALUE,
-                                                          p_category_code  => :P48_CATEGORY_CODE,
-                                                          p_temp_file_name => :P48_FILE,
-                                                          p_title          => :P48_TITLE,
-                                                          p_description    => :P48_DESCRIPTION,
-                                                          p_document_date  => to_date(:P48_DOCUMENT_DATE, 'DD-MON-YYYY'),
-                                                          p_expiry_date    => to_date(:P48_EXPIRY_DATE, 'DD-MON-YYYY'),
-                                                          p_page_id        => to_number(:P48_SOURCE_PAGE));
-                    else
-                        xxfnd_attach_pkg.assert_change(:P48_APP_ALIAS, to_number(:P48_SOURCE_PAGE), :P48_SOURCE_REGION, :P48_ENTITY_NAME,
-                                                       :P48_PK1_VALUE, 'UPDATE', to_number(:P48_ATTACHED_DOCUMENT_ID));
-                        xxfnd_attach_pkg.add_version(p_attached_document_id => to_number(:P48_ATTACHED_DOCUMENT_ID),
-                                                     p_temp_file_name       => :P48_FILE,
-                                                     p_document_date        => to_date(:P48_DOCUMENT_DATE, 'DD-MON-YYYY'),
-                                                     p_expiry_date          => to_date(:P48_EXPIRY_DATE, 'DD-MON-YYYY'),
-                                                     p_page_id              => to_number(:P48_SOURCE_PAGE));
-                        if :P48_TITLE is not null or :P48_DESCRIPTION is not null then
-                            xxfnd_attach_pkg.update_details(to_number(:P48_ATTACHED_DOCUMENT_ID), :P48_TITLE, :P48_DESCRIPTION,
-                                                            to_date(:P48_DOCUMENT_DATE, 'DD-MON-YYYY'), to_date(:P48_EXPIRY_DATE, 'DD-MON-YYYY'));
-                        end if;
+                    xxfnd_attach_pkg.assert_change(:P48_APP_ALIAS, to_number(:P48_SOURCE_PAGE), :P48_SOURCE_REGION, :P48_ENTITY_NAME,
+                                                   :P48_PK1_VALUE, 'UPDATE', to_number(:P48_ATTACHED_DOCUMENT_ID));
+                    xxfnd_attach_pkg.add_version(p_attached_document_id => to_number(:P48_ATTACHED_DOCUMENT_ID),
+                                                 p_temp_file_name       => :P48_FILE,
+                                                 p_document_date        => to_date(:P48_DOCUMENT_DATE, 'DD-MON-YYYY'),
+                                                 p_expiry_date          => to_date(:P48_EXPIRY_DATE, 'DD-MON-YYYY'),
+                                                 p_page_id              => to_number(:P48_SOURCE_PAGE));
+                    if :P48_TITLE is not null or :P48_DESCRIPTION is not null then
+                        xxfnd_attach_pkg.update_details(to_number(:P48_ATTACHED_DOCUMENT_ID), :P48_TITLE, :P48_DESCRIPTION,
+                                                        to_date(:P48_DOCUMENT_DATE, 'DD-MON-YYYY'), to_date(:P48_EXPIRY_DATE, 'DD-MON-YYYY'));
                     end if;
                 end;
                 ```
@@ -375,7 +316,7 @@ page 48 (
             point: processing
         }
         successMessage {
-            successMessage: The document is kept with the record.
+            successMessage: The new version is kept with the record.
         }
         serverSideCondition {
             type: requestIsContainedInValue

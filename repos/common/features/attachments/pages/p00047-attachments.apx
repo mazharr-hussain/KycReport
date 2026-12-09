@@ -503,15 +503,15 @@ page 47 (
         behavior {
             action: redirectThisApp
             target: {
-                page: 48
+                page: 49
                 items: {
-                    P48_APP_ALIAS: &P47_APP_ALIAS.
-                    P48_SOURCE_PAGE: &P47_SOURCE_PAGE.
-                    P48_SOURCE_REGION: &P47_SOURCE_REGION.
-                    P48_ENTITY_NAME: &P47_ENTITY_NAME.
-                    P48_PK1_VALUE: &P47_PK1_VALUE.
+                    P49_APP_ALIAS: &P47_APP_ALIAS.
+                    P49_SOURCE_PAGE: &P47_SOURCE_PAGE.
+                    P49_SOURCE_REGION: &P47_SOURCE_REGION.
+                    P49_ENTITY_NAME: &P47_ENTITY_NAME.
+                    P49_PK1_VALUE: &P47_PK1_VALUE.
                 }
-                clearCache: 48
+                clearCache: 49
             }
         }
         security {
@@ -525,6 +525,29 @@ page 47 (
                 xxfnd_attach_pkg.block_permission(:P47_APP_ALIAS, to_number(:P47_SOURCE_PAGE), :P47_SOURCE_REGION, :P47_ENTITY_NAME, 'INSERT') = 'Y'
                 ```
         }
+    )
+    dynamicAction add-closed (
+        name: Add Documents - refresh the list
+        execution {
+            sequence: 10
+        }
+        when {
+            event: apexafterclosedialog
+            selectionType: button
+            button: @add
+        }
+
+        action add-closed-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @documents
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
     )
     process download (
         name: Open a document

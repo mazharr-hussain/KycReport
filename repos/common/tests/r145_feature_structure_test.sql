@@ -1,0 +1,40 @@
+-- Release 145 checks (run as XXFUSION): the feature structure - one privilege set per feature. One section per issue.
+-- Read only.
+set serveroutput on feedback off
+declare
+    l_n number;
+    procedure check_(p_ok in boolean, p_text in varchar2) is
+    begin
+        dbms_output.put_line(case when p_ok then 'PASS ' else 'FAIL ' end || p_text);
+    end check_;
+    -- every old feature code is gone, with its privileges and role grants
+    procedure gone_(p_feature in varchar2) is
+        l_f number; l_p number; l_rp number; l_fp number;
+    begin
+        select count(*) into l_f  from xxfnd_features where feature_code = p_feature;
+        select count(*) into l_p  from xxfnd_privileges where feature_code = p_feature;
+        select count(*) into l_rp from xxfnd_role_privileges where privilege_code like p_feature || '.%';
+        select count(*) into l_fp from xxfnd_feature_pages where feature_code = p_feature;
+        check_(l_f + l_p + l_rp + l_fp = 0, 'feature ' || p_feature || ' is retired (feature, privileges, grants, pages)');
+    end gone_;
+    -- the pages belong to the feature
+    procedure pages_(p_feature in varchar2, p_pages in varchar2) is
+        l_exp number := regexp_count(p_pages, ',') + 1;
+        l_got number;
+    begin
+        select count(*) into l_got from xxfnd_feature_pages
+         where app_alias = 'COMMON' and feature_code = p_feature
+           and page_id in (select to_number(column_value) from table(apex_string.split(p_pages, ',')));
+        check_(l_got = l_exp, p_feature || ' holds pages ' || p_pages || ' (' || l_got || ' of ' || l_exp || ')');
+    end pages_;
+begin
+    select count(*) into l_n from user_objects where status <> 'VALID';
+    check_(l_n = 0, 'no invalid object (' || l_n || ')');
+
+    ---------------------------------------------------------------- #395 attachments
+    gone_('DOCUMENTS');
+    pages_('ATTACHMENTS', '47,48,49,130,131,132,133,134,135,136,137');
+    select count(*) into l_n from xxfnd_privileges where feature_code = 'ATTACHMENTS' and action_code in ('VIEW', 'CREATE', 'MANAGE');
+    check_(l_n = 3, 'ATTACHMENTS has VIEW, CREATE and MANAGE');
+end;
+/

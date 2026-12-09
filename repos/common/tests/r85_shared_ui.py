@@ -4,6 +4,7 @@
 # a record the user may see and says "not available" for one that does not exist.
 # Usage: python3 r85_shared_ui.py   (after r85_shared_test.sql, which leaves the record "R85 document test")
 import re
+import shutil
 import subprocess
 import time
 from playwright.sync_api import sync_playwright
@@ -118,17 +119,20 @@ with sync_playwright() as p:
               'no Add Document where the calling page has no attachment registration')
         # COMMON's Communications page (45, region history) is registered: add, then replace with a new version
         go(pg, 'attachments', f'{base}&p47_source_region=history&p47_pk1_value={comm}')
-        pg.locator('button', has_text='Add Document').click(); pg.wait_for_load_state('networkidle')
-        no_error(pg, 'Document')
+        # release 145: Add Document opens the Add Documents dialog (page 49); the file name becomes the title
+        title = 'r85_upload_' + str(int(time.time())) + '.pdf'
+        shutil.copy('/tmp/r85_file.pdf', '/tmp/' + title)
+        pg.locator('button', has_text='Add Document').click()
+        pg.wait_for_selector('iframe')
+        dlg = pg.frame_locator('iframe').first
+        dlg.locator('#P49_CATEGORY_CODE').wait_for()
         pdf(1)
-        pg.select_option('#P48_CATEGORY_CODE', 'OTHER')
-        pg.set_input_files('input[type=file]', '/tmp/r85_file.pdf')
-        title = 'R85 uploaded file ' + str(int(time.time()))
-        pg.fill('#P48_TITLE', title)
-        with pg.expect_navigation():
-            pg.locator('button', has_text='Save').click()
+        dlg.locator('#P49_CATEGORY_CODE').select_option('OTHER')
+        dlg.locator('input[type=file]').set_input_files('/tmp/' + title)
+        dlg.locator('button', has_text='Add').last.click()
+        pg.wait_for_selector('iframe', state='detached')
         pg.wait_for_load_state('networkidle')
-        check(title in pg.inner_text('#documents'), 'a document is added and listed')
+        check(title in pg.inner_text('#documents'), 'a document is added in the dialog and the list refreshes')
         row = pg.locator('#documents tr', has_text=title)
         row.locator('a', has_text='Replace').click(); pg.wait_for_load_state('networkidle')
         check(pg.locator('#P48_CURRENT_DISPLAY, #P48_CURRENT').count() > 0, 'Replace shows the current version')

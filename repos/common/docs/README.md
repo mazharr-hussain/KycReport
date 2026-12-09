@@ -14,13 +14,12 @@ This file is synced to the README of the GitHub Project "Common Application" on 
 | Application Menu | the navigation (side menu and top bar) of every application, managed in one place. | [requirements](components/application-menu/requirements.md) · [technical](components/application-menu/technical.md) |
 | Applications | one register of every application that uses COMMON. | [requirements](components/applications/requirements.md) · [technical](components/applications/technical.md) |
 | Approval Setup | who approves which record, step by step. | [requirements](components/approval-setup/requirements.md) · [technical](components/approval-setup/technical.md) |
-| Attachments | document categories, storage and where attachments appear. | [requirements](components/attachments/requirements.md) · [technical](components/attachments/technical.md) |
+| Attachments | document categories, storage, where attachments appear, and the documents of a record (add, replace, view). | [requirements](components/attachments/requirements.md) · [technical](components/attachments/technical.md) |
 | Audit Log | who changed what and when. | [requirements](components/audit-log/requirements.md) · [technical](components/audit-log/technical.md) |
 | Change Approvals | maker-checker on setup data of every application. | [requirements](components/change-approvals/requirements.md) · [technical](components/change-approvals/technical.md) |
 | Communications | e-mails with outside people about a record. | [requirements](components/communications/requirements.md) · [technical](components/communications/technical.md) |
 | Data Model | live documentation of every application's database objects. | [requirements](components/data-model/requirements.md) · [technical](components/data-model/technical.md) |
 | Data Security | which rows each user and role can see. | [requirements](components/data-security/requirements.md) · [technical](components/data-security/technical.md) |
-| Documents | the documents of a record of any application. | [requirements](components/documents/requirements.md) · [technical](components/documents/technical.md) |
 | Flexfields | extra fields on a record without a database change. | [requirements](components/flexfields/requirements.md) · [technical](components/flexfields/technical.md) |
 | Give Feedback | anyone gives feedback on the page they are on, in any application. | [requirements](components/give-feedback/requirements.md) · [technical](components/give-feedback/technical.md) |
 | Home | the landing page of COMMON. | [requirements](components/home/requirements.md) · [technical](components/home/technical.md) |
