@@ -1,3 +1,22 @@
 WEBVTT
 
-NOTE To be written: subtitles of the training video, timed to the recording (from narration.md).
+00:00:00.000 --> 00:00:04.000
+Reference Data
+
+00:00:04.000 --> 00:00:12.000
+Page 101 - Lookups: Lookup types are shared by every application unless an application code is set.
+
+00:00:12.000 --> 00:00:20.000
+Page 102 - Lookup Type: Lookup values and their Arabic meanings. System-level types cannot be changed; extensible types accept new values only.
+
+00:00:20.000 --> 00:00:28.000
+Page 150 - Value Sets: Validation for additional-information segments (FND_FLEX_VALUE_SETS).
+
+00:00:28.000 --> 00:00:36.000
+Page 152 - Descriptive Flexfields: One flexfield per table. Once contexts and segments are enabled, every screen with the Additional Information region shows the fields; no page change is needed.
+
+00:00:36.000 --> 00:00:44.000
+Page 153 - Descriptive Flexfield: EBS structure: flexfield (table) > context > segment (reserved column + value set). Character segments use ATTRIBUTEn, numbers ATTRIBUTE_NUMBERn, dates ATTRIBUTE_DATEn, date-times ATTRIBUTE_TIMESTAMPn.
+
+00:00:44.000 --> 00:00:51.000
+How another application uses it

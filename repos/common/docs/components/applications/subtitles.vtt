@@ -1,3 +1,34 @@
 WEBVTT
 
-NOTE To be written: subtitles of the training video, timed to the recording (from narration.md).
+00:00:00.000 --> 00:00:04.000
+Applications
+
+00:00:04.000 --> 00:00:12.000
+Page 160 - Applications: The applications that use the common setup.
+
+00:00:12.000 --> 00:00:20.000
+Page 162 - Setup Types: The level each kind of setup is kept at - the workspace (all applications), an application, or either - and the applications it may be kept for.
+
+00:00:20.000 --> 00:00:28.000
+Page 164 - Subscriptions: The shared components built once in COMMON (the masters: authorizations, authentication, lists, lists of values, templates) and the applications that subscribe to them.
+
+00:00:28.000 --> 00:00:36.000
+Page 165 - Application Journey: Registers an APEX application of this workspace for the common setup, or changes a registered one, step by step: 1 Application, 2 Roles, 3 Users, 4 Shared functions, 5 Setup types, 6 Processes, 7 Notifications, 8 Document storage, 9 Integrations, 10...
+
+00:00:36.000 --> 00:00:44.000
+Page 166 - Application: One registered application, section by section, in the order of the registration journey: Application, Roles, Users, Shared functions, Setup types, Processes, Notifications, Document storage and Integrations.
+
+00:00:44.000 --> 00:00:52.000
+Page 167 - Application Menu: The menu of an application, kept in COMMON (as an EBS / Fusion menu): folders and the pages they open, in order.
+
+00:00:52.000 --> 00:01:00.000
+Page 169 - Application Menu: Every page of every registered application, once, under the application it belongs to, with the privilege that opens it and who uses it: - In Own Menu: the page is in its application's menu.
+
+00:01:00.000 --> 00:01:08.000
+Page 10020 - Optional Features: Switch optional application features on or off without redeploying.
+
+00:01:08.000 --> 00:01:16.000
+Page 10022 - Application Settings: Values the application reads at run time (sender address, Fusion connection). Changing them needs no deployment.
+
+00:01:16.000 --> 00:01:23.000
+How another application uses it

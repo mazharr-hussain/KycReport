@@ -1,3 +1,22 @@
 WEBVTT
 
-NOTE To be written: subtitles of the training video, timed to the recording (from narration.md).
+00:00:00.000 --> 00:00:04.000
+Attachments
+
+00:00:04.000 --> 00:00:12.000
+Page 130 - Document Entities: Business records that can carry attachments and run workflows (FND_DOCUMENT_ENTITIES).
+
+00:00:12.000 --> 00:00:20.000
+Page 132 - Document Categories: Document categories, storage, where attachments appear, and the documents of a record of any application (add, view, replace).
+
+00:00:20.000 --> 00:00:28.000
+Page 134 - Attachment Pages: EBS attachment functions: which page regions show attachments, for which entity, and what users may do.
+
+00:00:28.000 --> 00:00:36.000
+Page 135 - Attachment Page: Register a page, its attachment regions, the entity each region shows and the user's rights. No categories listed means every category is offered.
+
+00:00:36.000 --> 00:00:44.000
+Page 136 - Document Storage: Where each application keeps its documents (release 86): a storage server of the workspace (OCI Object Storage, SharePoint, UCM) with the application's site and library, bucket or security group, and folder; each category may override them.
+
+00:00:44.000 --> 00:00:51.000
+How another application uses it

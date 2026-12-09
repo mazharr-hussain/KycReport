@@ -1,3 +1,16 @@
 WEBVTT
 
-NOTE To be written: subtitles of the training video, timed to the recording (from narration.md).
+00:00:00.000 --> 00:00:04.000
+Communications
+
+00:00:04.000 --> 00:00:12.000
+Page 109 - Notification Templates: The wording of every system e-mail: a subject and a plain-text message per event, in English and Arabic.
+
+00:00:12.000 --> 00:00:20.000
+Page 116 - Notification Delivery: How workflow notifications are delivered - all from data, nothing is written into the application: Channels (in the application, e-mail, push, Fusion; switch one on or off), Events (what happens, its wording and the page its link opens), Rules (per...
+
+00:00:20.000 --> 00:00:28.000
+Page 117 - Notification Log: Every notification made: the event, the person (or the outside address), the channel and what happened to it - sent, skipped with the reason (e.g. e-mail switched off, no device subscribed) or failed with the error.
+
+00:00:28.000 --> 00:00:35.000
+How another application uses it

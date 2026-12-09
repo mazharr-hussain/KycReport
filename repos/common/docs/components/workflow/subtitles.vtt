@@ -1,3 +1,25 @@
 WEBVTT
 
-NOTE To be written: subtitles of the training video, timed to the recording (from narration.md).
+00:00:00.000 --> 00:00:04.000
+Workflow
+
+00:00:04.000 --> 00:00:12.000
+Page 114 - Delegations: One workflow engine around APEX workflows and tasks: start / end / state, deadlines and escalation, delegations, the process catalogue (which application workflows are switched on), approval rules (who approves which record, step by step), the monitor of running workflows and tasks, maker-checker approval of configuration changes, and information requests (RFI) with the answer loop.
+
+00:00:12.000 --> 00:00:20.000
+Page 141 - Workflow Monitor: Every workflow of every application in the workspace, with its state. Open a workflow to suspend, resume, retry or terminate it, or to reassign, delegate or release one of its tasks on anyone's behalf (Workflow Monitor - Manage).
+
+00:00:20.000 --> 00:00:28.000
+Page 145 - Deadlines and Escalation: When each kind of task is due, when its owners get a reminder, and which role receives it once overdue. The daily Task deadlines automation sends the reminders and escalations.
+
+00:00:28.000 --> 00:00:36.000
+Page 147 - Process Catalogue: The workflow processes of every application: approval workflow on or off (off: records are auto-approved) and e-mail on or off; e-mail for the workspace (all applications).
+
+00:00:36.000 --> 00:00:44.000
+Page 148 - Approval Setup: Who approves each process of each application. Every process (transaction type) has rules; the rule whose conditions match a transaction best applies, and its approvers approve one after the other.
+
+00:00:44.000 --> 00:00:52.000
+Page 154 - Process: One approval process (release 113): its approval rules (when they apply and who approves at each level, in order) and its approval groups (named sets of approvers - roles and users - that a level can name instead of one role or user).
+
+00:00:52.000 --> 00:00:59.000
+How another application uses it
