@@ -209,12 +209,11 @@ page 178 (
             sessionStateProtection: unrestricted
         }
         serverSideCondition {
-            type: expression
-            language: plsql
-            plsqlExpression:
-                ```plsql
-                :P178_TOOL is not null and exists (select 1 from xxfnd_data_tools t where t.application_code = :P178_APPLICATION
-                                                    and t.tool_code = :P178_TOOL and t.dry_run_supported = 'Y')
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 1 from xxfnd_data_tools t
+                 where t.application_code = :P178_APPLICATION and t.tool_code = :P178_TOOL and t.dry_run_supported = 'Y'
                 ```
         }
         help {
@@ -246,12 +245,11 @@ page 178 (
             sessionStateProtection: unrestricted
         }
         serverSideCondition {
-            type: expression
-            language: plsql
-            plsqlExpression:
-                ```plsql
-                :P178_TOOL is not null and exists (select 1 from xxfnd_data_tools t where t.application_code = :P178_APPLICATION
-                                                    and t.tool_code = :P178_TOOL and t.options_label is not null)
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 1 from xxfnd_data_tools t
+                 where t.application_code = :P178_APPLICATION and t.tool_code = :P178_TOOL and t.options_label is not null
                 ```
         }
         help {

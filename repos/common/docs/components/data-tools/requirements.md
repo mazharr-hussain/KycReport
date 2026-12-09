@@ -19,3 +19,7 @@ application summary is `repos/common/docs/README.md`.
 
 - A tool writes its progress with `XXFND_UTIL_PKG.LOG`; the run keeps that text (Runs list, output). DBMS_OUTPUT is no longer read.
 - The run's status rows are saved on their own (autonomous), and the tool runs in one transaction of its own: saved when it ends, rolled back when it fails.
+
+## Change - Page error fixed (COMMON 144, #387)
+
+- Choosing an application and a tool no longer fails: the Dry run and Options items are shown by SQL conditions.
