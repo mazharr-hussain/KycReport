@@ -48,5 +48,13 @@ begin
     pages_('USAGE_FEEDBACK', '171,172,173');
     select count(*) into l_n from xxfnd_features where feature_code = 'USAGE_FEEDBACK' and feature_name = 'Feedback';
     check_(l_n = 1, 'the feature is named Feedback');
+
+    ---------------------------------------------------------------- #399 my-work (the set is MY_TASKS, shown as My Work)
+    gone_('COMMON_HOME');
+    pages_('MY_TASKS', '1,40,43,143,144');
+    select count(*) into l_n from xxfnd_privileges where feature_code = 'MY_TASKS' and action_code in ('VIEW', 'MANAGE', 'CREATE');
+    check_(l_n = 3, 'MY_TASKS has VIEW, MANAGE and CREATE (the COMMON Home)');
+    select count(*) into l_n from xxfnd_role_privileges where role_code = 'COMMON_ADMIN' and privilege_code = 'MY_TASKS.CREATE';
+    check_(l_n = 1, 'the Common Administrator sees the COMMON Home');
 end;
 /

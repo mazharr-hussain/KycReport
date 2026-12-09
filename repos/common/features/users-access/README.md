@@ -15,7 +15,7 @@ One user record and one role assignment for all applications; sign-in and author
 applications, attachments, audit-log, change-approvals, data-security, flexfields, integrations, lookups, retention, roles-privileges
 
 ## Used by (COMMON components)
-applications, change-approvals, data-security, home, lookups, communications, roles-privileges, workflow-setup
+applications, change-approvals, data-security, my-work, lookups, communications, roles-privileges, workflow-setup
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema). Single sign-on: the Fusion web credential and FUSION_BASE_URL (Fusion HCM worker sync).

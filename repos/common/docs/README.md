@@ -21,11 +21,10 @@ This file is synced to the README of the GitHub Project "Common Application" on 
 | Data Model | live documentation of every application's database objects. | [requirements](components/data-model/requirements.md) · [technical](components/data-model/technical.md) |
 | Data Security | which rows each user and role can see. | [requirements](components/data-security/requirements.md) · [technical](components/data-security/technical.md) |
 | Flexfields | extra fields on a record without a database change. | [requirements](components/flexfields/requirements.md) · [technical](components/flexfields/technical.md) |
-| Home | the landing page of COMMON. | [requirements](components/home/requirements.md) · [technical](components/home/technical.md) |
 | Information Requests | ask a colleague or an outside person for information on a record. | [requirements](components/information-requests/requirements.md) · [technical](components/information-requests/technical.md) |
 | Integrations | outbound connections and their log. | [requirements](components/integrations/requirements.md) · [technical](components/integrations/technical.md) |
 | Lookups | the lists of values used across applications. | [requirements](components/lookups/requirements.md) · [technical](components/lookups/technical.md) |
-| My Tasks | one inbox for the signed-in user. | [requirements](components/my-tasks/requirements.md) · [technical](components/my-tasks/technical.md) |
+| My Work | the COMMON home page and one inbox for the signed-in user: tasks and notifications from every application. | [requirements](components/my-work/requirements.md) · [technical](components/my-work/technical.md) |
 | Optional Features | switch optional parts of an application on or off. | [requirements](components/optional-features/requirements.md) · [technical](components/optional-features/technical.md) |
 | Platform Activity | how every application is used and performs. | [requirements](components/platform-activity/requirements.md) · [technical](components/platform-activity/technical.md) |
 | Retention | how long records and documents are kept. | [requirements](components/retention/requirements.md) · [technical](components/retention/technical.md) |

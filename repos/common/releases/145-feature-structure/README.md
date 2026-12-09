@@ -7,9 +7,9 @@ On top of COMMON 144. Built one issue at a time; each section below is added whe
 | #395 | attachments | done (offline checks) |
 | #396 | communications | done (offline checks) |
 | #397 | feedback | done (offline checks) |
-| #394 | applications | next |
+| #394 | applications | waiting for a decision (see QUESTIONS) |
 | #398 | integrations | todo |
-| #399 | my-work | todo |
+| #399 | my-work | done (offline checks) |
 | #400 | platform | todo |
 | #401 | reference-data | todo |
 | #402 | security | todo |
@@ -36,3 +36,8 @@ Rules: page numbers, names, aliases, package and table names stay; one privilege
 - Pages 171, 172 (from usage-feedback) and 173 (from give-feedback) are one feature folder `features/feedback`; docs merged into `docs/components/feedback/`.
 - Privileges: the surviving set is `USAGE_FEEDBACK` (administrators, shown as "Feedback"); page 173 moved to it and `GIVE_FEEDBACK` is retired (script `42-feature-structure/03`). Page 173 is open to every signed-in user and nothing checked the retired privileges. `give_every_role_privileges` no longer lists them. The menu entry `GIVE_FEEDBACK` is a menu entry and stays.
 - Tests: `r85_shared_test.sql` (page 173 on `USAGE_FEEDBACK`, three screens with two privileges) and `r145_feature_structure_test.sql`.
+
+## #399 my-work
+
+- Home (page 1) and My Tasks (pages 40, 43, 143, 144) are one feature folder `features/my-work`; docs merged into `docs/components/my-work/`.
+- Privileges: the surviving set is `MY_TASKS` (shown as "My Work"): VIEW and MANAGE for every role as before; new `MY_TASKS.CREATE` = "see the COMMON Home" for the roles that held `COMMON_HOME.VIEW`. Page 1 moved to `MY_TASKS`; `COMMON_HOME` is retired (script `42-feature-structure/04`). The post-login redirect (`USER_HOME` app process) now asks for `MY_TASKS.CREATE`.

@@ -15,7 +15,7 @@ Approval chains are data (AME style), not code.
 applications, data-security, lookups, roles-privileges, workflow-setup
 
 ## Used by (COMMON components)
-applications, information-requests, my-tasks, workflow-setup
+applications, information-requests, my-work, workflow-setup
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema).

@@ -242,7 +242,7 @@ page 1 (
             plsqlCode:
                 ```plsql
                 -- release 103: the page is open to every signed-in user (the logo, the Home breadcrumb and the shared
-                -- login page lead here), but only a user with the Common Home privilege (page access, COMMON_HOME) sees
+                -- login page lead here), but only a user with the privilege My Work - Create (MY_TASKS.CREATE, release 145; before it COMMON_HOME) sees
                 -- it; anyone else goes to the own Home - the user's application (USER_HOME), else My Tasks
                 declare
                     l_home varchar2(4000) := :G_USER_HOME_URL;

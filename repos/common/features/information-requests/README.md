@@ -15,7 +15,7 @@ One RFI process, with e-mail and an answer page, for every application.
 applications, approval-setup, data-security, lookups, communications, roles-privileges, workflow-setup
 
 ## Used by (COMMON components)
-lookups, my-tasks, communications, roles-privileges, workflow-setup
+lookups, my-work, communications, roles-privileges, workflow-setup
 
 ## Installation requirements
 COMMON (application 135) is installed in schema XXFUSION in the install order of `db/manifest.json` (prerequisites check 00a first; 00b stops an install in the wrong schema). The RFI process switched on for the application (Workflow Setup > Process Catalogue); e-mail for outside people.
