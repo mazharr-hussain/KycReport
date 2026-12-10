@@ -21,3 +21,7 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 
 - The tiles that wait for the user's action turn red above 0: My Requests Awaiting Information, Requests Awaiting My Approval, Information requested from me (#347).
 - My Tasks is removed from the side menu; Home shows My Pending Tasks (#352).
+
+## KYC 122 - About shows the user's access (I-413)
+- The About page shows, below the application text: **Your Details** (user, name, type, account state), **Your Roles** (role, application, from / to, state), **Your Privileges** (feature, privilege, through which role) and **Your Data Access** (data, access level, value, through which role).
+- The user sees only their own access. Rows come from COMMON's access views; setup rows of another application stay hidden by COMMON's scope rule.
