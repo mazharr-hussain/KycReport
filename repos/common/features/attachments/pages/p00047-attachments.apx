@@ -527,14 +527,14 @@ page 47 (
         }
     )
     dynamicAction add-closed (
-        name: Add Documents - refresh the list
+        name: Add Documents and Replace - refresh the list
         execution {
             sequence: 10
         }
         when {
             event: apexafterclosedialog
-            selectionType: button
-            button: @add
+            selectionType: region
+            region: @documents
         }
 
         action add-closed-refresh (
