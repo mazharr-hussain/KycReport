@@ -32,6 +32,13 @@ begin
     select count(*) into l_n from user_objects where status <> 'VALID';
     check_(l_n = 0, 'no invalid object (' || l_n || ')');
 
+    ---------------------------------------------------------------- COMMON 148 (#415): the features belong to COMMON
+    select count(*) into l_n from xxfnd_features f join xxfnd_applications a on a.application_id = f.application_id
+     where a.application_code <> 'COMMON'
+       and f.feature_code in ('ATTACHMENTS', 'NOTIFICATIONS', 'USAGE_FEEDBACK', 'MY_TASKS', 'PLATFORM_ACTIVITY', 'LOOKUPS',
+                              'USERS_ACCESS', 'APPLICATIONS', 'WORKFLOW_SETUP');
+    check_(l_n = 0, 'the features of the restructure belong to COMMON (' || l_n || ' owned by another application)');
+
     ---------------------------------------------------------------- #395 attachments
     gone_('DOCUMENTS');
     pages_('ATTACHMENTS', '47,48,49,130,131,132,133,134,135,136,137');
