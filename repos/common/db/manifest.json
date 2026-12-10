@@ -1162,6 +1162,7 @@
   "source_index": 118,
   "units": [
    "common/db/scripts/42-feature-structure/00-features-belong-to-common.sql",
+   "common/db/scripts/42-feature-structure/00a-stale-page-registrations.sql",
    "common/db/scripts/42-feature-structure/01-documents-into-attachments.sql",
    "common/db/scripts/42-feature-structure/02-communications-notifications.sql",
    "common/db/scripts/42-feature-structure/03-feedback.sql",
