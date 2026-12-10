@@ -52,3 +52,7 @@ The Fusion Objects engine (BICC / REST metadata harvester, replicas, drift) was 
 
 - No change to Integrations itself (pages 120 - 125, one privilege set `INTEGRATIONS`, its tables and package stay). The other features were regrouped (ten features); the README now names them: Applications, Attachments, Platform (audit log), Reference Data (lookups), Security (roles and privileges) and Workflow (change approvals).
 
+
+## Change - Integration Purpose buttons (COMMON 149)
+
+- The Integration Purpose form follows the master-data button rule (Workflow requirements, COMMON 149): Save as Draft / Submit / Resubmit / Save by status; Delete only for draft or rejected purposes.

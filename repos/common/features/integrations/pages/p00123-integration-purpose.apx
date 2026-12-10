@@ -470,9 +470,41 @@ page 123 (
         }
     )
 
-    button create (
-        buttonName: CREATE
-        label: Create
+    -- release 149 (I-415): the buttons follow the record's status (XXFND_APPROVAL_PKG.ACTION_ALLOWED, one rule for every
+    -- master-data form): new / draft = Save as Draft + Submit; rejected = Save as Draft + Resubmit; approved = Save;
+    -- pending approval = none. Delete: draft or rejected only.
+    button save-draft (
+        buttonName: SAVE_DRAFT
+        label: Save as Draft
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: NEXT
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: expression
+            language: plsql
+            plsqlExpression:
+                ```plsql
+                xxfnd_approval_pkg.action_allowed(:P123_APPROVAL_STATUS, 'SAVE_DRAFT') = 'Y'
+                ```
+        }
+        security {
+            authorizationScheme: @page-create
+        }
+    )
+
+    button submit (
+        buttonName: SUBMIT
+        label: Submit
         layout {
             sequence: 40
             region: @buttons
@@ -488,8 +520,42 @@ page 123 (
             warnOnUnsavedChanges: doNotCheck
         }
         serverSideCondition {
-            type: itemIsNull
-            item: P123_SAVED
+            type: expression
+            language: plsql
+            plsqlExpression:
+                ```plsql
+                xxfnd_approval_pkg.action_allowed(:P123_APPROVAL_STATUS, 'SUBMIT') = 'Y'
+                ```
+        }
+        security {
+            authorizationScheme: @page-create
+        }
+    )
+
+    button resubmit (
+        buttonName: RESUBMIT
+        label: Resubmit
+        layout {
+            sequence: 40
+            region: @buttons
+            slot: CREATE
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: expression
+            language: plsql
+            plsqlExpression:
+                ```plsql
+                xxfnd_approval_pkg.action_allowed(:P123_APPROVAL_STATUS, 'RESUBMIT') = 'Y'
+                ```
         }
         security {
             authorizationScheme: @page-create
@@ -498,7 +564,7 @@ page 123 (
 
     button save (
         buttonName: SAVE
-        label: Apply Changes
+        label: Save
         layout {
             sequence: 30
             region: @buttons
@@ -514,8 +580,12 @@ page 123 (
             warnOnUnsavedChanges: doNotCheck
         }
         serverSideCondition {
-            type: itemIsNotNull
-            item: P123_SAVED
+            type: expression
+            language: plsql
+            plsqlExpression:
+                ```plsql
+                xxfnd_approval_pkg.action_allowed(:P123_APPROVAL_STATUS, 'SAVE') = 'Y'
+                ```
         }
         security {
             authorizationScheme: @page-manage
@@ -545,8 +615,12 @@ page 123 (
             style: danger
         }
         serverSideCondition {
-            type: itemIsNotNull
-            item: P123_SAVED
+            type: expression
+            language: plsql
+            plsqlExpression:
+                ```plsql
+                :P123_SAVED is not null and xxfnd_approval_pkg.action_allowed(:P123_APPROVAL_STATUS, 'DELETE') = 'Y'
+                ```
         }
         security {
             authorizationScheme: @page-manage
@@ -592,6 +666,8 @@ page 123 (
             plsqlCode:
                 ```plsql
                 -- release 86: saved by the integration package (no DML in the page); the maker-checker trigger applies
+                -- release 149: the action must be allowed for the status (the same rule that shows the buttons)
+                xxfnd_approval_pkg.assert_action(:P123_APPROVAL_STATUS, :REQUEST);
                 xxfnd_integration_pkg.save_purpose(
                     p_purpose_code          => :P123_PURPOSE_CODE,
                     p_purpose_name          => :P123_PURPOSE_NAME,
@@ -600,11 +676,40 @@ page 123 (
                     p_server_code           => :P123_SERVER_CODE,
                     p_rest_source_static_id => :P123_REST_SOURCE_STATIC_ID,
                     p_catalog_service_id    => :P123_CATALOG_SERVICE_ID,
-                    p_new                   => case when :REQUEST = 'CREATE' then 'Y' else 'N' end);
+                    p_new                   => case when :P123_SAVED is null then 'Y' else 'N' end);
                 ```
         }
         execution {
             sequence: 10
+            point: processing
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: SAVE_DRAFT,SUBMIT,RESUBMIT,SAVE
+        }
+        security {
+            authorizationScheme: @page-submit
+        }
+    )
+
+    process set-status (
+        name: Set the status
+        type: executeCode
+        source {
+            language: plsql
+            plsqlCode:
+                ```plsql
+                -- release 149 (I-415): Save as Draft keeps the row a draft; Submit / Resubmit / Save of an approved row
+                -- submit it: approval on = pending approval and the CONFIG_CHANGE workflow, approval off = approved at once
+                if :REQUEST = 'SAVE_DRAFT' then
+                    xxfnd_approval_pkg.save_draft('XXFND_INTEGRATION_PURPOSES', upper(:P123_PURPOSE_CODE));
+                else
+                    xxfnd_approval_pkg.submit_change('XXFND_INTEGRATION_PURPOSES', upper(:P123_PURPOSE_CODE));
+                end if;
+                ```
+        }
+        execution {
+            sequence: 12
             point: processing
         }
         successMessage {
@@ -612,7 +717,7 @@ page 123 (
         }
         serverSideCondition {
             type: requestIsContainedInValue
-            value: CREATE,SAVE
+            value: SAVE_DRAFT,SUBMIT,RESUBMIT,SAVE
         }
         security {
             authorizationScheme: @page-submit
@@ -626,6 +731,7 @@ page 123 (
             language: plsql
             plsqlCode:
                 ```plsql
+                xxfnd_approval_pkg.assert_action(:P123_APPROVAL_STATUS, 'DELETE');   -- release 149: draft or rejected only
                 xxfnd_integration_pkg.delete_purpose(:P123_PURPOSE_CODE);
                 ```
         }
@@ -654,74 +760,7 @@ page 123 (
         }
         serverSideCondition {
             type: requestIsContainedInValue
-            value: CREATE,SAVE,DELETE
-        }
-    )
-
-    button submit-approval (
-        buttonName: SUBMIT_APPROVAL
-        label: Submit for Approval
-        layout {
-            sequence: 35
-            region: @buttons
-            slot: NEXT
-        }
-        appearance {
-            buttonTemplate: @/text
-            templateOptions: #DEFAULT#
-        }
-        behavior {
-            action: submitPage
-            warnOnUnsavedChanges: doNotCheck
-        }
-        serverSideCondition {
-            type: expression
-            language: plsql
-            plsqlExpression:
-                ```plsql
-                :P123_APPROVAL_STATUS in ('DRAFT','REJECTED')
-                ```
-        }
-        security {
-            authorizationScheme: @page-manage
-        }
-    )
-
-    process submit-for-approval (
-        name: Submit for approval
-        type: executeCode
-        source {
-            language: plsql
-            plsqlCode:
-                ```plsql
-                xxfnd_approval_pkg.request('XXFND_INTEGRATION_PURPOSES', :P123_PURPOSE_CODE);
-                ```
-        }
-        execution {
-            sequence: 20
-            point: processing
-        }
-        successMessage {
-            successMessage: Submitted for approval.
-        }
-        serverSideCondition {
-            whenButtonPressed: @submit-approval
-        }
-        security {
-            authorizationScheme: @page-submit
-        }
-    )
-
-    process close-dialog-submitted (
-        name: Close Dialog after submit
-        type: closeDialog
-        execution {
-            sequence: 95
-            point: processing
-        }
-        serverSideCondition {
-            type: requestIsContainedInValue
-            value: SUBMIT_APPROVAL
+            value: SAVE_DRAFT,SUBMIT,RESUBMIT,SAVE,DELETE
         }
     )
 
