@@ -470,9 +470,6 @@ page 123 (
         }
     )
 
-    -- release 149 (I-415): the buttons follow the record's status (XXFND_APPROVAL_PKG.ACTION_ALLOWED, one rule for every
-    -- master-data form): new / draft = Save as Draft + Submit; rejected = Save as Draft + Resubmit; approved = Save;
-    -- pending approval = none. Delete: draft or rejected only.
     button save-draft (
         buttonName: SAVE_DRAFT
         label: Save as Draft
