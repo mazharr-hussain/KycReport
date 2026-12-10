@@ -87,6 +87,7 @@ One register of every application: COMMON knows each application, its APEX ID an
     - `db/scripts/33-data-model/06-dbms_output-put_line.sql`
     - `db/scripts/33-data-model/08-xxfnd_util_pkg-set_install_mode.sql`
     - `db/scripts/35-security-model-migration/01-xxfnd_data_objects-data_object_code.sql`
+    - `db/scripts/42-feature-structure/00-features-belong-to-common.sql`
     - `db/scripts/42-feature-structure/05-platform.sql`
     - `db/scripts/42-feature-structure/06-reference-data.sql`
     - `db/scripts/42-feature-structure/07-security.sql`

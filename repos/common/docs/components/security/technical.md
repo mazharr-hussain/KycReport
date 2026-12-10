@@ -87,6 +87,7 @@ One set of users, roles and privileges for every application, and one place for 
     - `db/scripts/41c-fusion-objects-removal/01-remove-fusion-objects.sql`
     - `db/scripts/41d-approval-groups/01-register-process-pages.sql`
     - `db/scripts/41g-data-tools/01-register-data-tools-feature.sql`
+    - `db/scripts/42-feature-structure/00-features-belong-to-common.sql`
     - `db/scripts/42-feature-structure/01-documents-into-attachments.sql`
     - `db/scripts/42-feature-structure/02-communications-notifications.sql`
     - `db/scripts/42-feature-structure/03-feedback.sql`
