@@ -112,6 +112,10 @@ expect "test-reuse-scans-passed: SERT not repeated" grep -q 'not run again' "$W/
 expect "test-reuse-scans-passed: nothing changed - fixtures only" grep -qx 'NONE' "$W/logs-test-reuse-scans-passed/db-tests"
 expect "test-full: every test file ran, none dropped" \
   test "$(grep -c . "$W/logs-test-full/tests-expected")" -gt 10 -a "$(grep -c . "$W/logs-test-full/tests-ran")" = "$(grep -c . "$W/logs-test-full/tests-expected")"
+# I-423: after a COMMON PR the tests of KYC (installed on the same database) run in job 7, its pages in job 8
+APP_DIR=repos/kyc DB_TESTS=ALL scenario kyc-tests-after-common 0 - "7.6a-kyc-installed 7.6-kyc-db-tests" -- kyc-test
+STUB_KYC=0 APP_DIR=repos/kyc scenario kyc-not-installed-skipped 0 - "7.6a-kyc-installed" -- kyc-test
+expect "kyc-not-installed-skipped: no KYC test ran" [ ! -f "$W/logs-kyc-not-installed-skipped/7.6-kyc-db-tests.log" ]
 DEPLOY=reuse STUB_PASSED=1 RECORD=$full_rec scenario ui-reuse-passed 0 - "8.3-browser-tests" -- ui
 RECORD=$full_rec scenario finalize 0 - "9.0a-version-guard 9.1-export" -- finalize "$W/out"
 DEPLOY=retest RECORD="${full_rec/$FINGERPRINT/oldversion}

@@ -284,6 +284,17 @@ jobs:
           path: ${{ steps.scope.outputs.app_dir }}/db/deploy
           retention-days: 3
           if-no-files-found: error
+      - name: 1.4a KYC built too (a COMMON PR also tests KYC after COMMON, I-423)
+        if: steps.scope.outputs.app == 'COMMON' && steps.scope.outputs.common == 'true'
+        run: bash repos/kyc/build.sh > /dev/null
+      - name: KYC's application (job 8 opens its pages after a COMMON PR, I-423)
+        if: steps.scope.outputs.app == 'COMMON' && steps.scope.outputs.common == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kyc-dist
+          path: repos/kyc/dist/app
+          retention-days: 3
+          if-no-files-found: error
       - name: 1.9 Generated technical docs up to date (the build is 1.4; both applications - step 9.2a adds the differences to the PR)
         if: steps.scope.outputs.common == 'true' || steps.scope.outputs.kyc == 'true'
         env:
@@ -621,6 +632,11 @@ jobs:
           wallet-secret: ${{ secrets.VAL_WALLET_SECRET_OCID || vars.VAL_WALLET_SECRET_OCID }}
       - name: 7.0-7.5 DB tests, APEX-SERT, DBSAT
         run: bash repos/common/deployment/db/run.sh test
+      - name: 7.6 KYC database tests (a COMMON PR also tests KYC on the same database, I-423)
+        if: ${{ !cancelled() && needs.offline.outputs.app == 'COMMON' }}
+        env:
+          APP_DIR: repos/kyc
+        run: bash repos/common/deployment/db/run.sh kyc-test
       - name: Test and security reports (7.4-7.5)
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -667,6 +683,12 @@ jobs:
         with:
           name: common-dist
           path: ${{ env.APP_DIR }}/dist/app
+      - name: KYC's application (its pages are opened after a COMMON PR, I-423)
+        if: needs.offline.outputs.app == 'COMMON'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: kyc-dist
+          path: repos/kyc/dist/app
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
@@ -700,6 +722,13 @@ jobs:
           # video and trace only in the full run and only when asked for
           UI_RECORD: ${{ github.event_name == 'workflow_dispatch' && inputs.record_video && '1' || '0' }}
         run: bash repos/common/deployment/db/run.sh ui
+      - name: 8.5 KYC pages as KYC's test users (a COMMON PR also tests KYC on the same database, I-423)
+        if: ${{ !cancelled() && steps.app.outcome == 'success' && needs.offline.outputs.app == 'COMMON' }}
+        env:
+          APP_DIR: repos/kyc
+          REPORT_DIR: /tmp/pipeline-reports/kyc   # not over the recordings of COMMON's pages
+          UI_RECORD: ${{ github.event_name == 'workflow_dispatch' && inputs.record_video && '1' || '0' }}
+        run: bash repos/common/deployment/db/run.sh kyc-ui
       - name: 8.4 OWASP ZAP baseline scan (passive; report only)
         # the full run only (K); also after a failed browser test: every finding in one run (A)
         if: "!cancelled() && steps.app.outcome == 'success' && env.FULL_VALIDATION == 'true'"
