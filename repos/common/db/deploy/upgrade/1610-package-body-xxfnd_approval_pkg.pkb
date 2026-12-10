@@ -219,7 +219,7 @@ create or replace package body xxfnd_approval_pkg as
         l_reg xxfnd_config_tables%rowtype := registered_any(p_table_name);
     begin
         if not approval_off(l_reg.table_name) then
-            request(l_reg.table_name, p_key);
+            request(p_table_name, p_key);   -- the unit (e.g. the question) or the table, as REQUEST finds it in the registry
         else
             set_unit_status(l_reg, p_key, 'APPROVED',
                             apex_t_varchar2('DRAFT', 'REJECTED', 'PENDING_APPROVAL'));
