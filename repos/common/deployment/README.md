@@ -215,6 +215,7 @@ a one-line change per workflow, made on purpose and tested by a run.
 | `db/dependencies.sql`, `db/compare_dependencies.py` | dependency check (5.4) |
 | `db/sert-eval.sql` | APEX-SERT evaluation (7.4). APEX-SERT ships rule sets for 24.1, 24.2 and 25.1; for a newer APEX (26.1) it carries the newest rule set forward with SERT's own `RULES_PKG.UPGRADE_RULES` (a notice says so; when that is not possible the step is a notice, not a failure) |
 | `lib/sql.sh` | SQLcl login to the validation ADB: wallet; connect line on stdin (never on the command line or in a file) |
+| `db/run.sh kyc-test`, `kyc-ui` | I-423: after a COMMON PR, job 7 (7.6) runs KYC's database tests and job 8 (8.5) opens KYC's pages as KYC's test users, on the same database (KYC is what the database holds from its last run - skipped with a notice when it is not installed; job 1 builds KYC too and passes its pages as the artifact `kyc-dist`) |
 | `release/cleanup_releases.sh` | Maintenance task `cleanup-releases` (#414): deletes old draft / published GitHub Releases; dry run by default, the newest N of each application kept |
 | `release/carry.sh`, `checks/source_map.py` | 9.2a: the PR carries its generated files; SOURCE-MAP in step |
 | `release/merge.sh`, `release/publish.sh` | 9.2 merge of the green PR (auto-merge); `publish.sh` is not called since I-091 (the release stays a draft) |

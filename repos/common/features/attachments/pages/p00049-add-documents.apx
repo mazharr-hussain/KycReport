@@ -62,12 +62,10 @@ page 49 (
             htmlDomId: no-category
         }
         serverSideCondition {
-            type: expression
-            language: plsql
-            plsqlExpression:
-                ```plsql
-                -- release 149 (#423): no category for the page - say so (the Add button is hidden)
-                not exists (select 1 from table(xxfnd_attach_pkg.categories_for(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE))))
+            type: noRowsReturned
+            sqlQuery:
+                ```sql
+                select 1 from table(xxfnd_attach_pkg.categories_for(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE)))
                 ```
         }
     )
@@ -305,11 +303,10 @@ page 49 (
             action: submitPage
         }
         serverSideCondition {
-            type: expression
-            language: plsql
-            plsqlExpression:
-                ```plsql
-                exists (select 1 from table(xxfnd_attach_pkg.categories_for(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE))))
+            type: rowsReturned
+            sqlQuery:
+                ```sql
+                select 1 from table(xxfnd_attach_pkg.categories_for(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE)))
                 ```
         }
     )

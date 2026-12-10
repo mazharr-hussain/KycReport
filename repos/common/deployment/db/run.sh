@@ -756,6 +756,16 @@ apply_code() {   # 4.Q2 the changed code objects alone, in install order, in one
 test_passwords() {  # 8.2 (H1): this run's random password for every test user
   S ADMIN "$HERE/test-passwords.sql" check workspace="$WORKSPACE" users="$(test_user_names)" pw="$UI_PW"
 }
+kyc_installed() {   # I-423: KYC is tested after a COMMON PR only when the database holds it (registered in COMMON); else a notice
+  local out schema
+  schema=$(sed -n 's/^APP_SCHEMA=\([A-Za-z0-9_]*\).*/\1/p' "$ROOT/repos/common/deployment/app.env")
+  rm -f "$LOG_DIR/kyc-absent"
+  out=$(ci_exec ADMIN "set heading off feedback off pagesize 0" \
+    "select 'KYC-REG ' || count(*) from $schema.xxfnd_applications where application_code = '$APP_CODE';") || { echo "$out"; return 1; }
+  if grep -q '^KYC-REG [1-9]' <<< "$out"; then echo "KYC is installed on this database: it is tested"; return 0; fi
+  echo "info: KYC is not installed on this database - its tests are skipped (a KYC pull request installs it; the pipeline does not install KYC for a COMMON PR yet)"
+  : > "$LOG_DIR/kyc-absent"
+}
 ui_smoke() {    # 8.3 every page (on a pull request: its pages, PAGES from job 1) as each test user (Playwright: video, screenshots, trace)
   UI_PASSWORD=$UI_PW python3 "$HERE/../ui/smoke_ui.py" --base "${APP_URL:?APP_URL is not set}" --app-id "$APP_ID" \
     --app-path "$APP_PATH" --pages "$THIS/dist/app/pages" --users "$UI_USERS" --skip "$UI_SKIP_PAGES" \
@@ -869,13 +879,14 @@ ci_password() { S ADMIN "$HERE/ci-password.sql" check ci_user="$CI_USER" ci_pw="
 # N.0 of each database job: the pipeline user's new password (job 8 signs in as ADMIN only)
 # (job 9 calls run.sh twice: finalize 9.0, then docs 9.3 - its documentation steps are 9.3a and 9.3b)
 case ${1:-} in setup) n=3.0 ;; quick) n=4.0 ;; fresh) n=5.0 ;; upgrade) n=6.0 ;; test) n=7.0 ;; finalize) n=9.0 ;; docs) n=9.3 ;; *) n=0.0 ;; esac
-if [ "${1:-}" != ui ]; then step "$n-ci-password" ci_password; fi
-if [ "${1:-}" = ui ]; then   # H1: the test users' password of this run (random, masked, never in git or a file)
+# kyc-test / kyc-ui (I-423): run in the same job as test / ui, after them - the password of the job is not changed again
+if [ "${1:-}" != ui ] && [ "${1:-}" != kyc-test ] && [ "${1:-}" != kyc-ui ]; then step "$n-ci-password" ci_password; fi
+if [ "${1:-}" = ui ] || [ "${1:-}" = kyc-ui ]; then   # H1: the test users' password of this run (random, masked, never in git or a file)
   UI_PW="Ui$(openssl rand -hex 10)Z9"
   echo "::add-mask::$UI_PW"
   export UI_PW
 fi
-case ${1:?usage: run.sh setup|quick|fresh|upgrade <base-ref>|test|ui|finalize <dir>|docs <dir>} in
+case ${1:?usage: run.sh setup|quick|fresh|upgrade <base-ref>|test|ui|kyc-test|kyc-ui|finalize <dir>|docs <dir>} in
   setup)
     step 3.1-start-db start_db
     step 3.2-bootstrap bootstrap
@@ -1013,6 +1024,23 @@ case ${1:?usage: run.sh setup|quick|fresh|upgrade <base-ref>|test|ui|finalize <d
     step 8.3-browser-tests ui_smoke
     step 8.3a-page-errors page_errors
     if [ ! -s "$LOG_DIR/failed" ]; then record_passed ui ADMIN > /dev/null || true; fi
+    finish ;;
+  kyc-test)   # job 7 after test (I-423), COMMON PR only: the database tests of KYC, installed on the same database (APP_DIR=repos/kyc)
+    # KYC is whatever the database holds from its last run; no version guard, no record - a COMMON change must not break it
+    export KEEP_GOING=1
+    step 7.6a-kyc-installed kyc_installed
+    if [ -f "$LOG_DIR/kyc-absent" ]; then finish; exit 0; fi
+    DB_TESTS=ALL; export DB_TESTS
+    step 7.6-kyc-db-tests db_tests
+    finish ;;
+  kyc-ui)     # job 8 after ui (I-423), COMMON PR only: the pages of KYC as KYC's test users (APP_DIR=repos/kyc)
+    export KEEP_GOING=1
+    PAGES=ALL; export PAGES   # every page of KYC, not the COMMON pages of this pull request
+    step 8.5-kyc-installed kyc_installed
+    if [ -f "$LOG_DIR/kyc-absent" ]; then finish; exit 0; fi
+    step 8.5-kyc-test-users test_users
+    step 8.5a-kyc-test-passwords test_passwords
+    step 8.5b-kyc-browser-tests ui_smoke
     finish ;;
   finalize)
     step 9.0a-version-guard guard version CI

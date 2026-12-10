@@ -27,6 +27,7 @@ case $(basename "$file") in
     case $body in *"'UPGRADED-OF '"*) printf '%s\n' "$rec" | awk '$1 == "PASSED" && $2 == "upgraded" {print "UPGRADED-OF", $3 "          "}' ;; esac
     case $body in *"'LOADED-OF '"*) printf '%s\n' "$rec" | awk '$1 == "PASSED" && $2 == "loaded" {print "LOADED-OF", $3 "          "}' ;; esac
     case $body in *"'INSTALL-OF '"*) printf '%s\n' "$rec" | awk '$1 == "PASSED" && $2 == "install" {print "INSTALL-OF", $3 "          "}' ;; esac
+    case $body in *"'KYC-REG '"*) echo "KYC-REG ${STUB_KYC:-1}   " ;; esac   # KYC installed on the database (I-423)
     case $body in *"'SNAP '"*) printf 'SNAP T\tXXFND_A\t3      \nSNAP R\tXXFND_A\t1\t99      \n' ;; esac   # 6.4 kept (I-076)
     case $body in *"'NV '"*) echo 'NV K XXFND_A XXFND_A_CK1 C ENABLED NOT VALIDATED          ' ;; esac
     case $body in *"'FRESH-OF '"*) printf '%s\n' "$rec" | awk '$1 == "PASSED" && $2 == "fresh" {print "FRESH-OF", $3 "          "}'
