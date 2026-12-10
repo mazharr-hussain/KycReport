@@ -163,10 +163,19 @@ page 100 (
             plsqlCode:
                 ```plsql
                 -- release 111: the menu group the user sees (XXFND_NAV_MENU_V), else every module
-                select max(entry_code), nvl(max(label), 'Modules')
-                  into :P100_GROUP, :P100_GROUP_NAME
-                  from xxfnd_nav_menu_v
-                 where entry_code = :P100_GROUP and target_type = 'FOLDER';
+                declare
+                    l_asked varchar2(255) := :P100_GROUP;
+                begin
+                    select max(entry_code), nvl(max(label), 'Modules')
+                      into :P100_GROUP, :P100_GROUP_NAME
+                      from xxfnd_nav_menu_v
+                     where entry_code = :P100_GROUP and target_type = 'FOLDER';
+                    -- release 149 (#426): a module card that finds no folder said nothing and showed the list again
+                    if l_asked is not null and :P100_GROUP is null then
+                        apex_error.add_error(p_message          => 'No screen of this module is available to you yet. Ask an administrator.',
+                                             p_display_location => apex_error.c_inline_in_notification);
+                    end if;
+                end;
                 ```
         }
         execution {

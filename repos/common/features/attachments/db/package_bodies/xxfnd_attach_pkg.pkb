@@ -901,6 +901,26 @@ create or replace package body xxfnd_attach_pkg as
         return;
     end categories_for;
 
+    function date_categories(p_kind in varchar2) return varchar2 is
+        l_list varchar2(4000);
+    begin
+        xxfnd_vpd_pkg.begin_trusted;
+        begin
+            select listagg(c.category_code, ',') within group (order by c.category_code)
+              into l_list
+              from xxfnd_document_categories_vl c
+             where c.enabled_flag = 'Y'
+               and ((upper(p_kind) = 'EXPIRY' and c.has_expiry_flag = 'Y')
+                 or (upper(p_kind) = 'AGE' and c.max_age_days is not null));
+        exception
+            when others then
+                xxfnd_vpd_pkg.end_trusted;
+                raise;
+        end;
+        xxfnd_vpd_pkg.end_trusted;
+        return l_list;
+    end date_categories;
+
     ----------------------------------------------------------------------------
     -- helpers
     ----------------------------------------------------------------------------

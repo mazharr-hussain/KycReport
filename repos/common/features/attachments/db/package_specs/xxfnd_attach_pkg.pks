@@ -70,6 +70,11 @@ create or replace package xxfnd_attach_pkg authid definer as
     function categories_for(p_app_alias in varchar2, p_page_id in number, p_user_name in varchar2 default null)
         return xxfnd_category_tab pipelined;
 
+    -- release 149 (#422): the category codes (comma separated) that need a date in Add Documents. P_KIND EXPIRY: the
+    -- categories that expire (HAS_EXPIRY_FLAG = Y: Expiry Date and Issue Date); AGE: the categories with a maximum age
+    -- (MAX_AGE_DAYS: Issue Date). Codes only, no setup row is shown.
+    function date_categories(p_kind in varchar2) return varchar2;
+
     -- Upload a file from APEX_APPLICATION_TEMP_FILES (File Browse item value).
     -- Returns ATTACHED_DOCUMENT_ID.
     function add_file(p_entity_name    in varchar2,

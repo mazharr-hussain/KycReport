@@ -91,6 +91,21 @@ begin
         ok('without access only COMMON''s shared categories are offered (' || l_seen || ' of ' || l_shared || ')', l_seen = l_shared);
     end;
 
+
+    -- #422: the dates of Add Documents follow the category (expiry / maximum age)
+    declare
+        l_exp varchar2(4000); l_age varchar2(4000); l_n number; l_m number;
+    begin
+        l_exp := xxfnd_attach_pkg.date_categories('EXPIRY');
+        l_age := xxfnd_attach_pkg.date_categories('AGE');
+        select count(*) into l_n from xxfnd_document_categories where enabled_flag = 'Y' and has_expiry_flag = 'Y';
+        select count(*) into l_m from xxfnd_document_categories where enabled_flag = 'Y' and max_age_days is not null;
+        ok('the categories that expire are listed (' || l_n || ')',
+           (l_n = 0 and l_exp is null) or (l_exp is not null and regexp_count(l_exp, ',') + 1 = l_n));
+        ok('the categories with a maximum age are listed (' || l_m || ')',
+           (l_m = 0 and l_age is null) or (l_age is not null and regexp_count(l_age, ',') + 1 = l_m));
+    end;
+
     dbms_output.put_line(l_pass || ' passed, ' || l_fail || ' failed');
     rollback;
     if l_fail > 0 then raise_application_error(-20999, l_fail || ' check(s) failed'); end if;

@@ -1,6 +1,6 @@
 # COMMON 149 - Master-data forms: one set of buttons, Submit
 
-Fixes #420 (I-415), #424 (I-418) and #423 (I-417). The KYC forms follow in KYC 122 (#419).
+Fixes #420 (I-415), #424 (I-418), #423 (I-417), #422 (I-416) and #426 (I-419). The KYC forms follow in KYC 122 (#419).
 
 ## #424 (I-418) - stale KYC page registrations stop the import
 New step `42-feature-structure/00a-stale-page-registrations.sql`, run before steps 01 - 09: page registrations of another
@@ -8,6 +8,16 @@ application (KYC pages 41, 44, 45, 105 - 113, 150 - 153, 180 - 182, 10020 - 1002
 removed. They are stale (these pages are not in the application) and kept the retired features alive, so steps 05 - 09 stopped
 with ORA-20196 "still used by the application's data" and ORA-20187 "Feature page COMMON / 41 is not registered". COMMON's own
 page rows are not touched; a re-run deletes nothing. Test r145 checks that none is left.
+
+## #422 (I-416) - Add Documents: dates only when the category needs them
+By default the dialog has only Category and Files. Issue Date shows for a category that expires or has a maximum age; Expiry
+Date for a category that expires. New `XXFND_ATTACH_PKG.DATE_CATEGORIES`; two hidden items hold the category codes and two
+dynamic actions on Category show or hide the dates.
+
+## #426 (I-419) - module cards that do not open
+Most likely the same cause as #424 (the restructure stopped partway, so the module folders were missing): check after importing
+`common-149`. Page 100 now says "No screen of this module is available to you yet. Ask an administrator." when a card finds no
+folder, instead of silently showing the list again.
 
 ## #423 (I-417) - Add Documents: empty Category list for an ordinary user
 Inside COMMON a user who is not an administrator reads the setup rows of an application only through a privilege of the page's

@@ -126,6 +126,44 @@ page 49 (
             sessionStateProtection: checksumRequiredSessionLevel
         }
     )
+    pageItem P49_EXPIRY_CODES (
+        type: hidden
+        layout {
+            sequence: 6
+            region: @doc
+            slot: regionBody
+        }
+        default {
+            type: sqlQuerySingleValue
+            sqlQuerySingleValue:
+                ```sql
+                -- release 149 (#422): the categories that expire (they show Expiry Date and Issue Date)
+                select xxfnd_attach_pkg.date_categories('EXPIRY') from dual
+                ```
+        }
+        security {
+            sessionStateProtection: unrestricted
+        }
+    )
+    pageItem P49_AGE_CODES (
+        type: hidden
+        layout {
+            sequence: 7
+            region: @doc
+            slot: regionBody
+        }
+        default {
+            type: sqlQuerySingleValue
+            sqlQuerySingleValue:
+                ```sql
+                -- release 149 (#422): the categories with a maximum age (they show Issue Date)
+                select xxfnd_attach_pkg.date_categories('AGE') from dual
+                ```
+        }
+        security {
+            sessionStateProtection: unrestricted
+        }
+    )
     pageItem P49_CATEGORY_CODE (
         type: selectList
         label {
@@ -343,4 +381,91 @@ page 49 (
             }
         )
     )
+
+    dynamicAction category-issue-date (
+        name: Issue Date only when the category needs it
+        execution {
+            sequence: 20
+        }
+        when {
+            event: change
+            selectionType: items
+            items: P49_CATEGORY_CODE
+        }
+        clientSideCondition {
+            type: jsExpression
+            javaScriptExpression: apex.items.P49_CATEGORY_CODE.value !== '' && ((apex.items.P49_EXPIRY_CODES.value || '') + ',' + (apex.items.P49_AGE_CODES.value || '')).split(',').indexOf(apex.items.P49_CATEGORY_CODE.value) > -1
+        }
+
+        action category-issue-date-show (
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P49_DOCUMENT_DATE
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: true
+                fireOnInit: true
+            }
+        )
+
+        action category-issue-date-hide (
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P49_DOCUMENT_DATE
+            }
+            execution {
+                sequence: 20
+                fireWhenEventResultIs: false
+                fireOnInit: true
+            }
+        )
+
+    )
+
+    dynamicAction category-expiry-date (
+        name: Expiry Date only when the category expires
+        execution {
+            sequence: 30
+        }
+        when {
+            event: change
+            selectionType: items
+            items: P49_CATEGORY_CODE
+        }
+        clientSideCondition {
+            type: jsExpression
+            javaScriptExpression: apex.items.P49_CATEGORY_CODE.value !== '' && (apex.items.P49_EXPIRY_CODES.value || '').split(',').indexOf(apex.items.P49_CATEGORY_CODE.value) > -1
+        }
+
+        action category-expiry-date-show (
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P49_EXPIRY_DATE
+            }
+            execution {
+                sequence: 10
+                fireWhenEventResultIs: true
+                fireOnInit: true
+            }
+        )
+
+        action category-expiry-date-hide (
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P49_EXPIRY_DATE
+            }
+            execution {
+                sequence: 20
+                fireWhenEventResultIs: false
+                fireOnInit: true
+            }
+        )
+
+    )
+
 )
