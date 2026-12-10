@@ -47,3 +47,8 @@ application summary is `repos/common/docs/README.md`.
 
 - Page 49 Add Documents is a dialog any application opens over its own page: the user chooses a category and one or several files (optional issue and expiry dates), all are kept in one step (`XXFND_ATTACH_PKG.ADD_FILES`, all or none), the dialog closes and the calling page refreshes its documents. No page change.
 - The calling page's attachment registration decides who may add (same rule as page 47); category and file rules apply to every file.
+
+## Change - Replace as a dialog (COMMON 147, #412)
+
+- Page 48 (Document: replace with a new version) is a modal dialog like page 49: the calling page opens it, Save closes it and the calling page refreshes its documents (page 47 refreshes on any dialog it opened). An application can offer Replace inline. The calling page's attachment registration still decides who may replace.
+
