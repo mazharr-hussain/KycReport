@@ -5,24 +5,24 @@
   when the user asks. No jargon without a few words saying what it means.
 - Work **feature by feature** (screen by screen with its own db components). Do not fix or refactor anything outside
   the feature asked for; no long unrequested work. Mention other issues briefly instead of fixing them.
-- Before changing a feature, check `apex/ARCHITECTURE.md` for its dependencies in both directions
+- Before changing a feature, check `archive/apex/ARCHITECTURE.md` for its dependencies in both directions
   (what it uses and what uses it), and keep that file up to date when a feature changes.
-- Deliver each feature as a small deployable patch: `apex/patches/NN-<feature>/` + zip (db script, changed app
+- Deliver each feature as a small deployable patch: `archive/apex/patches/NN-<feature>/` + zip (db script, changed app
   files under `app/`, README with deploy steps), on top of the latest release.
 - Do not guess table or column names (ask for DDL); keep component IDs unless a fix needs a change.
 - UI: Universal Theme with the **Redwood Light** theme style only (users cannot switch styles); use its standard templates.
 - Rules: OOTB APEX first; access/admin changes from the application console; every page has 2+ privileges
   (View/Create/Manage) plus data security; reusable patterns; deploy in chunks.
 - Test only what the feature touches (its db test + browser test).
-- Layout: everything APEX lives under `apex/`, which is the SQLcl project root (`apex/.dbtools/`,
-  `apex/src/database/xxcus/...`, `apex/dist/`); the APEX app is `apex/src/database/xxcus/apex_apps/f134`; `apex/db` holds the idempotent install/upgrade scripts (source of truth for DB).
+- Layout: everything APEX lives under `archive/apex/`, which is the SQLcl project root (`archive/apex/.dbtools/`,
+  `archive/apex/src/database/xxcus/...`, `archive/apex/dist/`); the APEX app is `archive/apex/src/database/xxcus/apex_apps/f134`; `archive/apex/db` holds the idempotent install/upgrade scripts (source of truth for DB).
 - Database: one APEX workspace (XXCUS). XXCUS is the workspace's default (primary) schema and the parsing schema
   of the business apps (KYC = app 134); **XXFUSION** is the schema for Fusion web-service data and the COMMON
-  application (shared security, setup, workflow), source `apex/src/database/xxfusion/apex_apps/f135`.
+  application (shared security, setup, workflow), source `archive/apex/src/database/xxfusion/apex_apps/f135`.
 - **Golden rule: work only in `repos/` (from the user, release 106 onwards).** Every change from now on is made in
   the relevant folder of `repos/` only - `repos/common/` (COMMON, app 135) or `repos/kyc/` (KYC, app 134) - never in
-  `apex/`, which is frozen as history. Do not run `repos/tools/build_repos.py` again (it would overwrite `repos/` from
-  `apex/`). The uploadable version of each release (the importable APEXlang zip) is made by the pipeline (job 7.1,
+  `archive/apex/`, which is frozen as history. Do not run `repos/tools/build_repos.py` again (it would overwrite `repos/` from
+  `archive/apex/`). The uploadable version of each release (the importable APEXlang zip) is made by the pipeline (job 7.1,
   GitHub Release `<app>-<N>`); a release folder `repos/<app>/releases/<N>-*/` holds only its README (release notes) -
   no copies of scripts or app files. No database is started or run: changes are reviewed offline with the Oracle
   skills (Db and Apex skills). Live validation is done by the user's server
@@ -97,15 +97,15 @@
   next to it.
 - **COMMON first:** the KYC freeze (until COMMON was finished) ended with release 68 (approved plan: clean script,
   COMMON screens, data move, KYC uses COMMON). Shared setup screens live in COMMON only; KYC links to them
-  (XXFND_ADMIN_SCOPE_PKG.SETUP_PAGE_URL). Build one app with `python3 apex/tools/build.py --release N --app COMMON`.
+  (XXFND_ADMIN_SCOPE_PKG.SETUP_PAGE_URL). Build one app with `python3 archive/apex/tools/build.py --release N --app COMMON`.
 - **Golden rule: COMMON components are never duplicated (from the user).** No application copies a COMMON component
   (screen, package logic, LOV, authorization, workflow, task, setup). An issue in COMMON is not fixed in COMMON from an
-  application release and not worked around with a copy: it is listed for the COMMON team in `apex/COMMON-ISSUES.md`
+  application release and not worked around with a copy: it is listed for the COMMON team in `repos/common/docs/COMMON-ISSUES.md`
   with its details. Even if the user asks to duplicate a COMMON component in future, it must be reconfirmed with the
   user three times before anything is done.
 - **Golden rule: data in COMMON changes only through COMMON routines (from the user).** An application never changes
   COMMON data (XXFND_ tables) with a direct database command (INSERT, UPDATE, DELETE, MERGE); it calls the COMMON
-  routine for it. Where no routine exists, the gap is listed for the COMMON team in `apex/COMMON-ISSUES.md` - never
+  routine for it. Where no routine exists, the gap is listed for the COMMON team in `repos/common/docs/COMMON-ISSUES.md` - never
   worked around with direct SQL. Every COMMON routine that changes data has a parameter for the application (its code
   or ID) and changes only that application's rows (another application's rows are refused); applications are granted
   SELECT, EXECUTE and REFERENCES (for foreign keys to COMMON keys) on COMMON objects only, never INSERT, UPDATE or DELETE.

@@ -4,7 +4,7 @@ repos/common/deployment/checks/run.sh (also runnable locally).
 
 Errors (exit 1): a manifest script or unit that does not exist; a page not listed in SOURCE-MAP.json (the build would
 leave it out); a SQL comment line ending with ';' inside a plain SQL statement (SQL Developer ends the statement there);
-a change under the frozen apex/ folder (with --base).
+a change under the frozen archive/ folder (with --base; the one-time move of the old apex/ folder into archive/apex/ is allowed).
 Warnings: KYC code writing COMMON (XXFND_) tables directly; HTML built in PL/SQL; a release folder without "Fixes #n"
 in the PR body (with --body);
 APEX page security (no authorization scheme, unrestricted access, inline CSS/JS); PL/SQL risks (WHEN OTHERS THEN NULL,
@@ -185,9 +185,19 @@ def changes(base, body):
     pairs = [(l.split('\t')[-1], l[0]) for l in out.splitlines() if l]
     names = [n for n, _ in pairs]
     install_safety(pairs); releases(pairs)
-    frozen = [n for n in names if n.startswith('apex/')]
+    # the old apex/ folder is history, kept in archive/apex/ (COMMON 147): moving it there (renames apex/x -> archive/apex/x, or
+    # a delete and an add of the same file) is the one change allowed; any other change under apex/ or archive/ is an error
+    moved = set()
+    for l in out.splitlines():
+        p = l.split('\t')
+        if l[:1] == 'R' and len(p) == 3 and p[1].startswith('apex/') and p[2] == 'archive/' + p[1]:
+            moved.add(p[2])
+    deleted = {n for n, st in pairs if st == 'D' and n.startswith('apex/')}
+    added = {n for n, st in pairs if st == 'A' and n.startswith('archive/apex/')}
+    moved |= {'archive/' + n for n in deleted if 'archive/' + n in added}
+    frozen = [n for n in names if (n.startswith('apex/') and 'archive/' + n not in moved) or (n.startswith('archive/') and n not in moved)]
     if frozen:
-        errors.append(f'changes under the frozen apex/ folder: {", ".join(frozen[:5])}{" ..." if len(frozen) > 5 else ""}')
+        errors.append(f'changes under the frozen archive/ folder (the old apex/): {", ".join(frozen[:5])}{" ..." if len(frozen) > 5 else ""}')
     if body is not None and any(re.match(r'repos/[^/]+/releases/', n) for n in names) and not re.search(r'(?i)\b(fixes|closes|resolves) #\d+', body):
         warnings.append('a release folder changed but the PR body has no "Fixes #n"')
 
