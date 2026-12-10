@@ -113,20 +113,118 @@ create or replace package body xxfnd_approval_pkg as
         end if;
     end apply_update_rules;
 
+    -- release 149: the table's approval is off when it is registered with APPROVAL_FLAG = 'N', or when its application has
+    -- switched the CONFIG_CHANGE workflow off (Process Catalogue, COMMON 147: off = auto-approved)
+    function approval_off(p_table_name in varchar2) return boolean is
+        l_flag xxfnd_config_tables.approval_flag%type;
+        l_app  xxfnd_applications.application_code%type;
+    begin
+        select max(c.approval_flag), max(a.application_code) into l_flag, l_app
+          from xxfnd_config_tables c
+          join xxfnd_applications a on a.application_id = c.application_id
+         where c.table_name = upper(p_table_name);
+        if l_flag is null then
+            return false;   -- not registered: the rules are as before
+        end if;
+        return l_flag = 'N' or xxfnd_workflow_pkg.workflow_enabled('CONFIG_CHANGE', l_app) = 'N';
+    end approval_off;
+
     procedure apply_rules(p_inserting        in boolean,
                           p_old_status       in varchar2,
                           p_new_status       in out varchar2,
                           p_old_last_updated in varchar2,
                           p_approved_by      in out varchar2,
-                          p_approved_date    in out timestamp) is
+                          p_approved_date    in out timestamp,
+                          p_table_name       in varchar2 default null) is
         l_user varchar2(255) := xxfnd_util_pkg.current_user;
     begin
-        if p_inserting then
+        if p_table_name is not null and approval_off(p_table_name) then
+            -- release 149: approval is off for this table: nobody holds the row for approval. A draft stays a draft;
+            -- a submitted row is approved at once, by the user who submits it (a content edit keeps the status).
+            if p_new_status = 'APPROVED' and (p_inserting or nvl(p_old_status, '#') <> 'APPROVED') then
+                p_approved_by   := nvl(p_approved_by, l_user);
+                p_approved_date := nvl(p_approved_date, systimestamp);
+            elsif p_new_status <> 'APPROVED' then
+                p_approved_by   := null;
+                p_approved_date := null;
+            end if;
+        elsif p_inserting then
             apply_insert_rules(l_user, p_new_status, p_approved_by, p_approved_date);
         else
             apply_update_rules(l_user, p_old_status, p_new_status, p_old_last_updated, p_approved_by, p_approved_date);
         end if;
     end apply_rules;
+
+    ------------------------------------------------------------------------
+    -- release 149 (I-415): master-data form buttons and Submit
+    ------------------------------------------------------------------------
+    function action_allowed(p_status in varchar2, p_action in varchar2) return varchar2 is
+        l_status varchar2(30) := nvl(upper(p_status), 'DRAFT');
+        l_action varchar2(30) := upper(p_action);
+    begin
+        return case
+                   when l_status = 'DRAFT'            and l_action in ('SAVE_DRAFT', 'SUBMIT', 'DELETE') then 'Y'
+                   when l_status = 'REJECTED'         and l_action in ('SAVE_DRAFT', 'RESUBMIT', 'DELETE') then 'Y'
+                   when l_status = 'APPROVED'         and l_action = 'SAVE' then 'Y'
+                   else 'N'
+               end;
+    end action_allowed;
+
+    procedure assert_action(p_status in varchar2, p_action in varchar2) is
+    begin
+        if action_allowed(p_status, p_action) = 'N' then
+            raise_application_error(-20127, 'This action is not allowed for a record that is '
+                                    || lower(replace(nvl(p_status, 'DRAFT'), '_', ' ')) || '.');
+        end if;
+    end assert_action;
+
+    -- the registry row of a table or of its unit table, with or without approval (the flag is not tested)
+    function registered_any(p_unit in varchar2) return xxfnd_config_tables%rowtype is
+        l_row xxfnd_config_tables%rowtype;
+    begin
+        select * into l_row
+          from xxfnd_config_tables
+         where nvl(unit_table, table_name) = upper(p_unit) and pk_column is not null
+           and rownum = 1;
+        return l_row;
+    exception
+        when no_data_found then
+            raise_application_error(-20128, p_unit || ' is not registered as a master-data table with a key column.');
+    end registered_any;
+
+    -- every row of the table (or of the unit) that is not approved gets the status; table and column names come from the
+    -- registry only
+    procedure set_unit_status(p_reg in xxfnd_config_tables%rowtype, p_key in varchar2, p_status in varchar2,
+                              p_from in apex_t_varchar2) is
+        l_rows pls_integer;
+    begin
+        execute immediate 'update ' || xxfnd_util_pkg.qualified(p_reg.table_name)
+                       || ' set approval_status = :s where '
+                       || dbms_assert.simple_sql_name(nvl(p_reg.unit_key_column, p_reg.pk_column)) || ' = :k'
+                       || ' and approval_status in (select column_value from table(:f))'
+            using p_status, p_key, p_from;
+        l_rows := sql%rowcount;
+        if l_rows = 0 then
+            raise_application_error(-20121, 'No ' || p_reg.table_name || ' row with key ' || p_key || ' to change.');
+        end if;
+    end set_unit_status;
+
+    procedure save_draft(p_table_name in varchar2, p_key in varchar2) is
+    begin
+        set_unit_status(registered_any(p_table_name), p_key, 'DRAFT',
+                        apex_t_varchar2('DRAFT', 'REJECTED', 'APPROVED', 'PENDING_APPROVAL'));   -- the trigger may have held an edited row
+    end save_draft;
+
+    procedure submit_change(p_table_name in varchar2, p_key in varchar2) is
+        l_reg xxfnd_config_tables%rowtype := registered_any(p_table_name);
+    begin
+        if not approval_off(l_reg.table_name) then
+            request(l_reg.table_name, p_key);
+        else
+            set_unit_status(l_reg, p_key, 'APPROVED',
+                            apex_t_varchar2('DRAFT', 'REJECTED', 'PENDING_APPROVAL'));
+        end if;
+    end submit_change;
 
     function config_changes return xxfnd_config_change_tab pipelined is
         l_cur  sys_refcursor;

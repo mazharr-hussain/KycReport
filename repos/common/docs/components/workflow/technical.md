@@ -98,6 +98,7 @@ Approval chains, deadlines and information requests are data and one tested proc
 - `features/workflow/tests/r113_approval_groups_test.sql`
 - `tests/r111_common_pending_test.sql`
 - `tests/r123_common_test.sql`
+- `tests/r149_master_data_submit_test.sql`
 - `tests/r78_common_test.sql`
 - `tests/r79_security_test.sql`
 - `tests/r82_workflow_test.sql`

@@ -12,12 +12,29 @@ create or replace package xxfnd_approval_pkg authid definer as
     -- Called from the BEFORE UPDATE/INSERT trigger on each controlled table.
     -- Editing an approved row sends it back for approval; approving your own
     -- change is refused.
+    -- release 149: P_TABLE_NAME (the registered table) - when approval is off for it (APPROVAL_FLAG = 'N') the row is not
+    -- held for approval: it keeps DRAFT until submitted, then is APPROVED at once (by the user who submits). Left null,
+    -- the rules are as before (maker-checker). Existing triggers that do not pass it are unchanged.
     procedure apply_rules(p_inserting        in boolean,
                           p_old_status       in varchar2,
                           p_new_status       in out varchar2,
                           p_old_last_updated in varchar2,
                           p_approved_by      in out varchar2,
-                          p_approved_date    in out timestamp);
+                          p_approved_date    in out timestamp,
+                          p_table_name       in varchar2 default null);
+
+    -- release 149 (I-415): the buttons of a master-data form by status, one place for every form.
+    -- P_ACTION: SAVE_DRAFT, SUBMIT, RESUBMIT, SAVE, DELETE. Returns 'Y' or 'N'.
+    --   DRAFT (or new): SAVE_DRAFT, SUBMIT, DELETE      REJECTED: SAVE_DRAFT, RESUBMIT, DELETE
+    --   PENDING_APPROVAL: none (the approver decides)   APPROVED: SAVE (a change goes through approval again when on)
+    function action_allowed(p_status in varchar2, p_action in varchar2) return varchar2;
+    -- ORA-20127 when the action is not allowed for the status (the server-side check behind every button).
+    procedure assert_action(p_status in varchar2, p_action in varchar2);
+    -- Save as Draft: the row goes (back) to DRAFT.
+    procedure save_draft(p_table_name in varchar2, p_key in varchar2);
+    -- Submit: approval on for the table -> pending approval and the CONFIG_CHANGE workflow (REQUEST); approval off ->
+    -- APPROVED at once, no task. P_TABLE_NAME is a registered table (XXFND_CONFIG_TABLES); ORA-20121 when the row is missing.
+    procedure submit_change(p_table_name in varchar2, p_key in varchar2);
 
     -- release 48: the pending changes of every application, one row per approval unit, from the views the
     -- applications registered (XXFND_CONFIG_TABLES.CHANGES_VIEW). Read through XXFND_CONFIG_CHANGES_V.

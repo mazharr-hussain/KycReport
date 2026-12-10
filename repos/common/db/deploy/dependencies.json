@@ -198,6 +198,18 @@
    "file": "common/features/platform/db/package_specs/xxfnd_audit_pkg.pks",
    "type": "package spec"
   },
+  "xxfnd_category_row": {
+   "application": "COMMON",
+   "feature": "attachments",
+   "file": "common/features/attachments/db/types/xxfnd_category_row.sql",
+   "type": "type"
+  },
+  "xxfnd_category_tab": {
+   "application": "COMMON",
+   "feature": "attachments",
+   "file": "common/features/attachments/db/types/xxfnd_category_tab.sql",
+   "type": "type"
+  },
   "xxfnd_communications": {
    "application": "COMMON",
    "feature": "communications",
@@ -1231,6 +1243,13 @@
    "xxfnd_audit_log",
    "xxfnd_schema_pkg"
   ],
+  "xxfnd_category_row": [
+   "xxfnd_attach_pkg",
+   "xxfnd_category_tab"
+  ],
+  "xxfnd_category_tab": [
+   "xxfnd_attach_pkg"
+  ],
   "xxfnd_communications": [
    "apex:COMMON:pages/p00045-communications.apx",
    "apex:COMMON:pages/p00046-e-mail.apx",
@@ -1485,9 +1504,9 @@
    "xxfnd_storage_config"
   ],
   "xxfnd_document_categories_vl": [
-   "apex:COMMON:pages/p00049-add-documents.apx",
    "apex:COMMON:pages/p00132-document-categories.apx",
    "apex:COMMON:shared-components/lovs.apx",
+   "xxfnd_attach_pkg",
    "xxfnd_attached_documents_v"
   ],
   "xxfnd_document_entities": [
@@ -1560,6 +1579,7 @@
    "apex:COMMON:pages/p00168-menu-entry.apx",
    "apex:COMMON:shared-components/lists.apx",
    "xxfnd_application_pkg",
+   "xxfnd_attach_pkg",
    "xxfnd_modules_v",
    "xxfnd_nav_menu_v",
    "xxfnd_page_catalogue_v",
@@ -1578,6 +1598,7 @@
    "xxfnd_admin_menu_v",
    "xxfnd_application_functions",
    "xxfnd_application_pkg",
+   "xxfnd_attach_pkg",
    "xxfnd_feature_pages",
    "xxfnd_nav_menu_v",
    "xxfnd_page_catalogue_v",
@@ -1814,6 +1835,7 @@
    "apex:COMMON:shared-components/lists.apx",
    "apex:COMMON:shared-components/lovs.apx",
    "xxfnd_application_pkg",
+   "xxfnd_attach_pkg",
    "xxfnd_privilege_pkg",
    "xxfnd_role_privileges",
    "xxfnd_share_pkg"
@@ -1882,6 +1904,7 @@
    "apex:COMMON:pages/p00182-privileges.apx",
    "apex:COMMON:shared-components/lists.apx",
    "xxfnd_application_pkg",
+   "xxfnd_attach_pkg",
    "xxfnd_privilege_pkg",
    "xxfnd_share_pkg",
    "xxfnd_workflow_pkg"
@@ -2060,6 +2083,7 @@
    "apex:COMMON:pages/p00104-user.apx",
    "apex:COMMON:pages/p00184-data-access-values.apx",
    "xxfnd_application_pkg",
+   "xxfnd_attach_pkg",
    "xxfnd_privilege_pkg",
    "xxfnd_user_data_access_v"
   ],
@@ -2313,8 +2337,7 @@
    "xxfnd_attached_documents_v"
   ],
   "apex:COMMON:pages/p00049-add-documents.apx": [
-   "xxfnd_attach_pkg",
-   "xxfnd_document_categories_vl"
+   "xxfnd_attach_pkg"
   ],
   "apex:COMMON:pages/p00050-provide-information.apx": [
    "xxfnd_rfi_pkg"
@@ -3024,6 +3047,7 @@
    "xxfnd_user_roles"
   ],
   "xxfnd_attach_pkg": [
+   "xxfnd_category_tab",
    "xxfnd_storage_config"
   ],
   "xxfnd_attach_pkg (body)": [
@@ -3034,16 +3058,24 @@
    "xxfnd_attachment_blk_entities",
    "xxfnd_attachment_blocks",
    "xxfnd_attachment_functions",
+   "xxfnd_category_row",
+   "xxfnd_category_tab",
    "xxfnd_doc_category_usages",
    "xxfnd_document_categories",
+   "xxfnd_document_categories_vl",
    "xxfnd_document_entities",
    "xxfnd_document_files",
    "xxfnd_documents",
    "xxfnd_entity_containers",
    "xxfnd_error_pkg",
+   "xxfnd_feature_pages",
+   "xxfnd_features",
    "xxfnd_integration_pkg",
+   "xxfnd_privileges",
+   "xxfnd_role_privileges",
    "xxfnd_servers",
    "xxfnd_storage_config",
+   "xxfnd_user_role_tree_v",
    "xxfnd_util_pkg",
    "xxfnd_vpd_pkg"
   ],
@@ -3079,6 +3111,10 @@
   "xxfnd_audit_pkg (body)": [
    "xxfnd_audit_log",
    "xxfnd_util_pkg"
+  ],
+  "xxfnd_category_row": [],
+  "xxfnd_category_tab": [
+   "xxfnd_category_row"
   ],
   "xxfnd_communications": [
    "xxfnd_ddl_pkg"

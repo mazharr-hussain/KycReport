@@ -52,3 +52,14 @@ application summary is `repos/common/docs/README.md`.
 
 - Page 48 (Document: replace with a new version) is a modal dialog like page 49: the calling page opens it, Save closes it and the calling page refreshes its documents (page 47 refreshes on any dialog it opened). An application can offer Replace inline. The calling page's attachment registration still decides who may replace.
 
+
+## Change - Add Documents categories follow the user's roles (COMMON 149)
+
+- Documents follow the record: a user whose role gives access to the calling page's feature (any level) sees the categories in Add Documents and the record's documents. No separate documents privilege.
+- The list shows the calling application's categories and COMMON's shared ones. A user without a role for the page sees COMMON's shared ones only. A page that is not registered to a feature has no role rule.
+- No category for the page: the dialog says so and the Add button is hidden.
+
+## Change - Add Documents dates only when needed (COMMON 149)
+
+- By default the dialog has Category and Files (several files) only.
+- Issue Date shows for a category that expires or has a maximum age; Expiry Date for a category that expires. Another field added later follows the same rule.

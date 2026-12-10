@@ -152,8 +152,8 @@ table - feature `security` - `common/features/security/db/tables/xxfnd_assignmen
 ## xxfnd_attach_pkg
 package spec - feature `attachments` - `common/features/attachments/db/package_specs/xxfnd_attach_pkg.pks`
 
-- **Uses**: xxfnd_storage_config
-- **Uses (body)**: xxfnd_app_storage_v, xxfnd_application_pkg, xxfnd_applications, xxfnd_attached_documents, xxfnd_attachment_blk_entities, xxfnd_attachment_blocks, xxfnd_attachment_functions, xxfnd_doc_category_usages, xxfnd_document_categories, xxfnd_document_entities, xxfnd_document_files, xxfnd_documents, xxfnd_entity_containers, xxfnd_error_pkg, xxfnd_integration_pkg, xxfnd_servers, xxfnd_storage_config, xxfnd_util_pkg, xxfnd_vpd_pkg
+- **Uses**: xxfnd_category_tab, xxfnd_storage_config
+- **Uses (body)**: xxfnd_app_storage_v, xxfnd_application_pkg, xxfnd_applications, xxfnd_attached_documents, xxfnd_attachment_blk_entities, xxfnd_attachment_blocks, xxfnd_attachment_functions, xxfnd_category_row, xxfnd_category_tab, xxfnd_doc_category_usages, xxfnd_document_categories, xxfnd_document_categories_vl, xxfnd_document_entities, xxfnd_document_files, xxfnd_documents, xxfnd_entity_containers, xxfnd_error_pkg, xxfnd_feature_pages, xxfnd_features, xxfnd_integration_pkg, xxfnd_privileges, xxfnd_role_privileges, xxfnd_servers, xxfnd_storage_config, xxfnd_user_role_tree_v, xxfnd_util_pkg, xxfnd_vpd_pkg
 - **Used by**: apex:COMMON:pages/p00047-attachments.apx, apex:COMMON:pages/p00048-document.apx, apex:COMMON:pages/p00049-add-documents.apx, apex:COMMON:pages/p00131-document-entity.apx, apex:COMMON:pages/p00137-storage-rule.apx, xxcmp_party_pkg [KYC], xxcmp_request_pkg [KYC], xxfnd_application_pkg, xxfnd_notify_pkg
 
 ## xxfnd_attached_documents
@@ -197,6 +197,17 @@ package spec - feature `platform` - `common/features/platform/db/package_specs/x
 
 - **Uses (body)**: xxfnd_audit_log, xxfnd_util_pkg
 - **Used by**: apex:COMMON:pages/p00123-integration-purpose.apx, xxfnd_approval_pkg, xxfnd_audit_log, xxfnd_schema_pkg
+
+## xxfnd_category_row
+type - feature `attachments` - `common/features/attachments/db/types/xxfnd_category_row.sql`
+
+- **Used by**: xxfnd_attach_pkg, xxfnd_category_tab
+
+## xxfnd_category_tab
+type - feature `attachments` - `common/features/attachments/db/types/xxfnd_category_tab.sql`
+
+- **Uses**: xxfnd_category_row
+- **Used by**: xxfnd_attach_pkg
 
 ## xxfnd_communications
 table - feature `communications` - `common/features/communications/db/tables/xxfnd_communications.sql`
@@ -377,7 +388,7 @@ table - feature `attachments` - `common/features/attachments/db/tables/xxfnd_doc
 view - feature `attachments` - `common/features/attachments/db/views/xxfnd_document_categories_vl.sql`
 
 - **Uses**: xxfnd_document_categories, xxfnd_util_pkg
-- **Used by**: apex:COMMON:pages/p00049-add-documents.apx, apex:COMMON:pages/p00132-document-categories.apx, apex:COMMON:shared-components/lovs.apx, xxfnd_attached_documents_v
+- **Used by**: apex:COMMON:pages/p00132-document-categories.apx, apex:COMMON:shared-components/lovs.apx, xxfnd_attach_pkg, xxfnd_attached_documents_v
 
 ## xxfnd_document_entities
 table - feature `attachments` - `common/features/attachments/db/tables/xxfnd_document_entities.sql`
@@ -441,12 +452,12 @@ package spec - feature `framework` - `common/db/framework/package_specs/xxfnd_er
 table - feature `security` - `common/features/security/db/tables/xxfnd_feature_pages.sql`
 
 - **Uses**: xxfnd_features
-- **Used by**: apex:COMMON:pages/p00000-global-page.apx, apex:COMMON:pages/p00167-application-menu.apx, apex:COMMON:pages/p00168-menu-entry.apx, apex:COMMON:shared-components/lists.apx, xxfnd_application_pkg, xxfnd_modules_v, xxfnd_nav_menu_v, xxfnd_page_catalogue_v, xxfnd_privilege_pkg, xxfnd_share_pkg
+- **Used by**: apex:COMMON:pages/p00000-global-page.apx, apex:COMMON:pages/p00167-application-menu.apx, apex:COMMON:pages/p00168-menu-entry.apx, apex:COMMON:shared-components/lists.apx, xxfnd_application_pkg, xxfnd_attach_pkg, xxfnd_modules_v, xxfnd_nav_menu_v, xxfnd_page_catalogue_v, xxfnd_privilege_pkg, xxfnd_share_pkg
 
 ## xxfnd_features
 table - feature `security` - `common/features/security/db/tables/xxfnd_features.sql`
 
-- **Used by**: apex:COMMON:pages/p00000-global-page.apx, apex:COMMON:pages/p00104-user.apx, apex:COMMON:pages/p00162-setup-types.apx, apex:COMMON:pages/p00167-application-menu.apx, apex:COMMON:pages/p00168-menu-entry.apx, apex:COMMON:pages/p00182-privileges.apx, apex:COMMON:shared-components/lists.apx, apex:COMMON:shared-components/lovs.apx, xxfnd_admin_menu_v, xxfnd_application_functions, xxfnd_application_pkg, xxfnd_feature_pages, xxfnd_nav_menu_v, xxfnd_page_catalogue_v, xxfnd_privilege_pkg, xxfnd_privileges, xxfnd_share_pkg
+- **Used by**: apex:COMMON:pages/p00000-global-page.apx, apex:COMMON:pages/p00104-user.apx, apex:COMMON:pages/p00162-setup-types.apx, apex:COMMON:pages/p00167-application-menu.apx, apex:COMMON:pages/p00168-menu-entry.apx, apex:COMMON:pages/p00182-privileges.apx, apex:COMMON:shared-components/lists.apx, apex:COMMON:shared-components/lovs.apx, xxfnd_admin_menu_v, xxfnd_application_functions, xxfnd_application_pkg, xxfnd_attach_pkg, xxfnd_feature_pages, xxfnd_nav_menu_v, xxfnd_page_catalogue_v, xxfnd_privilege_pkg, xxfnd_privileges, xxfnd_share_pkg
 
 ## xxfnd_int_purposes_mc
 trigger - feature `integrations` - `common/features/integrations/db/triggers/xxfnd_int_purposes_mc.sql`
@@ -606,7 +617,7 @@ package spec - feature `security` - `common/features/security/db/package_specs/x
 table - feature `security` - `common/features/security/db/tables/xxfnd_privileges.sql`
 
 - **Uses**: xxfnd_features
-- **Used by**: apex:COMMON:pages/p00000-global-page.apx, apex:COMMON:pages/p00104-user.apx, apex:COMMON:pages/p00182-privileges.apx, apex:COMMON:shared-components/lists.apx, apex:COMMON:shared-components/lovs.apx, xxfnd_application_pkg, xxfnd_privilege_pkg, xxfnd_role_privileges, xxfnd_share_pkg
+- **Used by**: apex:COMMON:pages/p00000-global-page.apx, apex:COMMON:pages/p00104-user.apx, apex:COMMON:pages/p00182-privileges.apx, apex:COMMON:shared-components/lists.apx, apex:COMMON:shared-components/lovs.apx, xxfnd_application_pkg, xxfnd_attach_pkg, xxfnd_privilege_pkg, xxfnd_role_privileges, xxfnd_share_pkg
 
 ## xxfnd_purge_pkg
 package spec - feature `platform` - `common/features/platform/db/package_specs/xxfnd_purge_pkg.pks`
@@ -680,7 +691,7 @@ table - feature `security` - `common/features/security/db/tables/xxfnd_role_memb
 table - feature `security` - `common/features/security/db/tables/xxfnd_role_privileges.sql`
 
 - **Uses**: xxfnd_privileges, xxfnd_roles
-- **Used by**: apex:COMMON:pages/p00000-global-page.apx, apex:COMMON:pages/p00104-user.apx, apex:COMMON:pages/p00106-role.apx, apex:COMMON:pages/p00182-privileges.apx, apex:COMMON:shared-components/lists.apx, xxfnd_application_pkg, xxfnd_privilege_pkg, xxfnd_share_pkg, xxfnd_workflow_pkg
+- **Used by**: apex:COMMON:pages/p00000-global-page.apx, apex:COMMON:pages/p00104-user.apx, apex:COMMON:pages/p00106-role.apx, apex:COMMON:pages/p00182-privileges.apx, apex:COMMON:shared-components/lists.apx, xxfnd_application_pkg, xxfnd_attach_pkg, xxfnd_privilege_pkg, xxfnd_share_pkg, xxfnd_workflow_pkg
 
 ## xxfnd_roles
 table - feature `security` - `common/features/security/db/tables/xxfnd_roles.sql`
@@ -820,7 +831,7 @@ package spec - feature `security` - `common/features/security/db/package_specs/x
 view - feature `security` - `common/features/security/db/views/xxfnd_user_role_tree_v.sql`
 
 - **Uses**: xxfnd_role_members, xxfnd_roles, xxfnd_user_roles_v
-- **Used by**: apex:COMMON:pages/p00104-user.apx, apex:COMMON:pages/p00184-data-access-values.apx, xxfnd_application_pkg, xxfnd_privilege_pkg, xxfnd_user_data_access_v
+- **Used by**: apex:COMMON:pages/p00104-user.apx, apex:COMMON:pages/p00184-data-access-values.apx, xxfnd_application_pkg, xxfnd_attach_pkg, xxfnd_privilege_pkg, xxfnd_user_data_access_v
 
 ## xxfnd_user_roles
 table - feature `security` - `common/features/security/db/tables/xxfnd_user_roles.sql`
@@ -918,7 +929,7 @@ table - feature `security` - `common/features/security/db/tables/xxhr_organizati
 - `apex:COMMON:pages/p00046-e-mail.apx`: xxfnd_communications, xxfnd_notify_pkg
 - `apex:COMMON:pages/p00047-attachments.apx`: xxfnd_attach_pkg, xxfnd_attached_documents_v
 - `apex:COMMON:pages/p00048-document.apx`: xxfnd_attach_pkg, xxfnd_attached_documents_v
-- `apex:COMMON:pages/p00049-add-documents.apx`: xxfnd_attach_pkg, xxfnd_document_categories_vl
+- `apex:COMMON:pages/p00049-add-documents.apx`: xxfnd_attach_pkg
 - `apex:COMMON:pages/p00050-provide-information.apx`: xxfnd_rfi_pkg
 - `apex:COMMON:pages/p00100-administration.apx`: xxfnd_application_pkg, xxfnd_nav_menu_v
 - `apex:COMMON:pages/p00101-lookups.apx`: xxfnd_lookup_pkg, xxfnd_lookup_types, xxfnd_lookup_values

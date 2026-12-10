@@ -116,3 +116,19 @@ application summary is `repos/common/docs/README.md`.
 - Workflow Setup (delegations, deadlines, process catalogue), Approval Setup, Workflow Monitor, Change Approvals and Information Requests are one feature folder, Workflow: pages 114, 115, 141, 142, 145 - 149, 154, 155 and the public page 50 (Provide Information), the workflow, task, approval, configuration-change and RFI packages, tables, types, triggers, task definitions and workflows. Page 143 (answer an information request from My Tasks) is in My Work and calls the RFI package here. No page number, name or alias changed.
 - One privilege set (code `WORKFLOW_SETUP`, shown as "Workflow"; VIEW, CREATE, MANAGE): roles that held `APPROVAL_SETUP`, `WORKFLOW_MONITOR` or `CHANGE_APPROVALS` keep the same level. Because it is one set, whoever maintains the workflow setup is also a business administrator of every task (the holders of Workflow - Manage, see `BUSINESS_ADMINS`) and an approver of configuration changes (task definition CONFIG_CHANGE), and the other way round: KYC's System Administrator (Monitor) and compliance roles (Change Approvals) now reach the setup pages (upgrade script 42/09). Page 50 stays public without a privilege.
 - An application's install script that still names a retired privilege (for example `WORKFLOW_MONITOR.MANAGE`) gets the privilege that replaced it (`XXFND_PRIVILEGE_PKG.ADD_ROLE_PRIVILEGE`).
+
+## Change - Master-data forms: one set of buttons, Submit (COMMON 149)
+
+- Every master-data form shows its buttons by the record's status (one rule in `XXFND_APPROVAL_PKG.ACTION_ALLOWED`):
+
+| Status | Buttons |
+|---|---|
+| New / Draft | Cancel, Save as Draft, Submit |
+| Rejected | Cancel, Save as Draft, Resubmit |
+| Pending approval | Cancel only (the approver decides) |
+| Approved | Cancel, Save (a change goes through approval again when approval is on; otherwise saved at once) |
+
+- **Delete:** only Draft and Rejected records. An approved record is switched off (Enabled), not deleted.
+- **Submit:** approval on for the table -> pending approval and the CONFIG_CHANGE workflow. Approval off -> approved at once, no task. Approval is off when the table is registered with approval flag N, or when its application switched the CONFIG_CHANGE workflow off (Process Catalogue).
+- Routines for forms: `ACTION_ALLOWED`, `ASSERT_ACTION` (ORA-20127), `SAVE_DRAFT`, `SUBMIT_CHANGE`; `APPLY_RULES` takes the table name (a trigger that passes it follows the switch; one that does not is unchanged).
+- Forms in applications use the same routines (KYC pages 139 and 162, KYC 122).

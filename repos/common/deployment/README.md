@@ -67,7 +67,7 @@ Claude changes the code and reviews it; every fixed, repeated step is here:
   every workflow, shellcheck, Python compile, self-test, dry run) checks them in their PR.
 - **Workflow files (I-084, `WORKFLOWS-PLAN.md`)**: `pipeline.yml` (every app; the app is the PR title's `<APP>` or the
   full run's input `app`; KYC gets the offline checks 1.7-1.10 and the deploy check K (settings `repos/kyc/deployment/app.env`, I-096)),
-  `control.yml` (supersede, `/pipeline start-from N`), `after-merge.yml` (private: records the merge, publishes nothing - I-091), `issues.yml` (disabled since I-091: no board, no weekly summary - kept as a placeholder; was: board, weekly summary), `maintenance.yml` (by hand: clean-up of
+  `control.yml` (supersede, `/pipeline start-from N`), `after-merge.yml` (private: records the merge, publishes nothing - I-091), `issues.yml` (disabled since I-091: no board, no weekly summary - kept as a placeholder; was: board, weekly summary), `maintenance.yml` (by hand: tasks `cleanup-releases` (old draft / published releases, dry run first, #414), clean-up of
   runs, training videos); shared actions `setup-sqlcl` and `job-logs`. Copies of the files before I-084:
   `workflows-backup/2026-11-23/`.
 
@@ -215,6 +215,7 @@ a one-line change per workflow, made on purpose and tested by a run.
 | `db/dependencies.sql`, `db/compare_dependencies.py` | dependency check (5.4) |
 | `db/sert-eval.sql` | APEX-SERT evaluation (7.4). APEX-SERT ships rule sets for 24.1, 24.2 and 25.1; for a newer APEX (26.1) it carries the newest rule set forward with SERT's own `RULES_PKG.UPGRADE_RULES` (a notice says so; when that is not possible the step is a notice, not a failure) |
 | `lib/sql.sh` | SQLcl login to the validation ADB: wallet; connect line on stdin (never on the command line or in a file) |
+| `release/cleanup_releases.sh` | Maintenance task `cleanup-releases` (#414): deletes old draft / published GitHub Releases; dry run by default, the newest N of each application kept |
 | `release/carry.sh`, `checks/source_map.py` | 9.2a: the PR carries its generated files; SOURCE-MAP in step |
 | `release/merge.sh`, `release/publish.sh` | 9.2 merge of the green PR (auto-merge); `publish.sh` is not called since I-091 (the release stays a draft) |
 | `checks/report.py`, `checks/issues.py` | the PR comment's report; issues for the existing findings |

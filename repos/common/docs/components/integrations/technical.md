@@ -79,6 +79,7 @@ Every outbound call is logged and can be retried; servers and credentials are se
 - `features/integrations/tests/r109_servers_users_test.sql`
 - `features/integrations/tests/r110_catalog_service_test.sql`
 - `features/integrations/tests/r112_server_link_test.sql`
+- `tests/r149_master_data_submit_test.sql`
 - `tests/r79_security_test.sql`
 - `tests/r83_integrations_test.sql`
 - `tests/r84_notifications_test.sql`
