@@ -74,6 +74,11 @@
   and `Priority: P1|P2|P3` - the workflow copies them into the project fields "Issue Type" and "Priority". A release PR closes its issues with "Fixes #n" in the PR body,
   so they close (Done on the board) when the PR merges. The backlog is the GitHub issues only; `repos/ISSUES.md` is
   frozen history (rows from before GitHub issues, I-086) - not updated. Read the open issues at the start of every chat and show the closed / still-open issues after each release.
+- **Golden rule: one PR at a time per repository, in draft (from the user, 10 Dec 2026).** Only one release PR is open per
+  repo (COMMON / KYC each) at a time, always opened as a draft. Each issue linked to it (`Fixes #n`) has its details in the
+  issue; the issues are fixed one at a time, each tested before the next is added to the same PR; when every linked issue is
+  fixed, the PR is converted to ready. A new issue goes into the open PR (or waits for the next release); never a second PR
+  for the same repo, not even for an urgent fix.
 - **Golden rule: issues, then plan, then approval.** Collect all the issues the user reports first; when the user
   confirms the list is complete, propose a plan; start nothing without the user's approval of that plan.
 - **Golden rule: no install error, ever (no ORA-00955).** Base table scripts (01-04) create a table, with its indexes

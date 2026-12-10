@@ -115,5 +115,12 @@ begin
             'ROLES_PRIVILEGES', 'DATA_SECURITY', 'APP_SETTINGS', 'OPTIONAL_FEATURES', 'APPLICATION_MENU', 'APPROVAL_SETUP', 'WORKFLOW_MONITOR',
             'CHANGE_APPROVALS');
     check_(l_n = 0, 'no retired privilege is left (' || l_n || ')');
+    -- COMMON 149 (#424): no page of another application stays registered under a retired COMMON feature
+    select count(*) into l_n from xxfnd_feature_pages
+     where upper(app_alias) <> 'COMMON'
+       and feature_code in ('DOCUMENTS', 'COMMUNICATIONS', 'GIVE_FEEDBACK', 'COMMON_HOME', 'DATA_MODEL', 'DATA_TOOLS', 'AUDIT_LOG',
+                            'RETENTION', 'FLEXFIELDS', 'ROLES_PRIVILEGES', 'DATA_SECURITY', 'APP_SETTINGS', 'OPTIONAL_FEATURES',
+                            'APPLICATION_MENU', 'APPROVAL_SETUP', 'WORKFLOW_MONITOR', 'CHANGE_APPROVALS');
+    check_(l_n = 0, 'no page of another application is registered under a retired feature (' || l_n || ')');
 end;
 /
