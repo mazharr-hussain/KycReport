@@ -94,6 +94,10 @@ begin
     ok('the request add-document button gets its dialog URL from GET_ADD_DOCS_URL (page 49)',
        cnt('select count(*) from apex_application_processes where application_id = ' || l_app
            || q'[ and process_name = 'GET_ADD_DOCS_URL' and lower(process) like '%p_page => 49%']') = 1);
+    -- release 121 (#410): Replace opens COMMON's Document dialog (page 48), also from an application process
+    ok('the request document Replace gets its dialog URL from GET_REPLACE_DOC_URL (page 48)',
+       cnt('select count(*) from apex_application_processes where application_id = ' || l_app
+           || q'[ and process_name = 'GET_REPLACE_DOC_URL' and lower(process) like '%p_page => 48%']') = 1);
 
     -- lists
     ok('one Administration list instead of four; no Activity Reports list',

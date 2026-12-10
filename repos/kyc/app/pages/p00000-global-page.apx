@@ -2927,7 +2927,13 @@ page 0 (
                        case when :APP_PAGE_ID = 203
                              and xxcmp_request_pkg.is_editable(:P0_REQUEST_ID) = 'Y'
                              and xxfnd_attach_pkg.block_permission(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', 'DELETE') = 'Y'
-                            then a.attached_document_id end as removable_id
+                            then a.attached_document_id end as removable_id,
+                       -- release 121 (#410): the requester also replaces a file with a new version (COMMON's Document dialog)
+                       case when :APP_PAGE_ID = 203
+                             and a.datatype_code = 'FILE'
+                             and xxcmp_request_pkg.is_editable(:P0_REQUEST_ID) = 'Y'
+                             and xxfnd_attach_pkg.block_permission(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', 'UPDATE') = 'Y'
+                            then a.attached_document_id end as replaceable_id
                   from xxfnd_attached_documents_v a
                  where a.entity_name = 'XXCMP_REQUESTS' and a.pk1_value = :P0_REQUEST_ID
                  order by a.seq_num, a.creation_date
@@ -3078,8 +3084,18 @@ page 0 (
             columnFormatting {
                 htmlExpression:
                     ```html
-                    <a href="#" class="kyc-doc-remove" data-id="#REMOVABLE_ID#">Remove</a>
+                    {if REPLACEABLE_ID/}<a href="#" class="kyc-doc-replace" data-id="#REPLACEABLE_ID#">Replace</a>{endif/}{if REPLACEABLE_ID/}{if REMOVABLE_ID/} | {endif/}{endif/}{if REMOVABLE_ID/}<a href="#" class="kyc-doc-remove" data-id="#REMOVABLE_ID#">Remove</a>{endif/}
                     ```
+            }
+        )
+
+        column REPLACEABLE_ID (
+            type: hidden
+            heading {
+                heading: Replaceable Id
+            }
+            layout {
+                sequence: 85
             }
         )
 

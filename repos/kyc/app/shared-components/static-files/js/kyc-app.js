@@ -327,3 +327,24 @@ window.kycQuestionnaire = (function ($) {
         });
     });
 })(apex.jQuery);
+
+/* Release 121 (#410): Replace on a document row of the request (create / edit steps): asks the server for COMMON's Document
+   dialog (page 48, application process GET_REPLACE_DOC_URL) and opens it over the page; the Documents region refreshes when
+   it closes (dynamic action on apexafterclosedialog). */
+(function ($) {
+    $(document).on("click", "a.kyc-doc-replace", function (e) {
+        var id = $(this).data("id");
+        e.preventDefault();
+        if (!id) { return; }
+        apex.server.process("GET_REPLACE_DOC_URL", { x01: String(id) }).then(function (d) {
+            if (!d || !d.url) {
+                apex.message.alert("This document cannot be replaced now.");
+                return;
+            }
+            apex.navigation.dialog(d.url, { title: "Replace Document", height: "auto", width: "560", modal: true, resizable: true },
+                                   "t-Dialog-page--standard", $("#request_attachments"));
+        }).catch(function () {
+            apex.message.alert("The Replace Document dialog could not be opened. Please try again.");
+        });
+    });
+})(apex.jQuery);
