@@ -157,6 +157,8 @@
    "common/db/scripts/04b-applications-and-users/08-merge-xxfnd_applications.sql",
    "common/features/workflow/db/types/xxfnd_config_change_row.sql",
    "common/features/workflow/db/types/xxfnd_config_change_tab.sql",
+   "common/features/attachments/db/types/xxfnd_category_row.sql",
+   "common/features/attachments/db/types/xxfnd_category_tab.sql",
    "common/db/scripts/04b-applications-and-users/11-add_column-xxfnd_applications.sql"
   ]
  },

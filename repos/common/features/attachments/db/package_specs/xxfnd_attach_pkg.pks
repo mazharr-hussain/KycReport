@@ -57,6 +57,19 @@ create or replace package xxfnd_attach_pkg authid definer as
     function category_allowed(p_app_alias in varchar2, p_page_id in number,
                               p_category_code in varchar2) return varchar2;
 
+    -- release 149 (#423): Y/N - does a role of the user give access to the calling page? Documents follow the record:
+    -- whoever has a privilege (any level) of the feature the page belongs to (XXFND_FEATURE_PAGES) sees the record's
+    -- documents and the categories. A page that is not registered to a feature has no role rule (Y). P_USER_NAME: the
+    -- signed-in user when left null. The decision is by the user's active roles, also those inside another role.
+    function page_access(p_app_alias in varchar2, p_page_id in number, p_user_name in varchar2 default null) return varchar2;
+
+    -- release 149 (#423): the categories the Add Documents dialog offers for a calling page: the enabled, active categories
+    -- the page allows (CATEGORY_ALLOWED) - the calling application's own and COMMON's shared ones when PAGE_ACCESS is Y,
+    -- else COMMON's shared ones only. Read as COMMON (the setup scope of the user does not hide the application's
+    -- categories from a user whose role gives access to the record).
+    function categories_for(p_app_alias in varchar2, p_page_id in number, p_user_name in varchar2 default null)
+        return xxfnd_category_tab pipelined;
+
     -- Upload a file from APEX_APPLICATION_TEMP_FILES (File Browse item value).
     -- Returns ATTACHED_DOCUMENT_ID.
     function add_file(p_entity_name    in varchar2,

@@ -73,6 +73,24 @@ begin
         dbms_output.put_line('SKIP no CONFIG_CHANGE process row for the owner of the table');
     end if;
 
+
+    -- #423: the categories of the Add Documents dialog follow the roles for the calling page (documents follow the record)
+    ok('a page without a registered feature has no role rule',
+       xxfnd_attach_pkg.page_access('NO_SUCH_APP', 999999, 'NO_SUCH_USER') = 'Y');
+    declare
+        l_page number; l_alias varchar2(255); l_shared number; l_seen number;
+    begin
+        select min(page_id), min(app_alias) into l_page, l_alias from xxfnd_feature_pages where app_alias = 'COMMON';
+        ok('a user without a role gets no access to a registered page',
+           xxfnd_attach_pkg.page_access(l_alias, l_page, 'NO_SUCH_USER') = 'N');
+        select count(*) into l_shared from xxfnd_document_categories_vl c
+         where c.enabled_flag = 'Y' and trunc(sysdate) between c.start_date_active and nvl(c.end_date_active, trunc(sysdate))
+           and (c.application_code is null or c.application_code = 'COMMON')
+           and xxfnd_attach_pkg.category_allowed(l_alias, l_page, c.category_code) = 'Y';
+        select count(*) into l_seen from table(xxfnd_attach_pkg.categories_for(l_alias, l_page, 'NO_SUCH_USER'));
+        ok('without access only COMMON''s shared categories are offered (' || l_seen || ' of ' || l_shared || ')', l_seen = l_shared);
+    end;
+
     dbms_output.put_line(l_pass || ' passed, ' || l_fail || ' failed');
     rollback;
     if l_fail > 0 then raise_application_error(-20999, l_fail || ' check(s) failed'); end if;

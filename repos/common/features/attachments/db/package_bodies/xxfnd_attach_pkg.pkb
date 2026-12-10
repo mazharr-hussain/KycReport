@@ -845,6 +845,62 @@ create or replace package body xxfnd_attach_pkg as
         return case when l_usages = 0 or l_allowed > 0 then 'Y' else 'N' end;
     end category_allowed;
 
+    function page_access(p_app_alias in varchar2, p_page_id in number, p_user_name in varchar2 default null) return varchar2 is
+        l_user    varchar2(255) := upper(nvl(p_user_name, xxfnd_util_pkg.current_user));
+        l_feature xxfnd_feature_pages.feature_code%type;
+        l_n       pls_integer;
+    begin
+        select max(feature_code) into l_feature
+          from xxfnd_feature_pages
+         where upper(app_alias) = upper(p_app_alias) and page_id = p_page_id;
+        if l_feature is null then
+            return 'Y';   -- no feature, no role rule (as before release 149)
+        end if;
+        select count(*) into l_n
+          from xxfnd_user_role_tree_v t
+          join xxfnd_role_privileges rp on rp.role_code = t.role_code
+          join xxfnd_privileges p       on p.privilege_code = rp.privilege_code
+          join xxfnd_features f         on f.feature_code = p.feature_code
+         where t.user_name = l_user
+           and t.active_flag = 'Y'
+           and f.enabled_flag = 'Y'
+           and p.feature_code = l_feature;
+        return case when l_n > 0 then 'Y' else 'N' end;
+    end page_access;
+
+    function categories_for(p_app_alias in varchar2, p_page_id in number, p_user_name in varchar2 default null)
+        return xxfnd_category_tab pipelined is
+        l_access varchar2(1) := page_access(p_app_alias, p_page_id, p_user_name);
+        l_app    xxfnd_applications.application_code%type;
+        l_rows   xxfnd_category_tab := xxfnd_category_tab();
+    begin
+        select max(application_code) into l_app
+          from xxfnd_applications
+         where upper(application_code) = upper(p_app_alias) or upper(apex_app_alias) = upper(p_app_alias);
+        -- read as COMMON, then back to the caller's scope before any row is returned
+        xxfnd_vpd_pkg.begin_trusted;
+        begin
+            select xxfnd_category_row(c.category_code, c.category_name)
+              bulk collect into l_rows
+              from xxfnd_document_categories_vl c
+             where c.enabled_flag = 'Y'
+               and trunc(sysdate) between c.start_date_active and nvl(c.end_date_active, trunc(sysdate))
+               and category_allowed(p_app_alias, p_page_id, c.category_code) = 'Y'
+               and (c.application_code is null or c.application_code = 'COMMON'
+                    or (l_access = 'Y' and c.application_code = l_app))
+             order by c.category_name;
+        exception
+            when others then
+                xxfnd_vpd_pkg.end_trusted;
+                raise;
+        end;
+        xxfnd_vpd_pkg.end_trusted;
+        for i in 1 .. l_rows.count loop
+            pipe row (l_rows(i));
+        end loop;
+        return;
+    end categories_for;
+
     ----------------------------------------------------------------------------
     -- helpers
     ----------------------------------------------------------------------------

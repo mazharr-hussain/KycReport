@@ -41,6 +41,36 @@ page 49 (
             htmlDomId: add-docs
         }
     )
+    region no-category (
+        name: No category
+        type: staticContent
+        source {
+            htmlCode:
+                ```html
+                No document category is set up for this page. Ask an administrator to add one in Documents and Records.
+                ```
+        }
+        layout {
+            sequence: 15
+            slot: BODY
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: no-category
+        }
+        serverSideCondition {
+            type: expression
+            language: plsql
+            plsqlExpression:
+                ```plsql
+                -- release 149 (#423): no category for the page - say so (the Add button is hidden)
+                not exists (select 1 from table(xxfnd_attach_pkg.categories_for(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE))))
+                ```
+        }
+    )
     pageItem P49_APP_ALIAS (
         type: hidden
         layout {
@@ -106,11 +136,9 @@ page 49 (
             type: sqlQuery
             sqlQuery:
                 ```sql
+                -- release 149 (#423): the categories come from COMMON's routine, decided by the user's roles for the calling page
                 select c.category_name as display_value, c.category_code as return_value
-                  from xxfnd_document_categories_vl c
-                 where c.enabled_flag = 'Y'
-                   and trunc(sysdate) between c.start_date_active and nvl(c.end_date_active, trunc(sysdate))
-                   and xxfnd_attach_pkg.category_allowed(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE), c.category_code) = 'Y'
+                  from table(xxfnd_attach_pkg.categories_for(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE))) c
                  order by c.category_name
                 ```
             displayNullValue: true
@@ -237,6 +265,14 @@ page 49 (
         }
         behavior {
             action: submitPage
+        }
+        serverSideCondition {
+            type: expression
+            language: plsql
+            plsqlExpression:
+                ```plsql
+                exists (select 1 from table(xxfnd_attach_pkg.categories_for(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE))))
+                ```
         }
     )
     process add-files (

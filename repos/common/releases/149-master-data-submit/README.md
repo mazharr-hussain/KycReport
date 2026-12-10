@@ -1,6 +1,6 @@
 # COMMON 149 - Master-data forms: one set of buttons, Submit
 
-Fixes #420 (I-415) and #424 (I-418). The KYC forms follow in KYC 122 (#419).
+Fixes #420 (I-415), #424 (I-418) and #423 (I-417). The KYC forms follow in KYC 122 (#419).
 
 ## #424 (I-418) - stale KYC page registrations stop the import
 New step `42-feature-structure/00a-stale-page-registrations.sql`, run before steps 01 - 09: page registrations of another
@@ -8,6 +8,14 @@ application (KYC pages 41, 44, 45, 105 - 113, 150 - 153, 180 - 182, 10020 - 1002
 removed. They are stale (these pages are not in the application) and kept the retired features alive, so steps 05 - 09 stopped
 with ORA-20196 "still used by the application's data" and ORA-20187 "Feature page COMMON / 41 is not registered". COMMON's own
 page rows are not touched; a re-run deletes nothing. Test r145 checks that none is left.
+
+## #423 (I-417) - Add Documents: empty Category list for an ordinary user
+Inside COMMON a user who is not an administrator reads the setup rows of an application only through a privilege of the page's
+feature, so the KYC categories were hidden from a normal KYC user in the Add Documents dialog (page 49). New routines in
+`XXFND_ATTACH_PKG`: `PAGE_ACCESS` (a role of the user has a privilege of the calling page's feature; a page with no feature has
+no role rule) and `CATEGORIES_FOR` (the categories the page allows: the application's own and COMMON's when access, else COMMON's
+shared only; read as COMMON). Page 49 takes its list from it; with no category it shows a message and no Add button. Documents
+follow the record: no separate documents privilege. New types `XXFND_CATEGORY_ROW` / `XXFND_CATEGORY_TAB`.
 
 ## #420 (I-415) - master-data forms: what changes
 - Buttons by status (new/draft: Save as Draft + Submit; rejected: Save as Draft + Resubmit; pending: none; approved: Save).
