@@ -3091,9 +3091,6 @@ page 0 (
 
         column REPLACEABLE_ID (
             type: hidden
-            heading {
-                heading: Replaceable Id
-            }
             layout {
                 sequence: 85
             }
