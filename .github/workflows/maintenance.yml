@@ -3,6 +3,11 @@
 #   cleanup-runs     deletes the history of workflow runs (issue #219). Start with "dry run" ticked (the default): it
 #                    only lists what would be deleted. Runs still in progress and this run itself are never deleted.
 #                    A deleted run (with its logs and artifacts) cannot be restored.
+#   cleanup-releases deletes old GitHub Releases, draft and published (issue #414). Start with "dry run" ticked (the default): it
+#                    only lists what would be deleted. The newest N releases of each application (default 1) are never
+#                    deleted; a published release needs "yes, delete published releases"; the tag is kept unless "delete tags"
+#                    is ticked; nothing is deleted while the pipeline is running. A deleted release (with its zip and
+#                    other files) cannot be restored.
 #   training-videos  packs the training videos (mp4) kept in the repository as a workflow artifact (30 days) - no
 #                    GitHub Release, nothing public (I-091, I-092).
 name: Maintenance
@@ -14,21 +19,42 @@ on:
       task:
         description: Task
         type: choice
-        options: [cleanup-runs, training-videos]
+        options: [cleanup-runs, cleanup-releases, training-videos]
         default: cleanup-runs
       workflow:
         description: 'Workflow file name (e.g. pipeline.yml), or "all"'
         default: all
       older_than_days:
-        description: Only runs created more than this many days ago (0 = any age)
+        description: Only runs or releases created more than this many days ago (0 = any age)
         default: '0'
       status:
         description: Only runs with this result
         type: choice
         options: [all, failure, cancelled, success, skipped]
         default: all
+      application:
+        description: 'cleanup-releases: application'
+        type: choice
+        options: [all, COMMON, KYC]
+        default: all
+      release_status:
+        description: 'cleanup-releases: release status'
+        type: choice
+        options: [draft, published, both]
+        default: draft
+      keep_newest:
+        description: 'cleanup-releases: keep the newest N releases of each application (never deleted)'
+        default: '1'
+      confirm_published:
+        description: 'cleanup-releases: yes, delete published releases (without it only drafts are deleted)'
+        type: boolean
+        default: false
+      delete_tags:
+        description: 'cleanup-releases: also delete the tag of a deleted release'
+        type: boolean
+        default: false
       dry_run:
-        description: Dry run - only list the runs, delete nothing
+        description: Dry run - only list, delete nothing
         type: boolean
         default: true
 
@@ -86,6 +112,34 @@ jobs:
           done < runs.tsv
           echo "deleted $deleted run(s), $failed could not be deleted"
           echo "Deleted $deleted run(s); $failed could not be deleted." >> "$GITHUB_STEP_SUMMARY"
+
+  cleanup-releases:
+    name: Delete old releases
+    if: inputs.task == 'cleanup-releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: cleanup-releases
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Delete the matching releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          APP: ${{ inputs.application }}
+          STATE: ${{ inputs.release_status }}
+          KEEP: ${{ inputs.keep_newest }}
+          DAYS: ${{ inputs.older_than_days }}
+          DELETE_TAGS: ${{ inputs.delete_tags }}
+          CONFIRM_PUBLISHED: ${{ inputs.confirm_published }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: bash repos/common/deployment/release/cleanup_releases.sh
 
   training-videos:
     name: Upload the training videos

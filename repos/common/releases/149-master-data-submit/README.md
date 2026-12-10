@@ -1,6 +1,6 @@
 # COMMON 149 - Master-data forms: one set of buttons, Submit
 
-Fixes #420 (I-415), #424 (I-418), #423 (I-417), #422 (I-416) and #426 (I-419). The KYC forms follow in KYC 122 (#419).
+Fixes #420 (I-415), #424 (I-418), #423 (I-417), #422 (I-416), #426 (I-419) and #414 (I-410). The KYC forms follow in KYC 122 (#419).
 
 ## #424 (I-418) - stale KYC page registrations stop the import
 New step `42-feature-structure/00a-stale-page-registrations.sql`, run before steps 01 - 09: page registrations of another
@@ -8,6 +8,13 @@ application (KYC pages 41, 44, 45, 105 - 113, 150 - 153, 180 - 182, 10020 - 1002
 removed. They are stale (these pages are not in the application) and kept the retired features alive, so steps 05 - 09 stopped
 with ORA-20196 "still used by the application's data" and ORA-20187 "Feature page COMMON / 41 is not registered". COMMON's own
 page rows are not touched; a re-run deletes nothing. Test r145 checks that none is left.
+
+## #414 (I-410) - Maintenance task `cleanup-releases`
+New task in `maintenance.yml` (by hand only) and script `deployment/release/cleanup_releases.sh`: deletes old GitHub Releases, draft and
+published. Dry run is the default (it only lists). Inputs: application (all / COMMON / KYC), status (draft / published / both), keep
+the newest N per application (default 1, never deleted), older than N days, "yes, delete published releases" (without it only drafts
+go), "delete tags" (the tag is kept by default). Nothing is deleted while the pipeline or after-merge workflow is running. A deleted
+release and its files cannot be restored. Pipeline step 1.1 (actionlint, shellcheck) checks the files.
 
 ## #422 (I-416) - Add Documents: dates only when the category needs them
 By default the dialog has only Category and Files. Issue Date shows for a category that expires or has a maximum age; Expiry
