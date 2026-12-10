@@ -14,16 +14,24 @@ graph LR
     xxfnd_attach_pkg --> xxfnd_attachment_blk_entities
     xxfnd_attach_pkg --> xxfnd_attachment_blocks
     xxfnd_attach_pkg --> xxfnd_attachment_functions
+    xxfnd_attach_pkg --> xxfnd_category_row
+    xxfnd_attach_pkg --> xxfnd_category_tab
     xxfnd_attach_pkg --> xxfnd_doc_category_usages
     xxfnd_attach_pkg --> xxfnd_document_categories
+    xxfnd_attach_pkg --> xxfnd_document_categories_vl
     xxfnd_attach_pkg --> xxfnd_document_entities
     xxfnd_attach_pkg --> xxfnd_document_files
     xxfnd_attach_pkg --> xxfnd_documents
     xxfnd_attach_pkg --> xxfnd_entity_containers
     xxfnd_attach_pkg --> xxfnd_error_pkg
+    xxfnd_attach_pkg --> xxfnd_feature_pages
+    xxfnd_attach_pkg --> xxfnd_features
     xxfnd_attach_pkg --> xxfnd_integration_pkg
+    xxfnd_attach_pkg --> xxfnd_privileges
+    xxfnd_attach_pkg --> xxfnd_role_privileges
     xxfnd_attach_pkg --> xxfnd_servers
     xxfnd_attach_pkg --> xxfnd_storage_config
+    xxfnd_attach_pkg --> xxfnd_user_role_tree_v
     xxfnd_attach_pkg --> xxfnd_util_pkg
     xxfnd_attach_pkg --> xxfnd_vpd_pkg
     xxfnd_attached_documents --> xxfnd_ddl_pkg
@@ -40,6 +48,7 @@ graph LR
     xxfnd_attachment_blocks --> xxfnd_attachment_functions
     xxfnd_attachment_blocks --> xxfnd_ddl_pkg
     xxfnd_attachment_functions --> xxfnd_ddl_pkg
+    xxfnd_category_tab --> xxfnd_category_row
     xxfnd_doc_category_usages --> xxfnd_attachment_functions
     xxfnd_doc_category_usages --> xxfnd_ddl_pkg
     xxfnd_doc_category_usages --> xxfnd_document_categories

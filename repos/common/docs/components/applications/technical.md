@@ -106,6 +106,7 @@ One register of every application: COMMON knows each application, its APEX ID an
 - `tests/common_apps_ui.py`
 - `tests/r111_common_pending_test.sql`
 - `tests/r145_feature_structure_test.sql`
+- `tests/r149_master_data_submit_test.sql`
 - `tests/r78_common_test.sql`
 - `tests/r78_modules_ui.py`
 - `tests/r79_security_test.sql`

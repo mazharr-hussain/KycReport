@@ -88,6 +88,7 @@ One set of users, roles and privileges for every application, and one place for 
     - `db/scripts/41d-approval-groups/01-register-process-pages.sql`
     - `db/scripts/41g-data-tools/01-register-data-tools-feature.sql`
     - `db/scripts/42-feature-structure/00-features-belong-to-common.sql`
+    - `db/scripts/42-feature-structure/00a-stale-page-registrations.sql`
     - `db/scripts/42-feature-structure/01-documents-into-attachments.sql`
     - `db/scripts/42-feature-structure/02-communications-notifications.sql`
     - `db/scripts/42-feature-structure/03-feedback.sql`
@@ -113,6 +114,7 @@ One set of users, roles and privileges for every application, and one place for 
 - `tests/r111_common_pending_test.sql`
 - `tests/r123_common_test.sql`
 - `tests/r145_feature_structure_test.sql`
+- `tests/r149_master_data_submit_test.sql`
 - `tests/r78_common_test.sql`
 - `tests/r79_security_test.sql`
 - `tests/r79_security_ui.py`
