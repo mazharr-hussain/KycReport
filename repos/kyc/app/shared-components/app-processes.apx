@@ -157,3 +157,39 @@ appProcess GET_ADD_DOCS_URL (
         point: ajaxCallback
     }
 )
+
+appProcess GET_REPLACE_DOC_URL (
+    name: GET_REPLACE_DOC_URL
+    type: executeCode
+    source {
+        language: plsql
+        plsqlCode:
+            ```plsql
+            -- release 121 (#410): the URL of COMMON's Document dialog (page 48, replace with a new version) for one document of a
+            -- request (X01 = the attached document; kyc-app.js opens it over the page). Only while the request can be edited and
+            -- the page registration allows an update; the document must belong to a request.
+            declare
+                l_id  number := to_number(apex_application.g_x01);
+                l_pk1 xxfnd_attached_documents.pk1_value%type;
+            begin
+                apex_json.open_object;
+                select pk1_value into l_pk1
+                  from xxfnd_attached_documents
+                 where attached_document_id = l_id and entity_name = 'XXCMP_REQUESTS' and expiration_date is null;
+                if xxcmp_request_pkg.is_editable(to_number(l_pk1)) = 'Y'
+                   and xxfnd_attach_pkg.block_permission(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', 'UPDATE') = 'Y' then
+                    apex_json.write('url', apex_page.get_url(
+                        p_application => 'COMMON', p_page => 48, p_clear_cache => '48',
+                        p_items  => 'P48_APP_ALIAS,P48_SOURCE_PAGE,P48_SOURCE_REGION,P48_ENTITY_NAME,P48_PK1_VALUE,P48_ATTACHED_DOCUMENT_ID',
+                        p_values => :APP_ALIAS || ',203,request_attachments,XXCMP_REQUESTS,' || l_pk1 || ',' || l_id));
+                end if;
+                apex_json.close_object;
+            end;
+            ```
+    }
+    execution {
+        sequence: 60
+        point: ajaxCallback
+    }
+)
+

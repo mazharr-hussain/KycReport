@@ -1034,11 +1034,14 @@ create or replace package body xxcmp_request_pkg as
                     else 'neutral' end;
     end status_tone;
 
+    -- KYC 121 (#409): the Risk review wording - the counterparty (individual or company) by name
     function submit_message(p_request_id in number) return varchar2 is
+        l_req xxcmp_requests%rowtype := get_request(p_request_id);
     begin
-        return case when get_request(p_request_id).request_status = 'NOT_REQUIRED'
+        return case when l_req.request_status = 'NOT_REQUIRED'
                     then 'KYC is not needed. Kindly proceed.'
-                    else 'The request is submitted for KYC report.' end;
+                    else 'The KYC request for ' || l_req.party_name
+                         || ' has been submitted for the Risk Management Division review' end;
     end submit_message;
 
     procedure open_case(p_request_id in number) is

@@ -75,3 +75,12 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 ## Change - Documents on the last step only (KYC 120)
 
 - On Create Request, Add Document, the Documents list (with Remove) and the Document Checklist are on step 3 (Review and Submit) only, not on the Counterparty and Questions steps. The request pages keep Documents.
+
+## Change - Submit message (KYC 121, #409)
+
+- After Submit the user lands on the KYC Requests list with the message "The KYC request for [name of the individual or company] has been submitted for the Risk Management Division review". A request closed as KYC Not Required keeps "KYC is not needed. Kindly proceed."
+
+## Change - Replace a document (KYC 121, #410)
+
+- On the documents of a request (Create Request step 3, and where the request can still be edited, e.g. when information is asked for) each file has Replace and Remove. Replace opens COMMON's Document dialog over the page: the requester chooses the new file (and, if needed, the issue and expiry dates); the earlier versions are kept and the list refreshes when the dialog closes. Allowed only while the request can be edited and as the page registration permits an update (COMMON 147, #412).
+
