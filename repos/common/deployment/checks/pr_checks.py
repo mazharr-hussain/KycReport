@@ -103,6 +103,12 @@ def apex_security():
             warnings.append(f'{rel}: page access protection is unrestricted (use argumentsMustHaveChecksum unless intended)')
         if re.search(r'\n\s+inline:', txt):
             warnings.append(f'{rel}: inline CSS / JavaScript on the page (use the theme / a static file)')
+        # I-428: APEX reads a list-of-values query that starts with a comment as a PL/SQL function body (PLS-00428 on the page)
+        if re.search(r'lov \{\s*type: sqlQuery\s*sqlQuery:\s*```sql\n\s*--', txt):
+            warnings.append(f'{rel}: a list of values query starts with a comment (APEX treats it as PL/SQL: begin the query with SELECT)')
+        # I-428: EXISTS cannot be used in a PL/SQL expression (PLS-00204 when the page renders): use the rows returned condition
+        if re.search(r'plsqlExpression:\s*```plsql\n(?:\s*--[^\n]*\n)*\s*(not\s+)?exists\s*\(', txt, re.I):
+            errors.append(f'{rel}: a PL/SQL expression uses EXISTS (PLS-00204 at run time: use the "rows returned" condition)')
 
 
 def plsql_rules():

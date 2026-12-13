@@ -135,7 +135,6 @@ page 49 (
             type: sqlQuerySingleValue
             sqlQuerySingleValue:
                 ```sql
-                -- release 149 (#422): the categories that expire (they show Expiry Date and Issue Date)
                 select xxfnd_attach_pkg.date_categories('EXPIRY') from dual
                 ```
         }
@@ -154,7 +153,6 @@ page 49 (
             type: sqlQuerySingleValue
             sqlQuerySingleValue:
                 ```sql
-                -- release 149 (#422): the categories with a maximum age (they show Issue Date)
                 select xxfnd_attach_pkg.date_categories('AGE') from dual
                 ```
         }
@@ -172,7 +170,6 @@ page 49 (
             type: sqlQuery
             sqlQuery:
                 ```sql
-                -- release 149 (#423): the categories come from COMMON's routine, decided by the user's roles for the calling page
                 select c.category_name as display_value, c.category_code as return_value
                   from table(xxfnd_attach_pkg.categories_for(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE))) c
                  order by c.category_name
