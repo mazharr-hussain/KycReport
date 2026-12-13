@@ -397,7 +397,7 @@ page 162 (
 
     button create (
         buttonName: CREATE
-        label: Create
+        label: Save as Draft
         layout {
             sequence: 20
             region: @form
@@ -424,7 +424,7 @@ page 162 (
 
     button save (
         buttonName: SAVE
-        label: Save
+        label: Save as Draft
         layout {
             sequence: 30
             region: @form
@@ -451,7 +451,7 @@ page 162 (
 
     button submit-approval (
         buttonName: SUBMIT_APPROVAL
-        label: Submit Answer Changes for Approval
+        label: Submit
         layout {
             sequence: 40
             region: @form
@@ -925,8 +925,9 @@ page 162 (
             language: plsql
             plsqlCode:
                 ```plsql
-                -- All draft or rejected answers of this question become one approval task.
-                xxfnd_approval_pkg.request('XXCMP_QUESTIONS', :P162_QUESTION_ID);
+                -- All draft or rejected answers of this question are submitted together (release 122, I-414): COMMON decides -
+                -- approval on = one approval task, approval off = approved at once
+                xxfnd_approval_pkg.submit_change('XXCMP_QUESTIONS', :P162_QUESTION_ID);
                 ```
         }
         execution {
@@ -934,7 +935,7 @@ page 162 (
             point: processing
         }
         successMessage {
-            successMessage: Answer changes submitted for approval.
+            successMessage: Answer changes submitted.
         }
         serverSideCondition {
             whenButtonPressed: @submit-approval

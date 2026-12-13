@@ -64,4 +64,352 @@ page 10010 (
         }
     )
 
+    region you (
+        name: Your Details
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select u.user_name, u.full_name, u.user_type,
+                       case when u.enabled_flag = 'Y' then 'Active' else 'Disabled' end as account_state
+                  from xxfnd_users u
+                 where u.user_name = xxfnd_util_pkg.current_user
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: BODY
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: you
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--horizontalBorders
+            ]
+        }
+        pagination {
+            type: rowRangesXToYOfZWithPagination
+        }
+        reportLayout {
+            numberOfRowsType: staticValue
+            numberOfRows: 100
+        }
+        messages {
+            whenNoDataFound: Nothing is assigned to you.
+        }
+
+        column USER_NAME (
+            type: plainText
+            heading {
+                heading: User
+            }
+            layout {
+                sequence: 10
+            }
+        )
+
+        column FULL_NAME (
+            type: plainText
+            heading {
+                heading: Name
+            }
+            layout {
+                sequence: 20
+            }
+        )
+
+        column USER_TYPE (
+            type: plainText
+            heading {
+                heading: Type
+            }
+            layout {
+                sequence: 30
+            }
+        )
+
+        column ACCOUNT_STATE (
+            type: plainText
+            heading {
+                heading: Account
+            }
+            layout {
+                sequence: 40
+            }
+        )
+    )
+
+    region your_roles (
+        name: Your Roles
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select r.role_name, r.application_code as application,
+                       r.start_date_active as from_date, r.end_date_active as to_date,
+                       case when r.active_flag = 'Y' then 'Active' else 'Not active' end as state
+                  from xxfnd_user_roles_v r
+                 where r.user_name = xxfnd_util_pkg.current_user
+                 order by r.application_code, r.role_name
+                ```
+        }
+        layout {
+            sequence: 40
+            slot: BODY
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: your_roles
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--horizontalBorders
+            ]
+        }
+        pagination {
+            type: rowRangesXToYOfZWithPagination
+        }
+        reportLayout {
+            numberOfRowsType: staticValue
+            numberOfRows: 100
+        }
+        messages {
+            whenNoDataFound: Nothing is assigned to you.
+        }
+
+        column ROLE_NAME (
+            type: plainText
+            heading {
+                heading: Role
+            }
+            layout {
+                sequence: 10
+            }
+        )
+
+        column APPLICATION (
+            type: plainText
+            heading {
+                heading: Application
+            }
+            layout {
+                sequence: 20
+            }
+        )
+
+        column FROM_DATE (
+            type: plainText
+            heading {
+                heading: From
+            }
+            layout {
+                sequence: 30
+            }
+        )
+
+        column TO_DATE (
+            type: plainText
+            heading {
+                heading: To
+            }
+            layout {
+                sequence: 40
+            }
+        )
+
+        column STATE (
+            type: plainText
+            heading {
+                heading: State
+            }
+            layout {
+                sequence: 50
+            }
+        )
+    )
+
+    region your_privileges (
+        name: Your Privileges
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select distinct f.feature_name as feature, p.privilege_name as privilege, r.role_name as through_role
+                  from xxfnd_user_role_tree_v t
+                  join xxfnd_role_privileges rp on rp.role_code = t.role_code
+                  join xxfnd_privileges p on p.privilege_code = rp.privilege_code
+                  join xxfnd_features f on f.feature_code = p.feature_code
+                  left join xxfnd_roles r on r.role_code = t.assigned_role_code
+                 where t.user_name = xxfnd_util_pkg.current_user
+                   and t.active_flag = 'Y'
+                   and f.enabled_flag = 'Y'
+                 order by 1, 2
+                ```
+        }
+        layout {
+            sequence: 50
+            slot: BODY
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: your_privileges
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--horizontalBorders
+            ]
+        }
+        pagination {
+            type: rowRangesXToYOfZWithPagination
+        }
+        reportLayout {
+            numberOfRowsType: staticValue
+            numberOfRows: 100
+        }
+        messages {
+            whenNoDataFound: Nothing is assigned to you.
+        }
+
+        column FEATURE (
+            type: plainText
+            heading {
+                heading: Feature
+            }
+            layout {
+                sequence: 10
+            }
+        )
+
+        column PRIVILEGE (
+            type: plainText
+            heading {
+                heading: Privilege
+            }
+            layout {
+                sequence: 20
+            }
+        )
+
+        column THROUGH_ROLE (
+            type: plainText
+            heading {
+                heading: Through role
+            }
+            layout {
+                sequence: 30
+            }
+        )
+    )
+
+    region your_data_access (
+        name: Your Data Access
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select d.object_name as data, d.access_level, d.value_code as value, d.granted_by_role_code as through_role
+                  from xxfnd_user_data_access_v d
+                 where d.user_name = xxfnd_util_pkg.current_user
+                 order by 1, 2, 3
+                ```
+        }
+        layout {
+            sequence: 60
+            slot: BODY
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: your_data_access
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--horizontalBorders
+            ]
+        }
+        pagination {
+            type: rowRangesXToYOfZWithPagination
+        }
+        reportLayout {
+            numberOfRowsType: staticValue
+            numberOfRows: 100
+        }
+        messages {
+            whenNoDataFound: Nothing is assigned to you.
+        }
+
+        column DATA (
+            type: plainText
+            heading {
+                heading: Data
+            }
+            layout {
+                sequence: 10
+            }
+        )
+
+        column ACCESS_LEVEL (
+            type: plainText
+            heading {
+                heading: Access
+            }
+            layout {
+                sequence: 20
+            }
+        )
+
+        column VALUE (
+            type: plainText
+            heading {
+                heading: Value
+            }
+            layout {
+                sequence: 30
+            }
+        )
+
+        column THROUGH_ROLE (
+            type: plainText
+            heading {
+                heading: Through role
+            }
+            layout {
+                sequence: 40
+            }
+        )
+    )
+
 )
