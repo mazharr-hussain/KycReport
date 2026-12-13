@@ -810,25 +810,35 @@ create or replace package body xxfnd_attach_pkg as
                               p_action           in varchar2) return varchar2 is
         l_flag varchar2(1);
     begin
-        select case upper(p_action)
-                 when 'INSERT' then be.insert_allowed_flag
-                 when 'UPDATE' then be.update_allowed_flag
-                 when 'DELETE' then be.delete_allowed_flag
-               end
-          into l_flag
-          from xxfnd_attachment_functions f
-          join xxfnd_attachment_blocks b      on b.function_code = f.function_code
-          join xxfnd_attachment_blk_entities be
-            on be.function_code = b.function_code and be.block_code = b.block_code
-         where upper(f.apex_app_alias) = upper(p_app_alias)
-           and f.apex_page_id = p_page_id
-           and f.enabled_flag = 'Y'
-           and lower(b.region_static_id) = lower(p_region_static_id)
-           and be.entity_name = p_entity_name;
+        -- release 151 (#439): the registration of the calling page is setup data of the calling application; the user of
+        -- the COMMON dialog (page 49, page 47) may not read another application's setup under the scope rule, so it is read
+        -- as COMMON. Who may add is decided by this registration and by the record the user can see (RECORD_VISIBLE).
+        xxfnd_vpd_pkg.begin_trusted;
+        begin
+            select case upper(p_action)
+                     when 'INSERT' then be.insert_allowed_flag
+                     when 'UPDATE' then be.update_allowed_flag
+                     when 'DELETE' then be.delete_allowed_flag
+                   end
+              into l_flag
+              from xxfnd_attachment_functions f
+              join xxfnd_attachment_blocks b      on b.function_code = f.function_code
+              join xxfnd_attachment_blk_entities be
+                on be.function_code = b.function_code and be.block_code = b.block_code
+             where upper(f.apex_app_alias) = upper(p_app_alias)
+               and f.apex_page_id = p_page_id
+               and f.enabled_flag = 'Y'
+               and lower(b.region_static_id) = lower(p_region_static_id)
+               and be.entity_name = p_entity_name;
+        exception
+            when no_data_found then
+                l_flag := null;
+            when others then
+                xxfnd_vpd_pkg.end_trusted;
+                raise;
+        end;
+        xxfnd_vpd_pkg.end_trusted;
         return nvl(l_flag, 'N');
-    exception
-        when no_data_found then
-            return 'N';
     end block_permission;
 
     function category_allowed(p_app_alias in varchar2, p_page_id in number,
@@ -1133,11 +1143,29 @@ create or replace package body xxfnd_attach_pkg as
         l_seq      number;
         l_container varchar2(500);
     begin
-        check_entity(p_entity_name);
-        check_category_rules(p_category_code, p_document_date, p_expiry_date);
+        -- release 151 (#439): the entity, category and storage rules are setup data (of the calling application and COMMON);
+        -- they are read as COMMON, after the calling page has authorised the user (ASSERT_CHANGE)
+        begin
+            xxfnd_vpd_pkg.begin_trusted;
+            check_entity(p_entity_name);
+            check_category_rules(p_category_code, p_document_date, p_expiry_date);
+            xxfnd_vpd_pkg.end_trusted;
+        exception
+            when others then
+                xxfnd_vpd_pkg.end_trusted;
+                raise;
+        end;
         get_temp_file(p_temp_file_name, l_blob, l_filename, l_mime);
-        check_upload(p_page_id, p_category_code, l_filename, l_blob);
-        l_cfg := resolve_storage(p_entity_name, p_category_code);
+        begin
+            xxfnd_vpd_pkg.begin_trusted;
+            check_upload(p_page_id, p_category_code, l_filename, l_blob);
+            l_cfg := resolve_storage(p_entity_name, p_category_code);
+            xxfnd_vpd_pkg.end_trusted;
+        exception
+            when others then
+                xxfnd_vpd_pkg.end_trusted;
+                raise;
+        end;
 
         l_stored := store_file(l_cfg, p_entity_name, p_pk1_value, p_pk2_value, p_pk3_value, p_pk4_value,
                                p_pk5_value, p_category_code, l_blob, l_filename, l_mime,
@@ -1182,8 +1210,16 @@ create or replace package body xxfnd_attach_pkg as
         l_att_id number;
         l_seq    number;
     begin
-        check_entity(p_entity_name);
-        check_category_rules(p_category_code, null, null);
+        begin
+            xxfnd_vpd_pkg.begin_trusted;   -- release 151 (#439): setup read as COMMON, as in ADD_FILE
+            check_entity(p_entity_name);
+            check_category_rules(p_category_code, null, null);
+            xxfnd_vpd_pkg.end_trusted;
+        exception
+            when others then
+                xxfnd_vpd_pkg.end_trusted;
+                raise;
+        end;
         if p_datatype_code not in ('SHORT_TEXT','LONG_TEXT','WEB_PAGE') then
             raise_application_error(-20312, 'Use ADD_FILE for files.');
         end if;
@@ -1351,7 +1387,17 @@ create or replace package body xxfnd_attach_pkg as
         l_ent xxfnd_document_entities%rowtype;
         l_n   pls_integer;
     begin
-        select * into l_ent from xxfnd_document_entities where entity_name = upper(p_entity_name) and enabled_flag = 'Y';
+        -- release 151 (#439): the entity registration is setup data (read as COMMON); the record itself is read under the
+        -- user's data security below - the user must be able to see the request / party the documents belong to
+        xxfnd_vpd_pkg.begin_trusted;
+        begin
+            select * into l_ent from xxfnd_document_entities where entity_name = upper(p_entity_name) and enabled_flag = 'Y';
+        exception
+            when others then
+                xxfnd_vpd_pkg.end_trusted;
+                raise;
+        end;
+        xxfnd_vpd_pkg.end_trusted;
         -- the entity's table and key come from the registry only; the row is read under the user's data security
         execute immediate 'select count(*) from ' || xxfnd_util_pkg.qualified(l_ent.table_name)
                        || ' where to_char(' || dbms_assert.simple_sql_name(l_ent.pk1_column) || ') = :k'
