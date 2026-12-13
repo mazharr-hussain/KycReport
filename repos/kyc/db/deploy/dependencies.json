@@ -836,8 +836,7 @@
   "apex:KYC:pages/p00139-mandatory-document-rule.apx": [
    "xxcmp_attachment_rules",
    "xxfnd_approval_pkg",
-   "xxfnd_audit_pkg",
-   "xxfnd_util_pkg"
+   "xxfnd_audit_pkg"
   ],
   "apex:KYC:pages/p00160-questionnaires.apx": [
    "xxcmp_questionnaires",
@@ -1047,17 +1046,7 @@
    "xxfnd_lookup_pkg"
   ],
   "apex:KYC:pages/p09999-login.apx": [],
-  "apex:KYC:pages/p10010-about.apx": [
-   "xxfnd_features",
-   "xxfnd_privileges",
-   "xxfnd_role_privileges",
-   "xxfnd_roles",
-   "xxfnd_user_data_access_v",
-   "xxfnd_user_role_tree_v",
-   "xxfnd_user_roles_v",
-   "xxfnd_users",
-   "xxfnd_util_pkg"
-  ],
+  "apex:KYC:pages/p10010-about.apx": [],
   "apex:KYC:shared-components/app-items.apx": [],
   "apex:KYC:shared-components/app-processes.apx": [
    "xxcmp_parties",
