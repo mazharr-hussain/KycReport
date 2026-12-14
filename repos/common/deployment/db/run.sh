@@ -887,9 +887,10 @@ ci_password() { S ADMIN "$HERE/ci-password.sql" check ci_user="$CI_USER" ci_pw="
 # alone (a new one would lock the other job out)
 # N.0 of each database job: the pipeline user's new password (job 8 signs in as ADMIN only)
 # (job 9 calls run.sh twice: finalize 9.0, then docs 9.3 - its documentation steps are 9.3a and 9.3b)
-case ${1:-} in setup) n=3.0 ;; quick) n=4.0 ;; fresh) n=5.0 ;; upgrade) n=6.0 ;; kyc-install) n=6k.0 ;; test) n=7.0 ;; finalize) n=9.0 ;; docs) n=9.3 ;; *) n=0.0 ;; esac
-# kyc-test / kyc-ui (I-423): run in the same job as test / ui, after them - the password of the job is not changed again
-if [ "${1:-}" != ui ] && [ "${1:-}" != kyc-test ] && [ "${1:-}" != kyc-ui ]; then step "$n-ci-password" ci_password; fi
+case ${1:-} in setup) n=3.0 ;; quick) n=4.0 ;; fresh) n=5.0 ;; upgrade) n=6.0 ;; kyc-install) n=6k.0 ;; kyc-test) n=7.6 ;; test) n=7.0 ;; finalize) n=9.0 ;; docs) n=9.3 ;; *) n=0.0 ;; esac
+# kyc-ui (I-423) runs in the ui job and never signs in as the pipeline user. kyc-test is its own run.sh process with its own
+# random password (CI_PW above), so it sets it like every database job (7.6-ci-password) - else its XXCUS sessions are denied (ORA-01017)
+if [ "${1:-}" != ui ] && [ "${1:-}" != kyc-ui ]; then step "$n-ci-password" ci_password; fi
 if [ "${1:-}" = ui ] || [ "${1:-}" = kyc-ui ]; then   # H1: the test users' password of this run (random, masked, never in git or a file)
   UI_PW="Ui$(openssl rand -hex 10)Z9"
   echo "::add-mask::$UI_PW"
