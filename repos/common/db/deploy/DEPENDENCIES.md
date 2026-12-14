@@ -871,7 +871,7 @@ table - feature `reference-data` - `common/features/reference-data/db/tables/xxf
 package spec - feature `security` - `common/features/security/db/package_specs/xxfnd_vpd_pkg.pks`
 
 - **Uses (body)**: xxfnd_application_pkg, xxfnd_applications, xxfnd_assignment_values, xxfnd_data_dimensions, xxfnd_data_objects, xxfnd_data_rule_assignments, xxfnd_data_security_rules, xxfnd_error_pkg, xxfnd_privilege_pkg, xxfnd_role_data_access, xxfnd_roles, xxfnd_user_data_access_v, xxfnd_user_roles, xxfnd_user_roles_v, xxfnd_users, xxfnd_util_pkg, xxfnd_wf_delegations, xxhr_organizations
-- **Used by**: apex:COMMON:pages/p00106-role.apx, apex:COMMON:pages/p00180-data-security.apx, apex:COMMON:pages/p00181-data-security-rule.apx, apex:COMMON:pages/p00183-assign.apx, apex:COMMON:pages/p00184-data-access-values.apx, apex:COMMON:pages/p00186-organizations.apx, xxcmp_case_pkg [KYC], xxcmp_monitor_pkg [KYC], xxcmp_party_pkg [KYC], xxcmp_request_pkg [KYC], xxcmp_risk_pkg [KYC], xxcmp_test_data_pkg [KYC], xxfnd_application_pkg, xxfnd_approval_pkg, xxfnd_approval_rule_pkg, xxfnd_attach_pkg, xxfnd_data_model_pkg, xxfnd_data_security_rules, xxfnd_notify_pkg, xxfnd_privilege_pkg, xxfnd_rfi_pkg, xxfnd_schema_pkg, xxfnd_share_pkg, xxfnd_user_pkg, xxfnd_workflow_pkg
+- **Used by**: apex:COMMON:pages/p00049-add-documents.apx, apex:COMMON:pages/p00106-role.apx, apex:COMMON:pages/p00180-data-security.apx, apex:COMMON:pages/p00181-data-security-rule.apx, apex:COMMON:pages/p00183-assign.apx, apex:COMMON:pages/p00184-data-access-values.apx, apex:COMMON:pages/p00186-organizations.apx, xxcmp_case_pkg [KYC], xxcmp_monitor_pkg [KYC], xxcmp_party_pkg [KYC], xxcmp_request_pkg [KYC], xxcmp_risk_pkg [KYC], xxcmp_test_data_pkg [KYC], xxfnd_application_pkg, xxfnd_approval_pkg, xxfnd_approval_rule_pkg, xxfnd_attach_pkg, xxfnd_data_model_pkg, xxfnd_data_security_rules, xxfnd_notify_pkg, xxfnd_privilege_pkg, xxfnd_rfi_pkg, xxfnd_schema_pkg, xxfnd_share_pkg, xxfnd_user_pkg, xxfnd_workflow_pkg
 
 ## xxfnd_wf_delegations
 table - feature `workflow` - `common/features/workflow/db/tables/xxfnd_wf_delegations.sql`
@@ -929,7 +929,7 @@ table - feature `security` - `common/features/security/db/tables/xxhr_organizati
 - `apex:COMMON:pages/p00046-e-mail.apx`: xxfnd_communications, xxfnd_notify_pkg
 - `apex:COMMON:pages/p00047-attachments.apx`: xxfnd_attach_pkg, xxfnd_attached_documents_v
 - `apex:COMMON:pages/p00048-document.apx`: xxfnd_attach_pkg, xxfnd_attached_documents_v
-- `apex:COMMON:pages/p00049-add-documents.apx`: xxfnd_attach_pkg
+- `apex:COMMON:pages/p00049-add-documents.apx`: xxfnd_attach_pkg, xxfnd_vpd_pkg
 - `apex:COMMON:pages/p00050-provide-information.apx`: xxfnd_rfi_pkg
 - `apex:COMMON:pages/p00100-administration.apx`: xxfnd_application_pkg, xxfnd_nav_menu_v
 - `apex:COMMON:pages/p00101-lookups.apx`: xxfnd_lookup_pkg, xxfnd_lookup_types, xxfnd_lookup_values
