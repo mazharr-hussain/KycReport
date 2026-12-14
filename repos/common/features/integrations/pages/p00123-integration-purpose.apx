@@ -261,7 +261,6 @@ page 123 (
             type: sqlQuery
             sqlQuery:
                 ```sql
-                -- release 112: the services of the REST Source Catalogs of the purpose's server
                 select cs.catalog_name || ' - ' || cs.service_name || ' (' || cs.url_endpoint || ')' as display_value,
                        cs.service_id as return_value
                   from apex_rest_catalog_services cs
