@@ -113,7 +113,7 @@ expect "test-reuse-scans-passed: nothing changed - fixtures only" grep -qx 'NONE
 expect "test-full: every test file ran, none dropped" \
   test "$(grep -c . "$W/logs-test-full/tests-expected")" -gt 10 -a "$(grep -c . "$W/logs-test-full/tests-ran")" = "$(grep -c . "$W/logs-test-full/tests-expected")"
 # I-423: after a COMMON PR the tests of KYC (installed on the same database) run in job 7, its pages in job 8
-APP_DIR=repos/kyc scenario kyc-install-after-common 0 - "6k.0-kyc-record-tables 6k.1-kyc-prerequisites 6k.2-kyc-remove-app 6k.2a-kyc-remove-test-accounts 6k.3-kyc-install 6k.4-kyc-test-data 6k.5-kyc-online-validation" -- kyc-install
+APP_DIR=repos/kyc scenario kyc-install-after-common 0 - "6k.0-kyc-record-tables 6k.0a-kyc-grants 6k.1-kyc-prerequisites 6k.2-kyc-remove-app 6k.2a-kyc-remove-test-accounts 6k.3-kyc-install 6k.4-kyc-test-data 6k.5-kyc-online-validation" -- kyc-install
 APP_DIR=repos/kyc DB_TESTS=ALL scenario kyc-tests-after-common 0 - "7.6a-kyc-installed 7.6-kyc-db-tests" -- kyc-test
 STUB_KYC=0 APP_DIR=repos/kyc scenario kyc-not-installed-skipped 0 - "7.6a-kyc-installed" -- kyc-test
 expect "kyc-not-installed-skipped: no KYC test ran" [ ! -f "$W/logs-kyc-not-installed-skipped/7.6-kyc-db-tests.log" ]

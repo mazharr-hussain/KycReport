@@ -759,6 +759,12 @@ test_passwords() {  # 8.2 (H1): this run's random password for every test user
 kyc_tables() {   # 6k.0: the pipeline's record tables of KYC (xxci_kyc_*): remove_app / record_objects need them
   S CI "$HERE/deployed.sql" check mode=get t="$XT" app_code="$APP_CODE" > "$LOG_DIR/record.txt" || { cat "$LOG_DIR/record.txt"; return 1; }
 }
+kyc_grants() {   # 6k.0a: COMMON's grants to the registered applications and the onboarding entry to the workspace schemas
+  # the COMMON install (5.2) runs before its application exists, so GRANT_ONBOARDING found no workspace and granted nothing
+  local schema
+  schema=$(sed -n 's/^APP_SCHEMA=\([A-Za-z0-9_]*\).*/\1/p' "$ROOT/repos/common/deployment/app.env")
+  ci_exec "$schema" "begin" "    xxfnd_share_pkg.grant_to_applications;" "    xxfnd_share_pkg.grant_onboarding;" "end;" "/"
+}
 kyc_installed() {   # I-423: KYC is tested after a COMMON PR only when the database holds it (registered in COMMON); else a notice
   local out schema
   schema=$(sed -n 's/^APP_SCHEMA=\([A-Za-z0-9_]*\).*/\1/p' "$ROOT/repos/common/deployment/app.env")
@@ -1032,6 +1038,7 @@ case ${1:?usage: run.sh setup|quick|fresh|upgrade <base-ref>|test|ui|kyc-install
     # always a fresh install of KYC's main: the database must hold KYC as it is now, on this COMMON (user decision: one release
     # fixes the issues and is validated against KYC too)
     step 6k.0-kyc-record-tables kyc_tables
+    step 6k.0a-kyc-grants kyc_grants
     step 6k.1-kyc-prerequisites prerequisites
     step 6k.2-kyc-remove-app remove_app
     step 6k.2a-kyc-remove-test-accounts remove_test_accounts
