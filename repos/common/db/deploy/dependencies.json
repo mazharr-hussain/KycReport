@@ -2178,6 +2178,7 @@
    "xxfnd_setup_rows_v"
   ],
   "xxfnd_vpd_pkg": [
+   "apex:COMMON:pages/p00049-add-documents.apx",
    "apex:COMMON:pages/p00106-role.apx",
    "apex:COMMON:pages/p00180-data-security.apx",
    "apex:COMMON:pages/p00181-data-security-rule.apx",
@@ -2337,7 +2338,8 @@
    "xxfnd_attached_documents_v"
   ],
   "apex:COMMON:pages/p00049-add-documents.apx": [
-   "xxfnd_attach_pkg"
+   "xxfnd_attach_pkg",
+   "xxfnd_vpd_pkg"
   ],
   "apex:COMMON:pages/p00050-provide-information.apx": [
    "xxfnd_rfi_pkg"

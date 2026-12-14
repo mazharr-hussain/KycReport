@@ -476,7 +476,6 @@ page 149 (
                 type: sqlQuery
                 sqlQuery:
                     ```sql
-                    -- the approval groups of this rule's process
                     select group_name as display_value, group_code as return_value
                       from xxfnd_approval_groups
                      where approval_type_code = :P149_APPROVAL_TYPE_CODE

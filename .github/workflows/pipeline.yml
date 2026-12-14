@@ -583,9 +583,53 @@ jobs:
         with:
           job: 6-upgrade
 
+  kyc-install:
+    name: 6k Install KYC (COMMON PR)
+    # a COMMON PR is validated against KYC too: KYC (main) is installed on top of this COMMON version, then jobs 7 and 8 test it
+    needs: [offline, db-setup, fresh, upgrade]
+    if: >-
+      !cancelled() && needs.offline.outputs.app == 'COMMON' && needs.db-setup.result == 'success' &&
+      (needs.db-setup.outputs.deploy == 'reuse' || needs.db-setup.outputs.deploy == 'retest' ||
+       (needs.db-setup.outputs.deploy == 'app' && needs.fresh.result == 'success') ||
+       (needs.offline.outputs.db_changed == 'false' && needs.fresh.result == 'success' && needs.upgrade.result == 'skipped') ||
+       needs.upgrade.result == 'success')
+    runs-on: ubuntu-24.04
+    environment: Oracle_Dev_DB
+    timeout-minutes: 30
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      APP_DIR: repos/kyc   # KYC: its app.env, its database scripts (committed, repos/kyc/db/deploy) and its built application
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: kyc-dist
+          path: repos/kyc/dist/app
+      - uses: ./.github/actions/setup-sqlcl
+        with:
+          oci-client: ${{ secrets.OCI_OIDC_CLIENT }}
+          oci-tenancy: ${{ secrets.OCI_TENANCY }}
+          oci-domain: ${{ vars.OCI_DOMAIN_URL }}
+          oci-region: ${{ vars.OCI_REGION }}
+          db-ocid: ${{ secrets.VAL_DB_OCID || vars.VAL_DB_OCID }}
+          admin-secret: ${{ secrets.VAL_ADMIN_SECRET_OCID || vars.VAL_ADMIN_SECRET_OCID }}
+          xxcus-secret: ${{ secrets.VAL_XXCUS_SECRET_OCID || vars.VAL_XXCUS_SECRET_OCID }}
+          wallet-secret: ${{ secrets.VAL_WALLET_SECRET_OCID || vars.VAL_WALLET_SECRET_OCID }}
+      - name: 6k.0-6k.5 Install KYC on this COMMON version (fresh, with its test data)
+        run: bash repos/common/deployment/db/run.sh kyc-install
+      - name: Step logs
+        if: always()
+        uses: ./.github/actions/job-logs
+        with:
+          job: 6k-kyc-install
+
   test:
     name: 7 DB tests and security
-    needs: [offline, db-setup, fresh, upgrade]
+    needs: [offline, db-setup, fresh, upgrade, kyc-install]
     # after the upgrade test; or after the fresh install when the database scripts are the base's (F); or straight
     # after job 3 when the database already holds this version (B)
     if: >-
@@ -654,7 +698,7 @@ jobs:
   ui:
     name: 8 Browser test and ZAP
     # G: in parallel with the DB tests - the browser and ZAP only read the application
-    needs: [offline, db-setup, fresh, upgrade]
+    needs: [offline, db-setup, fresh, upgrade, kyc-install]
     # after the upgrade test; or after the fresh install when the database scripts are the base's (F); or straight
     # after job 3 when the database already holds this version (B)
     if: >-
@@ -756,7 +800,7 @@ jobs:
 
   finalize:
     name: 9 Finalize the PR
-    needs: [offline, oci-setup, db-setup, quick, fresh, upgrade, test, ui]
+    needs: [offline, oci-setup, db-setup, quick, fresh, upgrade, kyc-install, test, ui]
     # always() so this required check can never be "skipped" (a skipped required check counts as passed);
     # the gate below fails it whenever an earlier job did not pass. I-094: not on a draft PR (nothing ran; a draft
     # cannot be merged, and "Ready for review" starts a new run whose check replaces this one)
@@ -792,6 +836,8 @@ jobs:
           [ "$DEPLOY" = patch ] || sed -i 's/^quick=skipped$/quick=success/' results.txt
           # F: the database scripts are the base's - job 6 is skipped on purpose after a passed fresh install
           if [ "$DB_CHANGED" = false ] && grep -q '^fresh=success$' results.txt; then sed -i 's/^upgrade=skipped$/upgrade=success/' results.txt; fi
+          # job 6k runs for a COMMON PR only
+          [ "${{ needs.offline.outputs.app }}" = COMMON ] || sed -i 's/^kyc-install=skipped$/kyc-install=success/' results.txt
           case $DEPLOY in
             reuse) sed -i -E 's/^(fresh|upgrade)=skipped$/\1=success/' results.txt ;;
             retest) grep -q '^test=success$' results.txt && sed -i -E 's/^(fresh|upgrade|ui)=skipped$/\1=success/' results.txt ;;   # the browser test passed for these pages
@@ -799,7 +845,7 @@ jobs:
             upgrade|upgraded) grep -q '^upgrade=success$' results.txt && sed -i 's/^fresh=skipped$/fresh=success/' results.txt ;;   # 6.0: job 5 passed earlier
           esac
           declare -A title=([offline]="1 Offline validation" [oci-setup]="2 OCI setup" [db-setup]="3 DB setup"
-                            [quick]="4 Quick check" [fresh]="5 Deploy fresh app" [upgrade]="6 Upgrade app" [test]="7 DB tests and security"
+                            [quick]="4 Quick check" [fresh]="5 Deploy fresh app" [upgrade]="6 Upgrade app" [kyc-install]="6k Install KYC" [test]="7 DB tests and security"
                             [ui]="8 Browser test and ZAP")
           # the job that stopped the pipeline: the first failed / cancelled one in flow order, else the first not passed
           bad=$(grep -m1 -E '=(failure|cancelled)$' results.txt || true)

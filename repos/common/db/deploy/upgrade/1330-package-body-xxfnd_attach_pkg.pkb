@@ -971,19 +971,15 @@ create or replace package body xxfnd_attach_pkg as
            or trunc(sysdate) not between l_cat.start_date_active and nvl(l_cat.end_date_active, trunc(sysdate)) then
             raise_application_error(-20303, 'Document category ' || p_category || ' is not active.');
         end if;
-        if l_cat.has_expiry_flag = 'Y' and p_expiry_date is null then
-            raise_application_error(-20304, 'Enter the expiry date for ' || l_cat.category_name || '.');
-        end if;
+        -- release 152 (#444): the dates are optional (no "enter the expiry / issue date" any more); a date that is entered
+        -- is still checked (not expired, not older than the category's maximum age)
         if p_expiry_date is not null and p_expiry_date < trunc(sysdate) then
             raise_application_error(-20305, 'This document has already expired.');
         end if;
-        if l_cat.max_age_days is not null then
-            if p_document_date is null then
-                raise_application_error(-20306, 'Enter the issue date for ' || l_cat.category_name || '.');
-            elsif p_document_date < trunc(sysdate) - l_cat.max_age_days then
-                raise_application_error(-20307, l_cat.category_name || ' must be issued within the last '
-                    || l_cat.max_age_days || ' days.');
-            end if;
+        if l_cat.max_age_days is not null and p_document_date is not null
+           and p_document_date < trunc(sysdate - l_cat.max_age_days) then
+            raise_application_error(-20307, l_cat.category_name || ' must be issued within the last '
+                || l_cat.max_age_days || ' days.');
         end if;
     end check_category_rules;
 
@@ -1441,6 +1437,35 @@ create or replace package body xxfnd_attach_pkg as
             raise;
     end add_files;
 
+    -- release 152 (#443): does the record the documents belong to exist? Read as COMMON, without the user's data security:
+    -- who may add is decided by the calling application (its own checks, before it opens the dialog), by the registration of
+    -- its page (BLOCK_PERMISSION) and by the arguments of the dialog, which carry a checksum the user cannot forge.
+    -- RECORD_VISIBLE (the user's own data security) stays for opening a document.
+    function record_exists(p_entity_name in varchar2, p_pk1_value in varchar2) return varchar2 is
+        l_ent xxfnd_document_entities%rowtype;
+        l_n   pls_integer := 0;
+    begin
+        xxfnd_vpd_pkg.begin_trusted;
+        begin
+            select * into l_ent from xxfnd_document_entities where entity_name = upper(p_entity_name) and enabled_flag = 'Y';
+            execute immediate 'select count(*) from ' || xxfnd_util_pkg.qualified(l_ent.table_name)
+                           || ' where to_char(' || dbms_assert.simple_sql_name(l_ent.pk1_column) || ') = :k'
+                into l_n using p_pk1_value;
+        exception
+            when no_data_found then
+                l_n := 0;
+            when others then
+                if sqlcode in (-942, -20130) then
+                    l_n := 0;   -- the table is not there or not shared with COMMON
+                else
+                    xxfnd_vpd_pkg.end_trusted;
+                    raise;
+                end if;
+        end;
+        xxfnd_vpd_pkg.end_trusted;
+        return case when l_n > 0 then 'Y' else 'N' end;
+    end record_exists;
+
     procedure assert_change(p_app_alias in varchar2, p_page_id in number, p_region_static_id in varchar2,
                             p_entity_name in varchar2, p_pk1_value in varchar2, p_action in varchar2,
                             p_attached_document_id in number default null) is
@@ -1452,7 +1477,7 @@ create or replace package body xxfnd_attach_pkg as
                and entity_name = upper(p_entity_name) and pk1_value = p_pk1_value and expiration_date is null;
         end if;
         if l_n = 0
-           or record_visible(p_entity_name, p_pk1_value) = 'N'
+           or record_exists(p_entity_name, p_pk1_value) = 'N'
            or block_permission(p_app_alias, p_page_id, p_region_static_id, upper(p_entity_name), upper(p_action)) = 'N' then
             raise_application_error(-20332, 'You are not allowed to change the documents of this record here.');
         end if;
