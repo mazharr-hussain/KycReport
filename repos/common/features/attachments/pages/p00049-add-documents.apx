@@ -18,7 +18,7 @@ page 49 (
     }
     help {
         helpText:
-            ```
+            ```html
             Add one or several files of one category to a record of any application without leaving the calling page.
             The calling application opens this page as a dialog (its alias, page, region, entity and key); the dialog
             closes when the files are kept and the calling page refreshes its documents. Who may add here is the
@@ -31,7 +31,7 @@ page 49 (
         type: staticContent
         layout {
             sequence: 20
-            slot: BODY
+            slot: contentBody
         }
         appearance {
             template: @/standard
@@ -41,18 +41,16 @@ page 49 (
             htmlDomId: add-docs
         }
     )
+
     region no-category (
         name: No category
         type: staticContent
         source {
-            htmlCode:
-                ```html
-                No document category is set up for this page. Ask an administrator to add one in Documents and Records.
-                ```
+            htmlCode: No document category is set up for this page. Ask an administrator to add one in Documents and Records.
         }
         layout {
             sequence: 15
-            slot: BODY
+            slot: contentBody
         }
         appearance {
             template: @/standard
@@ -63,85 +61,10 @@ page 49 (
         }
         serverSideCondition {
             type: noRowsReturned
-            sqlQuery:
-                ```sql
-                select 1 from table(xxfnd_attach_pkg.categories_for(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE)))
-                ```
+            sqlQuery: select 1 from table(xxfnd_attach_pkg.categories_for(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE)))
         }
     )
-    pageItem P49_APP_ALIAS (
-        type: hidden
-        layout {
-            sequence: 1
-            region: @doc
-            slot: regionBody
-        }
-        security {
-            sessionStateProtection: checksumRequiredSessionLevel
-        }
-    )
-    pageItem P49_SOURCE_PAGE (
-        type: hidden
-        layout {
-            sequence: 2
-            region: @doc
-            slot: regionBody
-        }
-        security {
-            sessionStateProtection: checksumRequiredSessionLevel
-        }
-    )
-    pageItem P49_SOURCE_REGION (
-        type: hidden
-        layout {
-            sequence: 3
-            region: @doc
-            slot: regionBody
-        }
-        security {
-            sessionStateProtection: checksumRequiredSessionLevel
-        }
-    )
-    pageItem P49_ENTITY_NAME (
-        type: hidden
-        layout {
-            sequence: 4
-            region: @doc
-            slot: regionBody
-        }
-        security {
-            sessionStateProtection: checksumRequiredSessionLevel
-        }
-    )
-    pageItem P49_PK1_VALUE (
-        type: hidden
-        layout {
-            sequence: 5
-            region: @doc
-            slot: regionBody
-        }
-        security {
-            sessionStateProtection: checksumRequiredSessionLevel
-        }
-    )
-    pageItem P49_EXPIRY_CODES (
-        type: hidden
-        layout {
-            sequence: 6
-            region: @doc
-            slot: regionBody
-        }
-        default {
-            type: sqlQuerySingleValue
-            sqlQuerySingleValue:
-                ```sql
-                select xxfnd_attach_pkg.date_categories('EXPIRY') from dual
-                ```
-        }
-        security {
-            sessionStateProtection: unrestricted
-        }
-    )
+
     pageItem P49_AGE_CODES (
         type: hidden
         layout {
@@ -153,13 +76,24 @@ page 49 (
             type: sqlQuerySingleValue
             sqlQuerySingleValue:
                 ```sql
+                -- release 149 (#422): the categories with a maximum age (they show Issue Date)
                 select xxfnd_attach_pkg.date_categories('AGE') from dual
                 ```
         }
+    )
+
+    pageItem P49_APP_ALIAS (
+        type: hidden
+        layout {
+            sequence: 1
+            region: @doc
+            slot: regionBody
+        }
         security {
-            sessionStateProtection: unrestricted
+            sessionStateProtection: checksumRequiredSessionLevel
         }
     )
+
     pageItem P49_CATEGORY_CODE (
         type: selectList
         label {
@@ -174,7 +108,6 @@ page 49 (
                   from table(xxfnd_attach_pkg.categories_for(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE))) c
                  order by c.category_name
                 ```
-            displayNullValue: true
             nullDisplayValue: - Select -
         }
         layout {
@@ -186,6 +119,7 @@ page 49 (
         appearance {
             template: @/required-above
             templateOptions: #DEFAULT#
+            height: 1
         }
         validation {
             valueRequired: true
@@ -194,39 +128,7 @@ page 49 (
             helpText: The category of the documents (those the calling page allows). All the files you add now get this category.
         }
     )
-    pageItem P49_FILES (
-        type: fileUpload
-        label {
-            label: Files
-            alignment: left
-        }
-        layout {
-            sequence: 20
-            region: @doc
-            slot: regionBody
-            alignment: left
-        }
-        appearance {
-            template: @/required-above
-            templateOptions: #DEFAULT#
-        }
-        display {
-            displayAs: blockDropzone
-            dropzoneTitle: Drop the files here
-            dropzoneDesc: or click to browse (several files can be chosen)
-        }
-        storage {
-            type: appTempFiles
-            allowMultipleFiles: true
-            purgeFileAt: endOfRequest
-        }
-        validation {
-            valueRequired: true
-        }
-        help {
-            helpText: One or several files to keep with the record. Each file becomes one document.
-        }
-    )
+
     pageItem P49_DOCUMENT_DATE (
         type: datePicker
         label {
@@ -244,9 +146,35 @@ page 49 (
             templateOptions: #DEFAULT#
         }
         help {
-            helpText: The date printed on the documents (optional; the category may require it).
+            helpText: The date printed on the documents (optional).
         }
     )
+
+    pageItem P49_ENTITY_NAME (
+        type: hidden
+        layout {
+            sequence: 4
+            region: @doc
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P49_EXPIRY_CODES (
+        type: hidden
+        layout {
+            sequence: 6
+            region: @doc
+            slot: regionBody
+        }
+        default {
+            type: sqlQuerySingleValue
+            sqlQuerySingleValue: select xxfnd_attach_pkg.date_categories('EXPIRY') from dual
+        }
+    )
+
     pageItem P49_EXPIRY_DATE (
         type: datePicker
         label {
@@ -264,16 +192,87 @@ page 49 (
             templateOptions: #DEFAULT#
         }
         help {
-            helpText: For documents that expire, such as passports and licences (optional; the category may require it).
+            helpText: For documents that expire, such as passports and licences (optional).
         }
     )
+
+    pageItem P49_FILES (
+        type: fileUpload
+        label {
+            label: Files
+            alignment: left
+        }
+        display {
+            displayAs: blockDropzone
+            dropzoneTitle: Drop the files here
+            dropzoneDesc: or click to browse (several files can be chosen)
+        }
+        storage {
+            type: appTempFiles
+            purgeFileAt: endOfRequest
+            allowMultipleFiles: true
+        }
+        layout {
+            sequence: 20
+            region: @doc
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-above
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+        help {
+            helpText: One or several files to keep with the record. Each file becomes one document.
+        }
+    )
+
+    pageItem P49_PK1_VALUE (
+        type: hidden
+        layout {
+            sequence: 5
+            region: @doc
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P49_SOURCE_PAGE (
+        type: hidden
+        layout {
+            sequence: 2
+            region: @doc
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P49_SOURCE_REGION (
+        type: hidden
+        layout {
+            sequence: 3
+            region: @doc
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
     button cancel (
         buttonName: CANCEL
         label: Cancel
         layout {
             sequence: 5
             region: @doc
-            slot: CLOSE
+            slot: close
         }
         appearance {
             buttonTemplate: @/text
@@ -283,80 +282,26 @@ page 49 (
             action: definedByDynamicAction
         }
     )
+
     button save (
         buttonName: SAVE
         label: Add
         layout {
             sequence: 10
             region: @doc
-            slot: CREATE
+            slot: create
         }
         appearance {
             buttonTemplate: @/text
             hot: true
             templateOptions: #DEFAULT#
         }
-        behavior {
-            action: submitPage
-        }
         serverSideCondition {
             type: rowsReturned
-            sqlQuery:
-                ```sql
-                select 1 from table(xxfnd_attach_pkg.categories_for(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE)))
-                ```
+            sqlQuery: select 1 from table(xxfnd_attach_pkg.categories_for(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE)))
         }
     )
-    process add-files (
-        name: Add the files
-        type: executeCode
-        source {
-            language: plsql
-            plsqlCode:
-                ```plsql
-                -- release 140: one call keeps all the files (all or none); the calling page's registration decides
-                declare
-                    l_n number;
-                begin
-                    xxfnd_attach_pkg.assert_change(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE), :P49_SOURCE_REGION, :P49_ENTITY_NAME,
-                                                   :P49_PK1_VALUE, 'INSERT');
-                    l_n := xxfnd_attach_pkg.add_files(p_entity_name     => :P49_ENTITY_NAME,
-                                                      p_pk1_value       => :P49_PK1_VALUE,
-                                                      p_category_code   => :P49_CATEGORY_CODE,
-                                                      p_temp_file_names => :P49_FILES,
-                                                      p_document_date   => to_date(:P49_DOCUMENT_DATE, 'DD-MON-YYYY'),
-                                                      p_expiry_date     => to_date(:P49_EXPIRY_DATE, 'DD-MON-YYYY'),
-                                                      p_page_id         => to_number(:P49_SOURCE_PAGE));
-                end;
-                ```
-        }
-        execution {
-            sequence: 10
-            point: processing
-        }
-        successMessage {
-            successMessage: The documents are kept with the record.
-        }
-        serverSideCondition {
-            type: requestIsContainedInValue
-            value: SAVE
-        }
-        security {
-            authorizationScheme: @signed-in-user
-        }
-    )
-    process close-dialog (
-        name: Close Dialog
-        type: closeDialog
-        execution {
-            sequence: 90
-            point: processing
-        }
-        serverSideCondition {
-            type: requestIsContainedInValue
-            value: SAVE
-        }
-    )
+
     dynamicAction cancel-dialog (
         name: Cancel Dialog
         execution {
@@ -367,53 +312,12 @@ page 49 (
             selectionType: button
             button: @cancel
         }
+
         action cancel-dialog-action (
             action: cancelDialog
             execution {
                 sequence: 10
                 fireOnInit: false
-            }
-        )
-    )
-
-    dynamicAction category-issue-date (
-        name: Issue Date only when the category needs it
-        execution {
-            sequence: 20
-        }
-        when {
-            event: change
-            selectionType: items
-            items: P49_CATEGORY_CODE
-        }
-        clientSideCondition {
-            type: jsExpression
-            javaScriptExpression: apex.items.P49_CATEGORY_CODE.value !== '' && ((apex.items.P49_EXPIRY_CODES.value || '') + ',' + (apex.items.P49_AGE_CODES.value || '')).split(',').indexOf(apex.items.P49_CATEGORY_CODE.value) > -1
-        }
-
-        action category-issue-date-show (
-            action: show
-            affectedElements {
-                selectionType: items
-                items: P49_DOCUMENT_DATE
-            }
-            execution {
-                sequence: 10
-                fireWhenEventResultIs: true
-                fireOnInit: true
-            }
-        )
-
-        action category-issue-date-hide (
-            action: hide
-            affectedElements {
-                selectionType: items
-                items: P49_DOCUMENT_DATE
-            }
-            execution {
-                sequence: 20
-                fireWhenEventResultIs: false
-                fireOnInit: true
             }
         )
 
@@ -425,7 +329,6 @@ page 49 (
             sequence: 30
         }
         when {
-            event: change
             selectionType: items
             items: P49_CATEGORY_CODE
         }
@@ -433,19 +336,6 @@ page 49 (
             type: jsExpression
             javaScriptExpression: apex.items.P49_CATEGORY_CODE.value !== '' && (apex.items.P49_EXPIRY_CODES.value || '').split(',').indexOf(apex.items.P49_CATEGORY_CODE.value) > -1
         }
-
-        action category-expiry-date-show (
-            action: show
-            affectedElements {
-                selectionType: items
-                items: P49_EXPIRY_DATE
-            }
-            execution {
-                sequence: 10
-                fireWhenEventResultIs: true
-                fireOnInit: true
-            }
-        )
 
         action category-expiry-date-hide (
             action: hide
@@ -456,10 +346,119 @@ page 49 (
             execution {
                 sequence: 20
                 fireWhenEventResultIs: false
-                fireOnInit: true
             }
         )
 
+        action category-expiry-date-show (
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P49_EXPIRY_DATE
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction category-issue-date (
+        name: Issue Date only when the category needs it
+        execution {
+            sequence: 20
+        }
+        when {
+            selectionType: items
+            items: P49_CATEGORY_CODE
+        }
+        clientSideCondition {
+            type: jsExpression
+            javaScriptExpression: apex.items.P49_CATEGORY_CODE.value !== '' && ((apex.items.P49_EXPIRY_CODES.value || '') + ',' + (apex.items.P49_AGE_CODES.value || '')).split(',').indexOf(apex.items.P49_CATEGORY_CODE.value) > -1
+        }
+
+        action category-issue-date-hide (
+            action: hide
+            affectedElements {
+                selectionType: items
+                items: P49_DOCUMENT_DATE
+            }
+            execution {
+                sequence: 20
+                fireWhenEventResultIs: false
+            }
+        )
+
+        action category-issue-date-show (
+            action: show
+            affectedElements {
+                selectionType: items
+                items: P49_DOCUMENT_DATE
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+    )
+
+    process add-files (
+        name: Add the files
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                    l_n number;
+                begin
+                    xxfnd_vpd_pkg.begin_trusted;
+                    xxfnd_attach_pkg.assert_change(:P49_APP_ALIAS, to_number(:P49_SOURCE_PAGE), :P49_SOURCE_REGION, :P49_ENTITY_NAME,
+                                                   :P49_PK1_VALUE, 'INSERT');
+                    l_n := xxfnd_attach_pkg.add_files(p_entity_name     => :P49_ENTITY_NAME,
+                                                      p_pk1_value       => :P49_PK1_VALUE,
+                                                      p_category_code   => :P49_CATEGORY_CODE,
+                                                      p_temp_file_names => :P49_FILES,
+                                                      p_document_date   => to_date(:P49_DOCUMENT_DATE, 'DD-MON-YYYY'),
+                                                      p_expiry_date     => to_date(:P49_EXPIRY_DATE, 'DD-MON-YYYY'),
+                                                      p_page_id         => to_number(:P49_SOURCE_PAGE));
+                    xxfnd_vpd_pkg.end_trusted;
+                exception
+                    when others then
+                        xxfnd_vpd_pkg.end_trusted;
+                        raise;
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+        }
+        successMessage {
+            successMessage: The documents are kept with the record.
+        }
+        advanced {
+            executionMappingIdentifier: 44204932772741160
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: SAVE
+        }
+        security {
+            authorizationScheme: @signed-in-user
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        execution {
+            sequence: 90
+        }
+        advanced {
+            executionMappingIdentifier: 44205049815741160
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: SAVE
+        }
     )
 
 )

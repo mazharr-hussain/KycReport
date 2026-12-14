@@ -306,7 +306,7 @@ page 133 (
             staticValue: N
         }
         help {
-            helpText: An expiry date is then required on upload.
+            helpText: An expiry date can then be entered on upload (optional).
         }
     )
 
