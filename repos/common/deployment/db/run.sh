@@ -756,6 +756,9 @@ apply_code() {   # 4.Q2 the changed code objects alone, in install order, in one
 test_passwords() {  # 8.2 (H1): this run's random password for every test user
   S ADMIN "$HERE/test-passwords.sql" check workspace="$WORKSPACE" users="$(test_user_names)" pw="$UI_PW"
 }
+kyc_tables() {   # 6k.0: the pipeline's record tables of KYC (xxci_kyc_*): remove_app / record_objects need them
+  S CI "$HERE/deployed.sql" check mode=get t="$XT" app_code="$APP_CODE" > "$LOG_DIR/record.txt" || { cat "$LOG_DIR/record.txt"; return 1; }
+}
 kyc_installed() {   # I-423: KYC is tested after a COMMON PR only when the database holds it (registered in COMMON); else a notice
   local out schema
   schema=$(sed -n 's/^APP_SCHEMA=\([A-Za-z0-9_]*\).*/\1/p' "$ROOT/repos/common/deployment/app.env")
@@ -763,7 +766,7 @@ kyc_installed() {   # I-423: KYC is tested after a COMMON PR only when the datab
   out=$(ci_exec ADMIN "set heading off feedback off pagesize 0" \
     "select 'KYC-REG ' || count(*) from $schema.xxfnd_applications where application_code = '$APP_CODE';") || { echo "$out"; return 1; }
   if grep -q '^KYC-REG [1-9]' <<< "$out"; then echo "KYC is installed on this database: it is tested"; return 0; fi
-  echo "info: KYC is not installed on this database - its tests are skipped (a KYC pull request installs it; the pipeline does not install KYC for a COMMON PR yet)"
+  echo "info: KYC is not installed on this database - its tests are skipped (a COMMON PR installs it in job 6k first; this means that job did not run)"
   : > "$LOG_DIR/kyc-absent"
 }
 ui_smoke() {    # 8.3 every page (on a pull request: its pages, PAGES from job 1) as each test user (Playwright: video, screenshots, trace)
@@ -878,7 +881,7 @@ ci_password() { S ADMIN "$HERE/ci-password.sql" check ci_user="$CI_USER" ci_pw="
 # alone (a new one would lock the other job out)
 # N.0 of each database job: the pipeline user's new password (job 8 signs in as ADMIN only)
 # (job 9 calls run.sh twice: finalize 9.0, then docs 9.3 - its documentation steps are 9.3a and 9.3b)
-case ${1:-} in setup) n=3.0 ;; quick) n=4.0 ;; fresh) n=5.0 ;; upgrade) n=6.0 ;; test) n=7.0 ;; finalize) n=9.0 ;; docs) n=9.3 ;; *) n=0.0 ;; esac
+case ${1:-} in setup) n=3.0 ;; quick) n=4.0 ;; fresh) n=5.0 ;; upgrade) n=6.0 ;; kyc-install) n=6k.0 ;; test) n=7.0 ;; finalize) n=9.0 ;; docs) n=9.3 ;; *) n=0.0 ;; esac
 # kyc-test / kyc-ui (I-423): run in the same job as test / ui, after them - the password of the job is not changed again
 if [ "${1:-}" != ui ] && [ "${1:-}" != kyc-test ] && [ "${1:-}" != kyc-ui ]; then step "$n-ci-password" ci_password; fi
 if [ "${1:-}" = ui ] || [ "${1:-}" = kyc-ui ]; then   # H1: the test users' password of this run (random, masked, never in git or a file)
@@ -886,7 +889,7 @@ if [ "${1:-}" = ui ] || [ "${1:-}" = kyc-ui ]; then   # H1: the test users' pass
   echo "::add-mask::$UI_PW"
   export UI_PW
 fi
-case ${1:?usage: run.sh setup|quick|fresh|upgrade <base-ref>|test|ui|kyc-test|kyc-ui|finalize <dir>|docs <dir>} in
+case ${1:?usage: run.sh setup|quick|fresh|upgrade <base-ref>|test|ui|kyc-install|kyc-test|kyc-ui|finalize <dir>|docs <dir>} in
   setup)
     step 3.1-start-db start_db
     step 3.2-bootstrap bootstrap
@@ -1024,6 +1027,17 @@ case ${1:?usage: run.sh setup|quick|fresh|upgrade <base-ref>|test|ui|kyc-test|ky
     step 8.3-browser-tests ui_smoke
     step 8.3a-page-errors page_errors
     if [ ! -s "$LOG_DIR/failed" ]; then record_passed ui ADMIN > /dev/null || true; fi
+    finish ;;
+  kyc-install)   # job 6k, COMMON PR only (APP_DIR=repos/kyc): KYC is installed on top of this COMMON version, before jobs 7 / 8 test it
+    # always a fresh install of KYC's main: the database must hold KYC as it is now, on this COMMON (user decision: one release
+    # fixes the issues and is validated against KYC too)
+    step 6k.0-kyc-record-tables kyc_tables
+    step 6k.1-kyc-prerequisites prerequisites
+    step 6k.2-kyc-remove-app remove_app
+    step 6k.2a-kyc-remove-test-accounts remove_test_accounts
+    step 6k.3-kyc-install deploy "$THIS" install
+    step 6k.4-kyc-test-data load_data "$THIS" strict
+    step 6k.5-kyc-online-validation validate_online
     finish ;;
   kyc-test)   # job 7 after test (I-423), COMMON PR only: the database tests of KYC, installed on the same database (APP_DIR=repos/kyc)
     # KYC is whatever the database holds from its last run; no version guard, no record - a COMMON change must not break it
