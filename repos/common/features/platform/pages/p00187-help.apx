@@ -111,9 +111,6 @@ page 187 (
             layout {
                 sequence: 10
             }
-            source {
-                dataType: STRING
-            }
         )
 
         column TITLE (
@@ -130,9 +127,6 @@ page 187 (
                     <strong>#TITLE#</strong>
                     ```
             }
-            source {
-                dataType: STRING
-            }
         )
 
         column SHOWN_TEXT (
@@ -148,9 +142,6 @@ page 187 (
                     ```html
                     <span style="white-space: pre-wrap">#SHOWN_TEXT#</span>
                     ```
-            }
-            source {
-                dataType: STRING
             }
         )
 
@@ -178,9 +169,6 @@ page 187 (
             }
             layout {
                 sequence: 50
-            }
-            source {
-                dataType: STRING
             }
         )
 
