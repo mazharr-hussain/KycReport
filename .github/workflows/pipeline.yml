@@ -919,7 +919,7 @@ jobs:
             if [ -f "$RUNNER_TEMP/training/$f/$f.mp4" ]; then cp "$RUNNER_TEMP/training/$f/$f.mp4" "$RUNNER_TEMP/training-videos/common-$f-training.mp4"; fi
           done
           echo "made=true" >> "$GITHUB_OUTPUT"
-          echo "- 9.1b training material: $(ls "$RUNNER_TEMP/training-videos" | wc -l) video(s); the documents are added to the PR by 9.2a" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 9.1b training material: $(find "$RUNNER_TEMP/training-videos" -name '*.mp4' | wc -l) video(s); the documents are added to the PR by 9.2a" >> "$GITHUB_STEP_SUMMARY"
       - name: 9.1a Draft GitHub Release (stays a draft - nothing is published, I-091)
         if: env.COMMON == 'true' && env.RELEASE != ''
         env:
