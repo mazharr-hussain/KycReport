@@ -763,7 +763,17 @@ kyc_grants() {   # 6k.0a: COMMON's grants to the registered applications and the
   # the COMMON install (5.2) runs before its application exists, so GRANT_ONBOARDING found no workspace and granted nothing
   local schema
   schema=$(sed -n 's/^APP_SCHEMA=\([A-Za-z0-9_]*\).*/\1/p' "$ROOT/repos/common/deployment/app.env")
-  ci_exec "$schema" "begin" "    xxfnd_share_pkg.grant_to_applications;" "    xxfnd_share_pkg.grant_onboarding;" "end;" "/"
+  # the application's schema ($APP_SCHEMA: KYC's) must hold EXECUTE on the onboarding package: GRANT_ONBOARDING gives it when it finds
+  # COMMON's workspace; when it did not (the 6k run of 30 Dec: PLS-00201 in 6k.1), it is granted here, and the result is printed
+  ci_exec "$schema" "set serveroutput on" "declare" "    l_n pls_integer;" "begin" \
+    "    xxfnd_share_pkg.grant_to_applications;" "    xxfnd_share_pkg.grant_onboarding;" \
+    "    select count(*) into l_n from user_tab_privs_made where table_name = 'XXFND_ONBOARD_PKG' and grantee = '$APP_SCHEMA' and privilege = 'EXECUTE';" \
+    "    if l_n = 0 then" \
+    "        execute immediate 'grant execute on xxfnd_onboard_pkg to $APP_SCHEMA';" \
+    "        dbms_output.put_line('GRANT_ONBOARDING did not reach $APP_SCHEMA: EXECUTE on XXFND_ONBOARD_PKG granted directly');" \
+    "    else" \
+    "        dbms_output.put_line('$APP_SCHEMA holds EXECUTE on XXFND_ONBOARD_PKG');" \
+    "    end if;" "end;" "/"
 }
 kyc_present() {   # 6k.1a: is KYC's APEX application on the database? (yes: re-register it; no: install it)
   local out
