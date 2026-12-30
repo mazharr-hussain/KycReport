@@ -785,7 +785,14 @@ kyc_present() {   # 6k.1a: is KYC's APEX application on the database? (yes: re-r
   : > "$LOG_DIR/kyc-missing"
 }
 kyc_reregister() {   # 6k.2: after COMMON was removed and installed again, KYC's setup in COMMON is registered again by KYC's own idempotent
-  # upgrade scripts (tables and data of KYC stay; a re-run changes nothing), then the APEX id of every registered application
+  # upgrade scripts (tables and data of KYC stay; a re-run changes nothing), then the APEX id of every registered application.
+  # When COMMON was rebuilt, rows of KYC point at COMMON rows that are gone (30 Dec: ORA-02298 on XXCMP_REQUESTS_FK_DEPT): then KYC is
+  # installed again from scratch (remove, install, test data) - the same result, only slower.
+  if kyc_register; then return 0; fi
+  echo "info: KYC could not be registered over this COMMON (its rows point at COMMON rows that are gone) - KYC is installed again"
+  remove_app && remove_test_accounts && deploy "$THIS" install && load_data "$THIS" strict
+}
+kyc_register() {
   record_objects "$THIS" || return 1
   S "$APP_SCHEMA" "$THIS/db/deploy/upgrade/run-all.sql" check || return 1
   ci_exec "$APP_SCHEMA" "begin" "    xxfnd_util_pkg.set_install_mode(true);" \
