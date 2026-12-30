@@ -108,10 +108,15 @@ def vtt_time(s):
     return '%02d:%02d:%02d.000' % (s // 3600, s % 3600 // 60, s % 60)
 
 
+# pages of the application itself (app/pages) that belong to a feature's material
+EXTRA_PAGES = {'applications': ['app/pages/p00100-administration.apx']}
+
+
 def feature_data(f):
     readme = read(f'{COMMON}/features/{f}/README.md')
     purpose = section(readme, 'Purpose'); usage = section(readme, 'Usage'); benefit = section(readme, 'Benefit')
-    pages = [page_info(p) for p in sorted(glob.glob(f'{COMMON}/features/{f}/pages/*.apx'))]
+    paths = glob.glob(f'{COMMON}/features/{f}/pages/*.apx') + [f'{COMMON}/{p}' for p in EXTRA_PAGES.get(f, [])]
+    pages = [page_info(p) for p in sorted(paths, key=lambda p: os.path.basename(p))]
     return readme, purpose, usage, benefit, pages
 
 
@@ -161,7 +166,7 @@ def make(f):
     open(f'{docs}/subtitles.vtt', 'w').write('\n'.join(vtt))
     open(f'{docs}/narration.md', 'w').write('\n'.join(nar))
     open(f'{docs}/video.md', 'w').write(
-        f'# {title} - video\n\nVideo: `{f}.mp4` ({total // 60} min {total % 60} s), a GitHub Release asset of the COMMON release (never kept in git). '
+        f'# {title} - video\n\nVideo: `{f}.mp4` ({total // 60} min {total % 60} s), the asset `common-{f}-training.mp4` of the GitHub Release `training-videos` (made by the pipeline, step 9.1b; never kept in git). '
         f'Made from the pictures of the pipeline\'s browser test (job 8) of the release, one scene per page it can open, with the captions of '
         f'`subtitles.vtt` and the script of `narration.md`.\n\nScenes: ' + ', '.join(f'{p["num"]} {p["title"]}' for p in pages) +
         '.\n' + (('\nNot in the video: ' + ', '.join(f'{p["num"]} {p["title"]}' for p in skipped) + ' - pages another page opens, record pages and public pages. '
@@ -194,6 +199,7 @@ def make(f):
     sm = [f'# {title} - setup manual', '', '## Installation requirements', '', section(readme, 'Installation requirements'), '',
           '## Roles and privileges', '', section(readme, 'Roles and privileges'), '', '## Pages', '',
           *[f'- {p["num"]} {p["title"]}' for p in pages], '', '## Database objects', '', section(readme, 'Database objects') or '-', '',
+          *(['## Setup', '', section(readme, 'Setup'), ''] if section(readme, 'Setup') else []),
           '## Connecting an application', '', f'See `app-guide.md` (what to register and how to link to the pages).', '']
     open(f'{docs}/setup-manual.md', 'w').write('\n'.join(sm))
     print(f, len(scenes), 'scenes', total, 's', os.path.getsize(mp4) // 1024, 'KB')

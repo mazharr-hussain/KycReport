@@ -1,6 +1,7 @@
 #!/bin/bash
 # Pipeline step 9.2a - the release PR carries its own generated files (main accepts pull requests only, so nothing is
 # pushed to main by itself; I-084):
+#   - the training documents of step 9.1b (TRAINING_DOCS, when set) and
 #   - SOURCE-MAP.json in step with the files (checks/source_map.py), then the application's build: db/deploy (install / upgrade
 #     scripts, dependency map) and docs/components/*/technical.md
 # When something differs, one commit is pushed to the PR branch with a person's token (GH_TOKEN). With SKIP_CI=1 its
@@ -28,6 +29,10 @@ app_rel=${APP_DIR:-repos/common}
 APP_DIR=$app_rel python3 repos/common/deployment/checks/source_map.py
 bash repos/common/build.sh > /dev/null
 [ "$app_rel" = repos/common ] || bash "$app_rel/build.sh" > /dev/null
+# the training documents of step 9.1b (made from the browser test's pictures) replace the committed ones; the videos are never in git
+if [ -n "${TRAINING_DOCS:-}" ] && [ -d "$TRAINING_DOCS" ] && [ "$app_rel" = repos/common ]; then
+  cp -r "$TRAINING_DOCS"/. "$app_rel/docs/components/"
+fi
 git add -A "$app_rel/SOURCE-MAP.json" "$app_rel/db/deploy" "$app_rel/docs/components"
 if git diff --cached --quiet; then
   echo nothing > "$out"; echo "the generated files are up to date"

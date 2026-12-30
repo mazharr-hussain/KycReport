@@ -890,6 +890,36 @@ jobs:
           path: ${{ env.ZIP }}
           retention-days: 30
           if-no-files-found: error
+      - name: Pictures of the browser test (job 8) for the training material
+        id: shots
+        if: env.COMMON == 'true' && env.FULL_VALIDATION == 'true' && env.APP_DIR == 'repos/common'
+        continue-on-error: true   # a run that reused an earlier browser test has no new pictures: no training material this time
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: report-8-browser
+          path: ${{ runner.temp }}/browser
+      - name: 9.1b Training material - videos and documents from the browser test's pictures (the same pictures, no extra recording)
+        id: training
+        if: env.COMMON == 'true' && env.FULL_VALIDATION == 'true' && env.APP_DIR == 'repos/common'
+        run: |
+          set -euo pipefail
+          shots=$(find "$RUNNER_TEMP/browser" -type d -path '*/ui/TCOM_ADMIN/screens' 2>/dev/null | head -1 || true)
+          if [ -z "$shots" ]; then
+            echo "::notice::no pictures of the browser test in this run - the training material is not made this time"
+            echo "made=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          pip install -q pillow imageio-ffmpeg
+          python3 repos/common/tools/training_material.py "$shots" "$RUNNER_TEMP/training"
+          mkdir -p "$RUNNER_TEMP/training-docs" "$RUNNER_TEMP/training-videos"
+          for d in repos/common/docs/components/*/; do
+            f=$(basename "$d"); mkdir -p "$RUNNER_TEMP/training-docs/$f"
+            for n in user-guide.md training-manual.md setup-manual.md narration.md video.md subtitles.vtt; do
+              [ -f "$d$n" ] && cp "$d$n" "$RUNNER_TEMP/training-docs/$f/$n"
+            done
+            if [ -f "$RUNNER_TEMP/training/$f/$f.mp4" ]; then cp "$RUNNER_TEMP/training/$f/$f.mp4" "$RUNNER_TEMP/training-videos/common-$f-training.mp4"; fi
+          done
+          echo "made=true" >> "$GITHUB_OUTPUT"
+          echo "- 9.1b training material: $(ls "$RUNNER_TEMP/training-videos" | wc -l) video(s); the documents are added to the PR by 9.2a" >> "$GITHUB_STEP_SUMMARY"
       - name: 9.1a Draft GitHub Release (stays a draft - nothing is published, I-091)
         if: env.COMMON == 'true' && env.RELEASE != ''
         env:
@@ -917,6 +947,20 @@ jobs:
             gh release create "$tag" "$ZIP" --draft --title "$PR_TITLE" --notes-file "$readme"
           fi
           echo "- 9.1 draft release \`$tag\` holds the tested zip" >> "$GITHUB_STEP_SUMMARY"
+      - name: 9.1c Training videos to the release training-videos (never in git; the Help entry links to them)
+        if: steps.training.outputs.made == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=training-videos
+          if ! gh release view "$tag" > /dev/null 2>&1; then
+            gh release create "$tag" --title "Training videos" --latest=false \
+              --notes "The training videos of the applications, made by the pipeline from the pictures of the browser test of each release (step 9.1b). One asset per component: <app>-<component>-training.mp4; a newer release replaces it."
+          fi
+          gh release upload "$tag" "$RUNNER_TEMP"/training-videos/*.mp4 --clobber
+          echo "- 9.1c training videos uploaded to the release \`$tag\`" >> "$GITHUB_STEP_SUMMARY"
       - name: Pipeline report - collect the step logs
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -955,6 +999,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           BRANCH: ${{ github.event.pull_request.head.ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          TRAINING_DOCS: ${{ runner.temp }}/training-docs   # step 9.1b: the guides, manuals, narration and subtitles
         run: |
           set -euo pipefail
           if [ -z "$GH_TOKEN" ]; then

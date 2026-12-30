@@ -22,3 +22,10 @@ Not in this release (KYC): the action name on the KYC request ("Additional Docum
 | User guides brought up to date for the screens of COMMON 108-113: Users (lock / unlock), Integration Purpose (catalog service), Modules (page 100) | `docs/components` |
 
 Not in this release: the videos (they need recordings from a live server and the voice sample; once made, they are only a link added on the Help Material screen) and the manuals of the pages. KYC's Help entry and material come with the KYC release.
+
+## Pipeline: training material made by the pipeline (#169, #186)
+Job 9 (full validation of a COMMON release) makes the training material from the pictures the browser test (job 8) already takes - no extra recording and no manual step:
+- 9.1b `tools/training_material.py` builds, per component, the video (one scene per page, with captions), the user guide, the training manual, the setup manual, the narration and the subtitles. Page 100 (Modules) is included.
+- The documents are carried into the PR by 9.2a (`docs/components`); the videos are never in git: 9.1c uploads them to the release `training-videos` as `common-<component>-training.mp4` (a newer release replaces them).
+- The Help entry links to those videos (seeded VIDEO rows in script 43; a link works once the release has run).
+- Voice-over: the narration is a script; an audio track needs the voice sample and comes later.
