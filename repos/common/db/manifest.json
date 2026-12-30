@@ -1175,5 +1175,22 @@
    "common/db/scripts/42-feature-structure/08-applications.sql",
    "common/db/scripts/42-feature-structure/09-workflow.sql"
   ]
+ },
+ {
+  "name": "43 Help material",
+  "file": "43-help-material.sql",
+  "install_sequence": 261,
+  "upgrade_sequence": 261,
+  "apps": [
+   "COMMON"
+  ],
+  "source_index": 119,
+  "units": [
+   "common/features/platform/db/tables/xxfnd_help_material.sql",
+   "common/features/platform/db/package_specs/xxfnd_help_pkg.pks",
+   "common/features/platform/db/package_bodies/xxfnd_help_pkg.pkb",
+   "common/db/scripts/43-help-material/01-register-help-material.sql",
+   "common/db/scripts/43-help-material/02-seed-help-material.sql"
+  ]
  }
 ]

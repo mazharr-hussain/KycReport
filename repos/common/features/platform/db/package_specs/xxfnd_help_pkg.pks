@@ -1,0 +1,24 @@
+--------------------------------------------------------------------------------
+-- XXFND_HELP_PKG - the help material of the screens (release 153, #173). COMMON only (XXFUSION).
+--   The Help entry of the navigation bar (every application) opens page 187 with the application and page the user is on;
+--   the material is read from XXFND_HELP_MATERIAL (anyone signed in). It is changed on the Help Material screen (188 / 189,
+--   privilege PLATFORM_ACTIVITY.MANAGE) through these routines: new or changed material needs no application release.
+--------------------------------------------------------------------------------
+create or replace package xxfnd_help_pkg authid definer as
+    -- Adds (P_HELP_ID null) or changes one piece of material; returns its id. A GUIDE or MANUAL needs text, a VIDEO a link.
+    function save_material(p_help_id          in number,
+                           p_application_code in varchar2,
+                           p_page_id          in number,
+                           p_material_kind    in varchar2,
+                           p_title            in varchar2,
+                           p_content          in varchar2,
+                           p_video_url        in varchar2,
+                           p_display_sequence in number,
+                           p_enabled_flag     in varchar2) return number;
+
+    procedure delete_material(p_help_id in number);
+
+    -- The application (its code) of an APEX application id, for the Help link of any application.
+    function application_code(p_apex_application_id in number) return varchar2;
+end xxfnd_help_pkg;
+/

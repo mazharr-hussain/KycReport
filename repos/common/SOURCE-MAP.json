@@ -1670,5 +1670,37 @@
    "to": 5955,
    "whole": true
   }
+ ],
+ "apex/src/database/xxfusion/apex_apps/f135/pages/p00187-help.apx": [
+  {
+   "from": 0,
+   "target": "common/features/platform/pages/p00187-help.apx",
+   "to": 6137,
+   "whole": true
+  }
+ ],
+ "apex/src/database/xxfusion/apex_apps/f135/pages/p00188-help-material.apx": [
+  {
+   "from": 0,
+   "target": "common/features/platform/pages/p00188-help-material.apx",
+   "to": 7302,
+   "whole": true
+  }
+ ],
+ "apex/src/database/xxfusion/apex_apps/f135/pages/p00189-help-material-form.apx": [
+  {
+   "from": 0,
+   "target": "common/features/platform/pages/p00189-help-material-form.apx",
+   "to": 12222,
+   "whole": true
+  }
+ ],
+ "apex/tests/r153_help_material_test.sql": [
+  {
+   "from": 0,
+   "target": "common/tests/r153_help_material_test.sql",
+   "to": 2468,
+   "whole": true
+  }
  ]
 }

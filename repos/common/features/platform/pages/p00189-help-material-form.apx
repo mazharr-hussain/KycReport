@@ -1,0 +1,473 @@
+page 189 (
+    name: Help Material Form
+    alias: HELP-MATERIAL-FORM
+    title: Help Material
+    pageGroup: @administration
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/drawer
+        templateOptions: [
+            #DEFAULT#
+            js-dialog-class-t-Drawer--pullOutEnd
+        ]
+    }
+    dialog {
+        chained: false
+    }
+    security {
+        authorizationScheme: @page-manage
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+    help {
+        helpText: One guide, manual or video of the Help entry: the application, the page (0 = the whole application), a title and the text (or the link of the video). Videos are links, never files.
+    }
+
+    region material (
+        name: Help Material
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: contentBody
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 90
+            slot: REGION_POSITION_03
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P189_HELP_ID (
+        type: hidden
+        layout {
+            sequence: 1
+            region: @material
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P189_APPLICATION_CODE (
+        type: selectList
+        label {
+            label: Application
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select application_name || ' (' || application_code || ')' as display_value, application_code as return_value
+                  from xxfnd_applications
+                 where enabled_flag = 'Y'
+                 order by application_name
+                ```
+            displayNullValue: true
+            nullDisplayValue: - Select an application -
+        }
+        layout {
+            sequence: 10
+            region: @material
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-above
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+        }
+        help {
+            helpText: The application the material belongs to.
+        }
+    )
+
+    pageItem P189_PAGE_ID (
+        type: numberField
+        label {
+            label: Page
+            alignment: left
+        }
+        layout {
+            sequence: 20
+            region: @material
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-above
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: 0
+        }
+        validation {
+            valueRequired: true
+        }
+        help {
+            helpText: The page number of the application the material belongs to; 0 shows it on every page of the application that has no material of its own.
+        }
+    )
+
+    pageItem P189_MATERIAL_KIND (
+        type: selectList
+        label {
+            label: Kind
+            alignment: left
+        }
+        lov {
+            type: staticValues
+            staticValues: STATIC2:User guide;GUIDE,Training manual;MANUAL,Video;VIDEO
+        }
+        layout {
+            sequence: 30
+            region: @material
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-above
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: GUIDE
+        }
+        validation {
+            valueRequired: true
+        }
+        help {
+            helpText: A user guide (what the screen does), a training manual (step by step) or a video (a link).
+        }
+    )
+
+    pageItem P189_TITLE (
+        type: textField
+        label {
+            label: Title
+            alignment: left
+        }
+        layout {
+            sequence: 40
+            region: @material
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/required-above
+            templateOptions: #DEFAULT#
+        }
+        validation {
+            valueRequired: true
+            maxLength: 240
+        }
+        help {
+            helpText: The heading shown in Help.
+        }
+    )
+
+    pageItem P189_CONTENT (
+        type: textarea
+        label {
+            label: Text
+            alignment: left
+        }
+        layout {
+            sequence: 50
+            region: @material
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-above
+            templateOptions: #DEFAULT#
+            height: 10
+        }
+        help {
+            helpText: The text of a guide or manual (up to 4000 characters; new lines are kept). Leave empty for a video.
+        }
+    )
+
+    pageItem P189_VIDEO_URL (
+        type: textField
+        label {
+            label: Video link
+            alignment: left
+        }
+        layout {
+            sequence: 60
+            region: @material
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-above
+            templateOptions: #DEFAULT#
+        }
+        help {
+            helpText: The address of the video (for example a GitHub Release asset). Only for a video.
+        }
+    )
+
+    pageItem P189_DISPLAY_SEQUENCE (
+        type: numberField
+        label {
+            label: Order
+            alignment: left
+        }
+        layout {
+            sequence: 70
+            region: @material
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-above
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: 10
+        }
+        help {
+            helpText: The order in Help: lower first.
+        }
+    )
+
+    pageItem P189_ENABLED_FLAG (
+        type: switch
+        label {
+            label: Shown
+            alignment: left
+        }
+        layout {
+            sequence: 80
+            region: @material
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-above
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: Y
+        }
+        help {
+            helpText: Off - the material is kept but not shown in Help.
+        }
+    )
+
+    button cancel (
+        buttonName: CANCEL
+        label: Cancel
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: CLOSE
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    button delete (
+        buttonName: DELETE
+        label: Delete
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: DELETE
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            executeValidations: false
+            warnOnUnsavedChanges: doNotCheck
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P189_HELP_ID
+        }
+        security {
+            authorizationScheme: @page-manage
+        }
+    )
+
+    button save (
+        buttonName: SAVE
+        label: Save
+        layout {
+            sequence: 30
+            region: @buttons
+            slot: NEXT
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            warnOnUnsavedChanges: doNotCheck
+        }
+        security {
+            authorizationScheme: @page-manage
+        }
+    )
+
+    dynamicAction cancel-dialog (
+        name: Cancel Dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @cancel
+        }
+
+        action cancel-dialog-action (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    process load-material (
+        name: Load the material
+        type: executeCode
+        source {
+            language: plsql
+            plsqlCode:
+                ```plsql
+                -- release 153: the material to change (XXFND_HELP_MATERIAL); a new one starts empty
+                for h in (select * from xxfnd_help_material where help_id = to_number(:P189_HELP_ID)) loop
+                    :P189_APPLICATION_CODE := h.application_code;
+                    :P189_PAGE_ID          := h.page_id;
+                    :P189_MATERIAL_KIND    := h.material_kind;
+                    :P189_TITLE            := h.title;
+                    :P189_CONTENT          := h.content;
+                    :P189_VIDEO_URL        := h.video_url;
+                    :P189_DISPLAY_SEQUENCE := h.display_sequence;
+                    :P189_ENABLED_FLAG     := h.enabled_flag;
+                end loop;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P189_HELP_ID
+        }
+    )
+
+    process save-material (
+        name: Save the material
+        type: executeCode
+        source {
+            language: plsql
+            plsqlCode:
+                ```plsql
+                -- release 153: through the Platform package (no DML on the page; Platform - Manage)
+                declare
+                    l_id number;
+                begin
+                    l_id := xxfnd_help_pkg.save_material(
+                        p_help_id          => to_number(:P189_HELP_ID),
+                        p_application_code => :P189_APPLICATION_CODE,
+                        p_page_id          => to_number(:P189_PAGE_ID),
+                        p_material_kind    => :P189_MATERIAL_KIND,
+                        p_title            => :P189_TITLE,
+                        p_content          => :P189_CONTENT,
+                        p_video_url        => :P189_VIDEO_URL,
+                        p_display_sequence => to_number(:P189_DISPLAY_SEQUENCE),
+                        p_enabled_flag     => nvl(:P189_ENABLED_FLAG, 'N'));
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: processing
+        }
+        successMessage {
+            successMessage: Help material saved.
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: SAVE
+        }
+        security {
+            authorizationScheme: @page-submit
+        }
+    )
+
+    process delete-material (
+        name: Delete the material
+        type: executeCode
+        source {
+            language: plsql
+            plsqlCode:
+                ```plsql
+                xxfnd_help_pkg.delete_material(to_number(:P189_HELP_ID));
+                ```
+        }
+        execution {
+            sequence: 20
+            point: processing
+        }
+        successMessage {
+            successMessage: Help material deleted.
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: DELETE
+        }
+        security {
+            authorizationScheme: @page-submit
+        }
+    )
+
+    process close-dialog (
+        name: Close Dialog
+        type: closeDialog
+        execution {
+            sequence: 90
+            point: processing
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: SAVE,DELETE
+        }
+    )
+
+)

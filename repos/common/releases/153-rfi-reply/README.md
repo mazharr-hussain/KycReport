@@ -10,3 +10,15 @@ On top of COMMON 152. Fixes #434. Part of the business feedback on the request f
 | Remove-document confirmation and message in plain words | page 47 |
 
 Not in this release (KYC): the action name on the KYC request ("Additional Documents Requested" -> "Upload Additional Documents" / "Add / Update Documents"), the request flow and the Documents tab.
+
+## In-app help from stored material (#173) and training material (#169)
+
+| Change | Where |
+|---|---|
+| New table `XXFND_HELP_MATERIAL` and package `XXFND_HELP_PKG` (add / change / delete material; Platform - Manage) | script 43 |
+| **Help** entry in the navigation bar (COMMON's own; each application registers it once, COMMON page 187) opens the guide, manual and video of the page the user is on | page 187 |
+| **Help Material** screen to add or change material - new training material needs no application release | pages 188, 189 (Platform) |
+| First material: the user guide of every COMMON page, generated from `docs/components/*/user-guide.md` (`tools/help_seed.py`; only pages without a guide get one) | script 43 / 02 |
+| User guides brought up to date for the screens of COMMON 108-113: Users (lock / unlock), Integration Purpose (catalog service), Modules (page 100) | `docs/components` |
+
+Not in this release: the videos (they need recordings from a live server and the voice sample; once made, they are only a link added on the Help Material screen) and the manuals of the pages. KYC's Help entry and material come with the KYC release.

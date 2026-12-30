@@ -1026,6 +1026,7 @@ create or replace package body xxfnd_application_pkg as
         -- COMMON's navigation bar: Notifications, Feedback and the user menu
         entry('NOTIFICATIONS', 'Notifications', 'APP_PAGE',  43,   'fa-bell-o',    5,  null, 'TOP_BAR');
         entry('GIVE_FEEDBACK', 'Feedback',      'APP_PAGE',  173,  'fa-comment-o', 6,  null, 'TOP_BAR');
+        entry('HELP',          'Help',          'APP_PAGE',  187,  'fa-question-circle-o', 7, null, 'TOP_BAR');
         entry('USER_MENU',     'User',          'USER_MENU', null, 'fa-user',      10, null, 'TOP_BAR');
         entry('USER_MENU_SEP', '---',           'SEPARATOR', null, null,           20, 'USER_MENU', 'TOP_BAR');
         entry('SIGN_OUT',      'Sign Out',      'SIGN_OUT',  null, 'fa-sign-out',  30, 'USER_MENU', 'TOP_BAR');
@@ -1092,6 +1093,11 @@ create or replace package body xxfnd_application_pkg as
             -- Give Feedback: on the page the user is on
             return apex_page.get_url(p_application => 'COMMON', p_page => 173,
                                      p_items  => 'P173_APPLICATION_ID,P173_PAGE_ID',
+                                     p_values => v('APP_ID') || ',' || v('APP_PAGE_ID'));
+        elsif p_page_id = 187 and (p_target_type = 'COMMON_PAGE' or upper(p_application_code) = 'COMMON') then
+            -- release 153 (#173): Help - the material of the page the user is on (page 187 shows it)
+            return apex_page.get_url(p_application => 'COMMON', p_page => 187,
+                                     p_items  => 'P187_APPLICATION_ID,P187_PAGE_ID',
                                      p_values => v('APP_ID') || ',' || v('APP_PAGE_ID'));
         end if;
         if p_target_type in ('APP_PAGE', 'ADMIN_PAGE') then

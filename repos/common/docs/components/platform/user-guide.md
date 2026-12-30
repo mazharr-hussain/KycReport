@@ -41,6 +41,20 @@ The entity-relationship diagram of the application's tables, read live from the 
 
 Run an application's data tools - delete its test data, create sample data. The applications register their tools; a run is checked (privilege, confirm text, the setting the tool needs), queued and run by a job, and kept with its output.
 
+### Help (page 187)
+
+The guide, the step-by-step manual and the video of the page you were on, then those of the whole application. Open it from **Help** in the navigation bar. Everyone who is signed in may read it.
+
+### Help Material (page 188)
+
+The guides, manuals and video links shown by Help, per application and page (page 0 = the whole application). **Add Material** adds one; select a title to change or delete it (Platform - Manage). Videos are links, never files. New or updated training material needs no application release.
+
+### Help Material Form (page 189)
+
+One guide, manual or video: the application, the page, the kind, a title and the text (up to 4000 characters, new lines are kept) or the link of the video, the order and whether it is shown.
+
+*This page is opened from another page (a dialog); it is not opened from the menu.*
+
 ## More
 
 Video and subtitles: `video.md`, `subtitles.vtt`. For developers of another application: `app-guide.md`.

@@ -13,6 +13,10 @@ Roles at install: Common Administrator (COMMON_ADMIN) holds every privilege of a
 
 ## Step by step
 
+### Modules (page 100)
+
+The menu group page (release 111). Without a group it shows every COMMON module you may open, with its state (for example inactive endpoints or e-mail switched off). With a group (chosen in the menu, the breadcrumb or a card) it shows the entries of that group you may open, in the menu of the application you work in: a page opens it, a group opens its own group page.
+
 ### Applications (page 160)
 
 The applications that use the common setup. Open one to review it section by section (roles, users, shared functions, setup types, processes, notifications, document storage, integrations); Register Application starts the guided journey for an APEX application of this workspace that is not registered yet.

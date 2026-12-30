@@ -1,0 +1,223 @@
+page 187 (
+    name: Help
+    alias: HELP
+    title: Help
+    pageGroup: @administration
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @signed-in-user
+        pageAccessProtection: unrestricted
+        formAutoComplete: false
+    }
+    help {
+        helpText:
+            ```
+            The guide, the step-by-step manual and the video of the page you were on (and of the whole application). Any
+            application opens this page from the Help entry of its navigation bar. The material is added on the Help Material
+            screen (Platform): new material needs no application release.
+            ```
+    }
+
+    region breadcrumb (
+        name: Help
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: REGION_POSITION_01
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region context (
+        name: Context
+        type: staticContent
+        layout {
+            sequence: 15
+            slot: BODY
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region material (
+        name: Help for this page
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select decode(m.material_kind, 'GUIDE', 'User guide', 'MANUAL', 'Training manual', 'Video') as kind,
+                       m.title,
+                       case m.material_kind when 'VIDEO' then m.video_url else m.content end as shown_text,
+                       case when m.material_kind = 'VIDEO' then m.video_url end as video_url,
+                       case m.page_id when 0 then 'The whole application' else 'This page' end as applies_to
+                  from xxfnd_help_material m
+                 where m.enabled_flag = 'Y'
+                   and m.application_code = xxfnd_help_pkg.application_code(to_number(:P187_APPLICATION_ID))
+                   and m.page_id in (nvl(to_number(:P187_PAGE_ID), 0), 0)
+                 order by case m.page_id when 0 then 2 else 1 end,
+                          decode(m.material_kind, 'GUIDE', 1, 'MANUAL', 2, 3), m.display_sequence, m.title
+                ```
+            pageItemsToSubmit: [
+                P187_APPLICATION_ID
+                P187_PAGE_ID
+            ]
+        }
+        layout {
+            sequence: 20
+            slot: BODY
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--stretch
+                t-Report--horizontalBorders
+            ]
+            showNullValuesAs: -
+        }
+        advanced {
+            htmlDomId: material
+        }
+        messages {
+            whenNoDataFound: There is no help material for this page yet. An administrator adds it on the Help Material screen (Platform).
+        }
+
+        column KIND (
+            type: plainText
+            heading {
+                heading: Kind
+            }
+            layout {
+                sequence: 10
+            }
+            source {
+                dataType: STRING
+            }
+        )
+
+        column TITLE (
+            type: plainText
+            heading {
+                heading: Title
+            }
+            layout {
+                sequence: 20
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <strong>#TITLE#</strong>
+                    ```
+            }
+            source {
+                dataType: STRING
+            }
+        )
+
+        column SHOWN_TEXT (
+            type: plainText
+            heading {
+                heading: Help
+            }
+            layout {
+                sequence: 30
+            }
+            columnFormatting {
+                htmlExpression:
+                    ```html
+                    <span style="white-space: pre-wrap">#SHOWN_TEXT#</span>
+                    ```
+            }
+            source {
+                dataType: STRING
+            }
+        )
+
+        column VIDEO_URL (
+            type: link
+            heading {
+                heading: Video
+            }
+            layout {
+                sequence: 40
+            }
+            link {
+                target: {
+                    type: url
+                    url: #VIDEO_URL#
+                }
+                linkText: Watch the video
+            }
+        )
+
+        column APPLIES_TO (
+            type: plainText
+            heading {
+                heading: Applies to
+            }
+            layout {
+                sequence: 50
+            }
+            source {
+                dataType: STRING
+            }
+        )
+
+    )
+
+    pageItem P187_APPLICATION_ID (
+        type: hidden
+        layout {
+            sequence: 1
+            region: @context
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: unrestricted
+        }
+        comments {
+            comments:
+                ```
+                Unrestricted on purpose: any application opens this page with its application and page (no COMMON checksum), as Give Feedback (173); they only choose which help is shown, which every signed-in user may read.
+                ```
+        }
+    )
+    pageItem P187_PAGE_ID (
+        type: hidden
+        layout {
+            sequence: 2
+            region: @context
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: unrestricted
+        }
+        comments {
+            comments:
+                ```
+                Unrestricted on purpose: see P187_APPLICATION_ID.
+                ```
+        }
+    )
+)
