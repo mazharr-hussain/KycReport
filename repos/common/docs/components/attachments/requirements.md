@@ -68,3 +68,6 @@ application summary is `repos/common/docs/README.md`.
 
 - None of the dates in Add Documents is mandatory, for every category. A date that is entered is still checked (not expired; not older than the category's maximum age).
 - Add Documents (page 49) is as exported from the working instance: Category is a select list; Issue Date shows for a category that expires or has a maximum age, Expiry Date for a category that expires.
+
+## Change - Friendlier remove message (COMMON 153, #434)
+- Removing a document asks "Remove this document? It will no longer be listed for this record." and confirms with "The document was removed."

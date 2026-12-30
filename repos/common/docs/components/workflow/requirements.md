@@ -132,3 +132,6 @@ application summary is `repos/common/docs/README.md`.
 - **Submit:** approval on for the table -> pending approval and the CONFIG_CHANGE workflow. Approval off -> approved at once, no task. Approval is off when the table is registered with approval flag N, or when its application switched the CONFIG_CHANGE workflow off (Process Catalogue).
 - Routines for forms: `ACTION_ALLOWED`, `ASSERT_ACTION` (ORA-20127), `SAVE_DRAFT`, `SUBMIT_CHANGE`; `APPLY_RULES` takes the table name (a trigger that passes it follows the switch; one that does not is unchanged).
 - Forms in applications use the same routines (KYC pages 139 and 162, KYC 122).
+
+## Change - Documents required in a reply (COMMON 153, #434)
+- A request for information of category Missing document can be answered only when at least one document was added in the current round (a removed document does not count). Message: "Add the documents that were requested (Add Documents), then send your reply."

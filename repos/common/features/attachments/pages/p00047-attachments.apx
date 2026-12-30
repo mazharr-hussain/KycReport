@@ -262,7 +262,7 @@ page 47 (
                                                                                                                 as replace_url,
                        case when xxfnd_attach_pkg.block_permission(:P47_APP_ALIAS, to_number(:P47_SOURCE_PAGE), :P47_SOURCE_REGION,
                                                                    :P47_ENTITY_NAME, 'DELETE') = 'Y' then
-                           'javascript:apex.confirm(''Remove this document?'',{request:''REMOVE'',set:{''P47_REMOVE_ID'':'''
+                           'javascript:apex.confirm(''Remove this document? It will no longer be listed for this record.'',{request:''REMOVE'',set:{''P47_REMOVE_ID'':'''
                            || d.attached_document_id || '''}});' end                                            as remove_url,
                        case when d.datatype_code = 'FILE' then 'Download' end                                as download_label,
                        case when d.datatype_code = 'FILE'
@@ -588,7 +588,7 @@ page 47 (
             point: processing
         }
         successMessage {
-            successMessage: The document is removed.
+            successMessage: The document was removed.
         }
         serverSideCondition {
             type: requestIsContainedInValue
