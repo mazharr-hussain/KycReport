@@ -18,6 +18,16 @@ create or replace package xxfnd_help_pkg authid definer as
 
     procedure delete_material(p_help_id in number);
 
+    -- An application adds its own help material when it is installed (release 154). Only that application's rows; adds the material of a
+    -- page and kind only when there is none yet (an administrator's changes are kept). P_PAGE_ID 0 = the whole application.
+    procedure register_material(p_application_code in varchar2,
+                                p_page_id          in number,
+                                p_material_kind    in varchar2,
+                                p_title            in varchar2,
+                                p_content          in varchar2 default null,
+                                p_video_url        in varchar2 default null,
+                                p_display_sequence in number   default 10);
+
     -- The application (its code) of an APEX application id, for the Help link of any application.
     function application_code(p_apex_application_id in number) return varchar2;
 end xxfnd_help_pkg;

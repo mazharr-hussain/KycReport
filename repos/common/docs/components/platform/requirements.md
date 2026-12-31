@@ -116,3 +116,6 @@ application summary is `repos/common/docs/README.md`.
 - The material is **data**: it is added and changed on the **Help Material** screen (188, with its form 189; Platform - View / Manage), per application and page (page 0 = the whole application). A guide or manual is text; a video is a link (for example a GitHub Release asset, never a file in the database or git). New or updated training material therefore needs **no application release**.
 - Every signed-in user may read the help; changing it needs Platform - Manage. An application adds the Help entry to its own navigation bar once (`REGISTER_MENU_ENTRY`, COMMON page 187); COMMON's own bar has it.
 - First material: the user guide of every COMMON page (generated from `docs/components/*/user-guide.md` by `tools/help_seed.py`); a guide is added only for a page that has none, so what an administrator changed is kept.
+
+## Change - An application registers its own help material (COMMON 154, #446)
+- An application adds its help material when it is installed with `XXFND_HELP_PKG.REGISTER_MATERIAL` (application, page, kind, title, text or video link). It changes only its own application's rows and adds the material of a page and kind only when there is none yet, so what an administrator changed on the Help Material screen is kept.
