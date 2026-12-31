@@ -489,5 +489,16 @@
    "kyc/features/data-tools/db/package_bodies/xxcmp_test_data_pkg.pkb",
    "kyc/db/scripts/20-data-tools/02-xxfnd_data_tool_pkg-register_tool.sql"
   ]
+ },
+ {
+  "name": "21 Help entry and help material",
+  "file": "21-help-material.sql",
+  "install_sequence": 202,
+  "upgrade_sequence": 162,
+  "source_index": 117,
+  "units": [
+   "kyc/db/scripts/21-help-material/01-register-help-entry.sql",
+   "kyc/db/scripts/21-help-material/02-register-help-material.sql"
+  ]
  }
 ]

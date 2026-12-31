@@ -131,3 +131,5 @@ set define off
 @@1290-package-spec-xxcmp_test_data_pkg.pks
 @@1300-package-body-xxcmp_test_data_pkg.pkb
 @@1310-20-data-tools-02-xxfnd_data_tool_pkg-register_tool.sql
+@@1320-21-help-material-01-register-help-entry.sql
+@@1330-21-help-material-02-register-help-material.sql
