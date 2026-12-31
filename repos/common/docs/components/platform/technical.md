@@ -61,7 +61,7 @@ One place for IT to see how the platform runs, to reset test environments safely
     - `db/scripts/41g-data-tools/01-register-data-tools-feature.sql`
     - `db/scripts/43-help-material/02-seed-help-material.sql`
     - `db/scripts/44-help-video/01-add-video-columns.sql`
-    - `db/scripts/44-help-video/02-remove-github-video-links.sql`
+    - `db/scripts/44-help-video/02-switch-off-github-video-links.sql`
 
 ## Dependencies
 

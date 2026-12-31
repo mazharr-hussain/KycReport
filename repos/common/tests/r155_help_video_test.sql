@@ -1,5 +1,5 @@
 -- COMMON 155 (#452): a help video kept in the database. Run as XXFUSION. A video needs a link or a file; the file columns exist; an
--- unknown or disabled video is not served; the seeded GitHub links are gone. Leaves nothing behind.
+-- unknown or disabled video is not served; the seeded GitHub links are switched off. Leaves nothing behind.
 set serveroutput on size unlimited feedback off
 declare
     l_n pls_integer;
@@ -45,7 +45,8 @@ begin
     select count(*) into l_n from xxfnd_help_material where application_code = 'COMMON' and page_id = 99155;
     ok('nothing is left behind', l_n = 0);
     select count(*) into l_n from xxfnd_help_material
-     where material_kind = 'VIDEO' and video_file_size is null and video_url like 'https://github.com/%/releases/download/training-videos/%';
-    ok('the seeded GitHub video links are gone', l_n = 0);
+     where material_kind = 'VIDEO' and video_file_size is null and enabled_flag = 'Y'
+       and video_url like 'https://github.com/%/releases/download/training-videos/common-%-training.mp4';
+    ok('the seeded GitHub video links are switched off', l_n = 0);
 end;
 /

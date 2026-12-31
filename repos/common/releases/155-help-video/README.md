@@ -5,7 +5,7 @@ On top of COMMON 154. Fixes #452.
 | Change | Where |
 |---|---|
 | A help **video** can be the uploaded file, kept in the database (columns `VIDEO_FILE`, `VIDEO_FILE_NAME`, `VIDEO_MIME_TYPE`, `VIDEO_FILE_SIZE`; a video needs a link or a file) | script 44 / 01 |
-| The GitHub links COMMON 153 seeded are removed (an administrator's own link is kept) | script 44 / 02 |
+| The GitHub links COMMON 153 seeded are switched off, not deleted (an administrator's own link is kept; the rows can be deleted on the Help Material screen) | script 44 / 02 |
 | `XXFND_HELP_PKG`: the upload is checked (a video, at most 500 MB) and saved with the material; `DOWNLOAD_VIDEO` streams it to any signed-in user | package |
 | Help Material form (189): **Video file** upload, the stored file and **Remove the stored video**; the list (188) shows the file | pages 188, 189 |
 | Help page (187): the video plays in the page (HTML5 player) | page 187 |

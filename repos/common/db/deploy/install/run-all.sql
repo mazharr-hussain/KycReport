@@ -317,7 +317,7 @@ set define off
 @@3150-43-help-material-01-register-help-material.sql
 @@3160-43-help-material-02-seed-help-material.sql
 @@3170-44-help-video-01-add-video-columns.sql
-@@3180-44-help-video-02-remove-github-video-links.sql
+@@3180-44-help-video-02-switch-off-github-video-links.sql
 @@3190-package-spec-xxfnd_help_pkg.pks
 @@3200-package-body-xxfnd_help_pkg.pkb
 @@3210-99-share-with-applications-last-01-xxfnd_share_pkg-grant_to_applications.sql

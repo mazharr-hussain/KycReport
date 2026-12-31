@@ -1202,7 +1202,7 @@
   "source_index": 120,
   "units": [
    "common/db/scripts/44-help-video/01-add-video-columns.sql",
-   "common/db/scripts/44-help-video/02-remove-github-video-links.sql",
+   "common/db/scripts/44-help-video/02-switch-off-github-video-links.sql",
    "common/features/platform/db/package_specs/xxfnd_help_pkg.pks",
    "common/features/platform/db/package_bodies/xxfnd_help_pkg.pkb"
   ]
