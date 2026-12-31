@@ -500,6 +500,20 @@ create or replace package body xxcmp_request_pkg as
             return 'N';
     end is_editable;
 
+    function documents_editable(p_request_id in number) return varchar2 is
+        l_req xxcmp_requests%rowtype;
+    begin
+        if p_request_id is null then
+            return 'Y';
+        end if;
+        l_req := get_request(p_request_id);
+        return case when l_req.request_status in ('DRAFT', 'INFO_NEEDED', 'REJECTED')
+                     and upper(l_req.requester_user_name) = upper(xxfnd_util_pkg.current_user) then 'Y' else 'N' end;
+    exception
+        when no_data_found then
+            return 'N';
+    end documents_editable;
+
     function party_editable(p_request_id in number) return varchar2 is
         l_req xxcmp_requests%rowtype;
     begin

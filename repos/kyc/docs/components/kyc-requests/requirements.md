@@ -84,3 +84,6 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 
 - On the documents of a request (Create Request step 3, and where the request can still be edited, e.g. when information is asked for) each file has Replace and Remove. Replace opens COMMON's Document dialog over the page: the requester chooses the new file (and, if needed, the issue and expiry dates); the earlier versions are kept and the list refreshes when the dialog closes. Allowed only while the request can be edited and as the page registration permits an update (COMMON 147, #412).
 
+
+## Change - Documents of a request sent back for information (KYC 123, #435)
+- The requester can add, replace and remove the documents of the request on the request pages while the request is a Draft, Awaiting Information or Rejected - also once a case exists. Other users and other statuses see the documents without these actions.

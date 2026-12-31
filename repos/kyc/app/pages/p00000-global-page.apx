@@ -2924,14 +2924,15 @@ page 0 (
                        a.created_by, a.creation_date,
                        -- release 118: the requester removes a document while the request can still be edited (a Draft, or
                        -- information asked for): on the create / edit steps, as the page registration allows
-                       case when :APP_PAGE_ID = 203
-                             and xxcmp_request_pkg.is_editable(:P0_REQUEST_ID) = 'Y'
+                       -- release 123 (#435): also on the request pages (205, 206) while information is asked for, and once a case exists
+                       case when :APP_PAGE_ID in (203, 205, 206)
+                             and xxcmp_request_pkg.documents_editable(:P0_REQUEST_ID) = 'Y'
                              and xxfnd_attach_pkg.block_permission(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', 'DELETE') = 'Y'
                             then a.attached_document_id end as removable_id,
                        -- release 121 (#410): the requester also replaces a file with a new version (COMMON's Document dialog)
-                       case when :APP_PAGE_ID = 203
+                       case when :APP_PAGE_ID in (203, 205, 206)
                              and a.datatype_code = 'FILE'
-                             and xxcmp_request_pkg.is_editable(:P0_REQUEST_ID) = 'Y'
+                             and xxcmp_request_pkg.documents_editable(:P0_REQUEST_ID) = 'Y'
                              and xxfnd_attach_pkg.block_permission(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', 'UPDATE') = 'Y'
                             then a.attached_document_id end as replaceable_id
                   from xxfnd_attached_documents_v a
@@ -3123,8 +3124,8 @@ page 0 (
             language: plsql
             plsqlExpression:
                 ```plsql
-                :APP_PAGE_ID = 203 and :P0_REQUEST_ID is not null   -- release 120: Add Document on the last create step only (was every step, release 112)
-        and xxcmp_request_pkg.is_editable(:P0_REQUEST_ID) = 'Y'
+                :APP_PAGE_ID in (203, 205, 206) and :P0_REQUEST_ID is not null   -- release 120: Add Document on the last create step only (was every step, release 112); release 123 (#435): and the request pages while information is asked for
+        and xxcmp_request_pkg.documents_editable(:P0_REQUEST_ID) = 'Y'
         and xxfnd_attach_pkg.block_permission(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', 'INSERT') = 'Y'
                 ```
         }

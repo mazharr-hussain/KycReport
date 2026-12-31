@@ -102,6 +102,9 @@ create or replace package xxcmp_request_pkg authid definer as
 
     -- Y when the signed-in user may change the request (its requester, while Draft or Information Needed).
     function is_editable(p_request_id in number) return varchar2;
+    -- release 123 (#435): the requester may add, replace and remove the documents of the request while it is a Draft, asked for
+    -- information or rejected - also once a case exists (IS_EDITABLE is the rule for the request's own answers).
+    function documents_editable(p_request_id in number) return varchar2;
     -- Y when the requester may change the counterparty's party: an editable request whose party was created by it
     -- (new counterparty, not merged into an existing party). The party status does not decide it.
     function party_editable(p_request_id in number) return varchar2;
