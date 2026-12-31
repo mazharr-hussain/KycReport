@@ -17,7 +17,7 @@ page 188 (
             ```
             The guides, step-by-step manuals and video links shown by the Help entry of the navigation bar, for a page of an
             application or for the whole application. Add or change material here - new training material needs no application
-            release. Videos are links (for example a GitHub Release asset), never files in the database. Platform - Manage changes it.
+            release. A video is an uploaded file kept in the database and played from there (or a link). Platform - Manage changes it.
             ```
     }
 
@@ -54,6 +54,7 @@ page 188 (
                        decode(h.page_id, 0, 'Whole application', to_char(h.page_id)) as page,
                        decode(h.material_kind, 'GUIDE', 'User guide', 'MANUAL', 'Training manual', 'Video') as kind,
                        h.title,
+                       case when h.video_file_size is not null then h.video_file_name || ' (' || round(h.video_file_size / 1048576, 1) || ' MB)' end as video_file,
                        h.display_sequence,
                        decode(h.enabled_flag, 'Y', 'Shown', 'Hidden') as state,
                        h.last_update_date,
@@ -158,6 +159,19 @@ page 188 (
                     ```html
                     <a href="#EDIT_URL#">#TITLE#</a>
                     ```
+            }
+            source {
+                dataType: STRING
+            }
+        )
+
+        column VIDEO_FILE (
+            type: plainText
+            heading {
+                heading: Video File
+            }
+            layout {
+                sequence: 55
             }
             source {
                 dataType: STRING

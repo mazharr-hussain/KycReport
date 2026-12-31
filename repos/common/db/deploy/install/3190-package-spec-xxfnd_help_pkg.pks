@@ -14,7 +14,17 @@ create or replace package xxfnd_help_pkg authid definer as
                            p_content          in varchar2,
                            p_video_url        in varchar2,
                            p_display_sequence in number,
-                           p_enabled_flag     in varchar2) return number;
+                           p_enabled_flag     in varchar2,
+                           p_video_temp_file  in varchar2 default null,
+                           p_remove_file      in varchar2 default 'N') return number;
+
+    -- Release 155 (#452): a VIDEO can hold the uploaded file (kept in the database, played from there). P_VIDEO_TEMP_FILE is the name of
+    -- the file the user uploaded in the page (APEX temporary files; must be a video, at most C_MAX_VIDEO_BYTES); P_REMOVE_FILE = 'Y'
+    -- takes the stored file away. A VIDEO needs a link or a file.
+    c_max_video_bytes constant number := 524288000;   -- 500 MB
+
+    -- Streams the file of a video (any signed-in user: the help is readable by everyone). Called by the Help page (187).
+    procedure download_video(p_help_id in number);
 
     procedure delete_material(p_help_id in number);
 

@@ -60,6 +60,8 @@ One place for IT to see how the platform runs, to reset test environments safely
     - `db/scripts/41f-data-purge-setting/01-register-purge-setting-and-messages.sql`
     - `db/scripts/41g-data-tools/01-register-data-tools-feature.sql`
     - `db/scripts/43-help-material/02-seed-help-material.sql`
+    - `db/scripts/44-help-video/01-add-video-columns.sql`
+    - `db/scripts/44-help-video/02-switch-off-github-video-links.sql`
 
 ## Dependencies
 
@@ -74,6 +76,7 @@ One place for IT to see how the platform runs, to reset test environments safely
 - `tests/r139_data_tools_test.sql`
 - `tests/r153_help_material_test.sql`
 - `tests/r154_help_register_test.sql`
+- `tests/r155_help_video_test.sql`
 - `tests/r81_documents_test.sql`
 - `tests/r89_data_model_test.sql`
 - `tests/r89_data_model_ui.py`
