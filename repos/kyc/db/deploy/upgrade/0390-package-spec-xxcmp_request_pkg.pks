@@ -102,6 +102,9 @@ create or replace package xxcmp_request_pkg authid definer as
 
     -- Y when the signed-in user may change the request (its requester, while Draft or Information Needed).
     function is_editable(p_request_id in number) return varchar2;
+    -- release 123 (#435): the requester may add, replace and remove the documents of the request while it is a Draft, asked for
+    -- information or rejected - also once a case exists (IS_EDITABLE is the rule for the request's own answers).
+    function documents_editable(p_request_id in number) return varchar2;
     -- Y when the requester may change the counterparty's party: an editable request whose party was created by it
     -- (new counterparty, not merged into an existing party). The party status does not decide it.
     function party_editable(p_request_id in number) return varchar2;
@@ -122,6 +125,16 @@ create or replace package xxcmp_request_pkg authid definer as
 
     -- Why the request cannot be submitted yet (null = it can).
     function submit_error(p_request_id in number) return varchar2;
+    -- release 123 (#433): the documents of the request - at least one (of the request or its counterparty) and the mandatory
+    -- documents of the Mandatory Document Rules. NULL when they are in; the error text otherwise (the Documents step and Submit).
+    function documents_error(p_request_id in number) return varchar2;
+    -- release 123 (#433): what the pages check before Submit: SUBMIT_ERROR, and at least one document (the package's SUBMIT keeps the
+    -- rules of SUBMIT_ERROR; the requester's pages add the document rule).
+    function submit_check(p_request_id in number) return varchar2;
+    -- release 123 (#433): the wizard page the requester was last on (Edit opens the request there); only while the request can
+    -- still be changed by the requester. Remembered when a step page is opened.
+    procedure remember_step(p_request_id in number, p_step in number);
+    function resume_step(p_request_id in number) return number;
     -- Submits the request (In Progress) and starts the KYC_REQUEST workflow.
     procedure submit(p_request_id in number);
 

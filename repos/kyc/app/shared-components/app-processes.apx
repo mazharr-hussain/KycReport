@@ -110,7 +110,7 @@ appProcess REMOVE_REQUEST_DOCUMENT (
                 select pk1_value into l_pk1
                   from xxfnd_attached_documents
                  where attached_document_id = l_id and entity_name = 'XXCMP_REQUESTS' and expiration_date is null;
-                if xxcmp_request_pkg.is_editable(to_number(l_pk1)) <> 'Y' then
+                if xxcmp_request_pkg.documents_editable(to_number(l_pk1)) <> 'Y' then
                     raise_application_error(-20332, 'The documents of this request can no longer be changed.');
                 end if;
                 xxfnd_attach_pkg.assert_change(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', l_pk1, 'DELETE', l_id);
@@ -141,7 +141,7 @@ appProcess GET_ADD_DOCS_URL (
             begin
                 apex_json.open_object;
                 if l_request is not null
-                   and xxcmp_request_pkg.is_editable(to_number(l_request)) = 'Y'
+                   and xxcmp_request_pkg.documents_editable(to_number(l_request)) = 'Y'
                    and xxfnd_attach_pkg.block_permission(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', 'INSERT') = 'Y' then
                     apex_json.write('url', apex_page.get_url(
                         p_application => 'COMMON', p_page => 49, p_clear_cache => '49',
@@ -176,7 +176,7 @@ appProcess GET_REPLACE_DOC_URL (
                 select pk1_value into l_pk1
                   from xxfnd_attached_documents
                  where attached_document_id = l_id and entity_name = 'XXCMP_REQUESTS' and expiration_date is null;
-                if xxcmp_request_pkg.is_editable(to_number(l_pk1)) = 'Y'
+                if xxcmp_request_pkg.documents_editable(to_number(l_pk1)) = 'Y'
                    and xxfnd_attach_pkg.block_permission(:APP_ALIAS, 203, 'request_attachments', 'XXCMP_REQUESTS', 'UPDATE') = 'Y' then
                     apex_json.write('url', apex_page.get_url(
                         p_application => 'COMMON', p_page => 48, p_clear_cache => '48',

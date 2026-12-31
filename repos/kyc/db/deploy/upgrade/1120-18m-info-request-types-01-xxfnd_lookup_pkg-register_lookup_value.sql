@@ -9,7 +9,7 @@
 begin
     xxfnd_util_pkg.set_install_mode(true);
     xxfnd_lookup_pkg.register_lookup_type('KYC', 'KYC_INFO_REQUEST_TYPE', 'Information Request Types', 'S');
-    xxfnd_lookup_pkg.register_lookup_value('KYC', 'KYC_INFO_REQUEST_TYPE', 'DOCUMENTS', 'Additional Documents Requested', 10);
+    xxfnd_lookup_pkg.register_lookup_value('KYC', 'KYC_INFO_REQUEST_TYPE', 'DOCUMENTS', 'Add / Update Documents', 10);
     xxfnd_lookup_pkg.register_lookup_value('KYC', 'KYC_INFO_REQUEST_TYPE', 'CLARIFICATION', 'Additional Clarification Requested', 20);
     xxfnd_lookup_pkg.register_lookup_value('KYC', 'KYC_INFO_REQUEST_TYPE', 'UPDATE', 'Update to Information Request', 30);
     xxfnd_error_pkg.register_message('KYC_INFO_TYPE_REQUIRED',

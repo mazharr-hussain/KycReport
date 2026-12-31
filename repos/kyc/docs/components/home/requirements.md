@@ -21,3 +21,7 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 
 - The tiles that wait for the user's action turn red above 0: My Requests Awaiting Information, Requests Awaiting My Approval, Information requested from me (#347).
 - My Tasks is removed from the side menu; Home shows My Pending Tasks (#352).
+
+## Change - Help (KYC 123, #450)
+- KYC's navigation bar has a **Help** entry (COMMON's Help page): the guide, manual and video of the page the user is on, then those of the whole application.
+- The first material is one guide per KYC page, taken from the page's own help text and added through COMMON's `XXFND_HELP_PKG.REGISTER_MATERIAL`. Manuals and videos, and any change to a guide, are added on COMMON's Help Material screen - no KYC release is needed.

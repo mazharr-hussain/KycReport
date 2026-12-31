@@ -102,7 +102,7 @@ create or replace package body xxcmp_test_data_pkg as
     -- the five questions: total 12 = KYC required, goes to Compliance
     procedure answer_high(p_req in number) is
     begin
-        answer(p_req, 'Country of Origin', 'Outside Qatar');
+        answer(p_req, 'Country Where Contract will be Provided', 'Outside Qatar');
         answer(p_req, 'Ownership Structure', 'Non-Qatari / Foreign-Owned Legal Entity');
         answer(p_req, 'Business Relationship Type', 'Goods Suppliers / Contractors');
         answer(p_req, 'Financial Exposure', 'Above QAR 10,000,000');
@@ -112,7 +112,7 @@ create or replace package body xxcmp_test_data_pkg as
     -- total 3 = KYC not required
     procedure answer_low(p_req in number) is
     begin
-        answer(p_req, 'Country of Origin', 'Qatar');
+        answer(p_req, 'Country Where Contract will be Provided', 'Qatar');
         answer(p_req, 'Ownership Structure', 'Qatari Fully-Owned Legal Entity');
         answer(p_req, 'Business Relationship Type', 'QD Customers for Commodities and/or Services');
         answer(p_req, 'Financial Exposure', 'Below QAR 50,000');
@@ -122,7 +122,7 @@ create or replace package body xxcmp_test_data_pkg as
     -- total 7 = the exempt line (8 would need KYC)
     procedure answer_seven(p_req in number) is
     begin
-        answer(p_req, 'Country of Origin', 'Outside Qatar');
+        answer(p_req, 'Country Where Contract will be Provided', 'Outside Qatar');
         answer(p_req, 'Ownership Structure', 'Non-Qatari / Foreign-Owned Legal Entity');
         answer(p_req, 'Business Relationship Type', 'QD Customers for Commodities and/or Services');
         answer(p_req, 'Financial Exposure', 'Below QAR 50,000');

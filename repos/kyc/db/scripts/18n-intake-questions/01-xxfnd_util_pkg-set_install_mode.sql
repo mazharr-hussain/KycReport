@@ -2,7 +2,7 @@
 -- 18n Intake questions (release 111, I-123, #314). KYC only (XXCUS); install and every upgrade.
 --   The screening questions of the request screen are replaced by the five business questions (staging PDF, I-007 / #142),
 --   each answer with its points, in both requester questionnaires (CORPORATE and INDIVIDUAL):
---     1 Country of Origin, 2 Third Party Type / Geographic Origin and Ownership Structure, 3 Third Party Business
+--     1 Country Where Contract will be Provided, 2 Third Party Type / Geographic Origin and Ownership Structure, 3 Third Party Business
 --     Relationship Type, 4 Contractual Financial Exposure, 5 Related Party Relationship Disclosure.
 --   The rule is the existing intake rule: a total score of 8 or more = KYC required, 7 or less = KYC not required
 --   (the questionnaire's low risk max score = 7; no gate questions). Risk tiers on the case: Low from 0, Medium from 9,
@@ -40,7 +40,7 @@ declare
 
     procedure five(p_code in varchar2) is
     begin
-        question(p_code, 10, 'Country of Origin');
+        question(p_code, 10, 'Country Where Contract will be Provided');
         if l_q is not null then
             answer(10, 'Qatar', 1);
             answer(20, 'Outside Qatar', 2);
@@ -87,7 +87,7 @@ begin
     for c in (select questionnaire_code from xxcmp_questionnaires
                where questionnaire_code in ('CORPORATE', 'INDIVIDUAL') and audience = 'REQUESTER') loop
         select count(*) into l_count from xxcmp_questions
-         where questionnaire_code = c.questionnaire_code and question_text = 'Country of Origin';
+         where questionnaire_code = c.questionnaire_code and question_text = 'Country Where Contract will be Provided';
         l_first := l_count = 0;
         five(c.questionnaire_code);
         if l_first then
@@ -117,7 +117,7 @@ begin
       from xxcmp_requests r
       join xxcmp_questions q on q.questionnaire_code = r.questionnaire_code
      where r.request_status in ('DRAFT', 'INFO_NEEDED')
-       and q.enabled_flag = 'Y' and q.question_text in ('Country of Origin',
+       and q.enabled_flag = 'Y' and q.question_text in ('Country Where Contract will be Provided',
               'Third Party Type / Geographic Origin and Ownership Structure', 'Third Party Business Relationship Type',
               'Contractual Financial Exposure (contract value in QAR or equivalent foreign currency)',
               'Has a positive related-party relationship been disclosed?')

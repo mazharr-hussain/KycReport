@@ -127,7 +127,7 @@ begin
     select info_request_type into l_st from xxcmp_requests where request_id = l_a;
     ok('the information request type is kept on the request', l_st = 'DOCUMENTS');
     ok('its action reads as the lookup meaning',
-       xxfnd_lookup_pkg.lookup_meaning('KYC_INFO_REQUEST_TYPE', l_st) = 'Additional Documents Requested');
+       xxfnd_lookup_pkg.lookup_meaning('KYC_INFO_REQUEST_TYPE', l_st) = 'Add / Update Documents');   -- KYC 123 (#433): was Additional Documents Requested
 
     rollback;
     apex_session.delete_session;

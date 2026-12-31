@@ -22,9 +22,10 @@ One intake that screens risk, avoids duplicate counterparties and routes to appr
 - 201 Create Request - Counterparty (`pages/p00201-create-request.apx`)
 - 202 Create Request - Questionnaire (`pages/p00202-create-request-questionnaire.apx`)
 - 203 Create Request - Review and Submit (`pages/p00203-create-request-submit.apx`)
-- 204 Create Request - Questions (`pages/p00204-create-request-party-details.apx`)
+- 204 Create Request - KYC Request Risk Scoring (`pages/p00204-create-request-party-details.apx`)
 - 205 KYC Request (`pages/p00205-kyc-request.apx`)
 - 206 KYC Request Approval (`pages/p00206-kyc-request-approval.apx`)
+- 207 Create Request - Documents (`pages/p00207-create-request-documents.apx`)
 
 ### Standard APEX features used
 
@@ -67,6 +68,7 @@ One intake that screens risk, avoids duplicate counterparties and routes to appr
     - `db/scripts/16z-request-stages/04-add_constraint-xxcmp_requests_ck3.sql`
     - `db/scripts/16z-request-stages/05-add_column-xxcmp_requests-info_request_type.sql`
     - `db/scripts/16z-request-stages/06-add_constraint-xxcmp_requests_ck4.sql`
+    - `db/scripts/16z-request-stages/07-add_column-xxcmp_requests-last-step.sql`
     - `db/scripts/18h-register-with-common/01-release_applied-r10.sql`
     - `db/scripts/18k-requester-screening/01-xxfnd_util_pkg-set_install_mode.sql`
     - `db/scripts/18n-intake-questions/01-xxfnd_util_pkg-set_install_mode.sql`
@@ -76,12 +78,13 @@ One intake that screens risk, avoids duplicate counterparties and routes to appr
 
 - Uses: XXCMP_ANSWER_OPTIONS, XXCMP_CASES, XXCMP_CASE_DECISIONS, XXCMP_CASE_NOTES, XXCMP_CASE_PKG, XXCMP_CASE_RISK_SCORES, XXCMP_DOC_RULE_PKG, XXCMP_PARTIES, XXCMP_PARTY_CONTACTS, XXCMP_PARTY_PKG, XXCMP_QUESTIONNAIRES, XXCMP_QUESTIONS, XXFND_APPROVAL_RULES, XXFND_APPROVAL_RULE_PKG, XXFND_ATTACHED_DOCUMENTS_V, XXFND_ATTACH_PKG, XXFND_DOCUMENT_CATEGORIES, XXFND_ERROR_PKG, XXFND_LOOKUP_PKG, XXFND_LOOKUP_VALUES, XXFND_PRIVILEGE_PKG, XXFND_RFIS, XXFND_RFI_PKG, XXFND_UI_PKG, XXFND_UTIL_PKG, XXFND_VPD_PKG, XXFND_WORKFLOW_PKG, XXHR_EMPLOYEES, XXHR_ORGANIZATIONS
 - Used by objects: XXCMP_ALERTS, XXCMP_CASES, XXCMP_CASE_PKG, XXCMP_MONITOR_PKG, XXCMP_PARTY_PKG, XXCMP_PURGE_PKG, XXCMP_RISK_PKG, XXCMP_TEST_DATA_PKG, XXCMP_WATCHLIST_V
-- Used by KYC pages / components: 0, 1, 20, 200, 201, 202, 203, 204, 205, 206, 210, 211, 217, 221, 230, lists, COUNTERPARTY-MATCH, DOC-CHECKLIST-REVIEW, KYC-REQUEST, app-processes, build-options
+- Used by KYC pages / components: 0, 1, 20, 200, 201, 202, 203, 204, 205, 206, 207, 210, 211, 217, 221, 230, lists, COUNTERPARTY-MATCH, DOC-CHECKLIST-REVIEW, KYC-REQUEST, app-processes, build-options
 
 ## Test scripts
 
 - `features/kyc-requests/tests/r104_request_rules_test.sql`
 - `features/kyc-requests/tests/r105_request_stages_test.sql`
+- `features/kyc-requests/tests/r123_request_flow_test.sql`
 - `features/kyc-requests/tests/r74_kyc_test.sql`
 - `features/kyc-requests/tests/r99_requester_test.sql`
 - `features/kyc-requests/tests/request_party_test.sql`

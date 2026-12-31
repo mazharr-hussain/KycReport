@@ -1,0 +1,300 @@
+page 207 (
+    name: Create Request - Documents
+    alias: CREATE-REQUEST-DOCUMENTS
+    title: Create Request - Documents
+    pageGroup: @kyc
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authorizationScheme: @page-view
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+    help {
+        helpText:
+            ```
+            Step 3 of 4 (release 123): the documents of the request. The list shows the documents Compliance asks for (the Mandatory Document Rules of the counterparty) and whether each is attached; Add Document uploads a file, and a document can be replaced or removed here. Next opens Review and Submit once at least one document is attached and every mandatory document is in.
+            ```
+    }
+
+    region breadcrumb (
+        name: Create Request
+        type: breadcrumb
+        source {
+            breadcrumb: @breadcrumb
+        }
+        layout {
+            sequence: 10
+            slot: REGION_POSITION_01
+        }
+        appearance {
+            template: @/title-bar
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            breadcrumbTemplate: @/breadcrumb
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region wizard (
+        name: Create Request
+        type: list
+        source {
+            list: @request-wizard
+        }
+        layout {
+            sequence: 5
+            slot: BODY
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: #DEFAULT#
+        }
+        componentAppearance {
+            listTemplate: @/wizard-progress
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: wizard
+        }
+    )
+
+    region intro (
+        name: Documents
+        type: staticContent
+        layout {
+            sequence: 20
+            slot: BODY
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            htmlDomId: documents_intro
+        }
+    )
+
+    pageItem P207_DOCS_CHECK (
+        type: displayOnly
+        label {
+            label: Documents
+            alignment: left
+        }
+        layout {
+            sequence: 10
+            region: @intro
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-above
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        source {
+            type: sqlQuerySingleValue
+            sqlQuery:
+                ```sql
+                select nvl(xxcmp_request_pkg.documents_error(to_number(:P207_REQUEST_ID)), 'Complete - continue with Next') from dual
+                ```
+            used: always
+        }
+        help {
+            helpText: What is still missing before the request can go to Review and Submit.
+        }
+    )
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 990
+            slot: BODY
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+            cssClasses: kyc-actionbar
+        }
+        advanced {
+            htmlDomId: buttons
+        }
+    )
+
+    pageItem P207_REQUEST_ID (
+        type: hidden
+        layout {
+            sequence: 1
+            region: @buttons
+            slot: regionBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    button previous (
+        buttonName: PREVIOUS
+        label: Previous
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: PREVIOUS
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            warnOnUnsavedChanges: doNotCheck
+            executeValidations: false
+        }
+    )
+
+    button save-draft (
+        buttonName: SAVE_DRAFT
+        label: Save as Draft
+        layout {
+            sequence: 15
+            region: @buttons
+            slot: NEXT
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            warnOnUnsavedChanges: doNotCheck
+            executeValidations: false
+        }
+        security {
+            authorizationScheme: @page-create
+        }
+    )
+
+    button next (
+        buttonName: NEXT
+        label: Next
+        layout {
+            sequence: 20
+            region: @buttons
+            slot: NEXT
+        }
+        appearance {
+            buttonTemplate: @/text
+            hot: true
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: submitPage
+            warnOnUnsavedChanges: doNotCheck
+        }
+        security {
+            authorizationScheme: @page-create
+        }
+    )
+
+    validation documents-in (
+        name: The documents are in
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: functionBody
+            language: plsql
+            plsqlFunctionBody:
+                ```plsql
+                return xxcmp_request_pkg.documents_error(to_number(:P207_REQUEST_ID));
+                ```
+        }
+        error {
+            associatedItem: @P207_DOCS_CHECK
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: NEXT
+        }
+    )
+
+    process set-context (
+        name: The request in the common regions
+        type: executeCode
+        source {
+            language: plsql
+            plsqlCode:
+                ```plsql
+                :P0_REQUEST_ID := :P207_REQUEST_ID;
+                select max(party_id) into :P0_SUMMARY_PARTY_ID from xxcmp_requests where request_id = to_number(:P207_REQUEST_ID);
+                -- release 123 (#433): Edit opens the request on this step next time
+                xxcmp_request_pkg.remember_step(to_number(:P207_REQUEST_ID), 207);
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+    )
+
+    branch (
+        name: Draft saved
+        execution {
+            sequence: 5
+        }
+        behavior {
+            target: {
+                page: 200
+                clearCache: 200
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @save-draft
+        }
+    )
+
+    branch (
+        name: Back to the questions (step 2)
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 204
+                items: {
+                    P204_REQUEST_ID: &P207_REQUEST_ID.
+                }
+                clearCache: 204
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @previous
+        }
+    )
+
+    branch (
+        name: To review and submit
+        execution {
+            sequence: 20
+        }
+        behavior {
+            target: {
+                page: 203
+                items: {
+                    P203_REQUEST_ID: &P207_REQUEST_ID.
+                }
+                clearCache: 203
+            }
+        }
+        serverSideCondition {
+            whenButtonPressed: @next
+        }
+    )
+
+)

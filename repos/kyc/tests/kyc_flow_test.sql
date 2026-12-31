@@ -82,7 +82,7 @@ begin
     ------------------------------------------------------ lowest score path (KYC 111: score 3)
     session_as('REQ1');
     l_req := new_request('Listed Holdings');
-    answer(l_req, 'Country of Origin', 'Qatar');   -- KYC 111: five questions, total 3 (not required)
+    answer(l_req, 'Country Where Contract will be Provided', 'Qatar');   -- KYC 111: five questions, total 3 (not required)
     answer(l_req, 'Ownership Structure', 'Qatari Fully-Owned Legal Entity');
     answer(l_req, 'Business Relationship Type', 'QD Customers for Commodities and/or Services');
     answer(l_req, 'Financial Exposure', 'Below QAR 50,000');
@@ -97,7 +97,7 @@ begin
 
     -------------------------------------------- exempt line path (KYC 111: score 7, 8 or more needs KYC)
     l_req := new_request('Small Supplier');
-    answer(l_req, 'Country of Origin', 'Outside Qatar');   -- KYC 111: five questions, total 7 (the exempt line)
+    answer(l_req, 'Country Where Contract will be Provided', 'Outside Qatar');   -- KYC 111: five questions, total 7 (the exempt line)
     answer(l_req, 'Ownership Structure', 'Non-Qatari / Foreign-Owned Legal Entity');
     answer(l_req, 'Business Relationship Type', 'QD Customers for Commodities and/or Services');
     answer(l_req, 'Financial Exposure', 'Below QAR 50,000');
@@ -121,7 +121,7 @@ begin
 
     ------------------------------------------------------- full KYC path
     l_req := new_request('Global Trading');
-    answer(l_req, 'Country of Origin', 'Outside Qatar');   -- KYC 111: five questions, total 12 (KYC required)
+    answer(l_req, 'Country Where Contract will be Provided', 'Outside Qatar');   -- KYC 111: five questions, total 12 (KYC required)
     answer(l_req, 'Ownership Structure', 'Non-Qatari / Foreign-Owned Legal Entity');
     answer(l_req, 'Business Relationship Type', 'Goods Suppliers / Contractors');
     answer(l_req, 'Financial Exposure', 'Above QAR 10,000,000');
@@ -218,7 +218,7 @@ begin
     ------------------------------------- an open case: the feature tests read a case that is still in Investigation
     session_as('REQ1');
     l_req := new_request('Open Case Holdings');
-    answer(l_req, 'Country of Origin', 'Outside Qatar');   -- total 12: KYC required
+    answer(l_req, 'Country Where Contract will be Provided', 'Outside Qatar');   -- total 12: KYC required
     answer(l_req, 'Ownership Structure', 'Non-Qatari / Foreign-Owned Legal Entity');
     answer(l_req, 'Business Relationship Type', 'Goods Suppliers / Contractors');
     answer(l_req, 'Financial Exposure', 'Above QAR 10,000,000');

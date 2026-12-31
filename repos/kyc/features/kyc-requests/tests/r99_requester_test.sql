@@ -57,7 +57,7 @@ begin
     ---------------------------------------------------------------- the five intake questions (18n, KYC 111)
     select count(*) into l_cnt from xxcmp_questions
      where questionnaire_code in ('CORPORATE', 'INDIVIDUAL') and enabled_flag = 'Y' and gate_question_flag = 'N'
-       and question_text in ('Country of Origin', 'Third Party Type / Geographic Origin and Ownership Structure',
+       and question_text in ('Country Where Contract will be Provided', 'Third Party Type / Geographic Origin and Ownership Structure',
                              'Third Party Business Relationship Type',
                              'Contractual Financial Exposure (contract value in QAR or equivalent foreign currency)',
                              'Has a positive related-party relationship been disclosed?');

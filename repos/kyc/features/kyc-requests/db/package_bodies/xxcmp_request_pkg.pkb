@@ -500,6 +500,39 @@ create or replace package body xxcmp_request_pkg as
             return 'N';
     end is_editable;
 
+    function documents_editable(p_request_id in number) return varchar2 is
+        l_req xxcmp_requests%rowtype;
+    begin
+        if p_request_id is null then
+            return 'Y';
+        end if;
+        l_req := get_request(p_request_id);
+        return case when l_req.request_status in ('DRAFT', 'INFO_NEEDED', 'REJECTED')
+                     and upper(l_req.requester_user_name) = upper(xxfnd_util_pkg.current_user) then 'Y' else 'N' end;
+    exception
+        when no_data_found then
+            return 'N';
+    end documents_editable;
+
+    procedure remember_step(p_request_id in number, p_step in number) is
+        pragma autonomous_transaction;
+    begin
+        if p_request_id is not null and p_step in (201, 204, 207, 203) and documents_editable(p_request_id) = 'Y' then
+            update xxcmp_requests set last_step = p_step where request_id = p_request_id and nvl(last_step, 0) <> p_step;
+        end if;
+        commit;
+    end remember_step;
+
+    function resume_step(p_request_id in number) return number is
+        l_step number;
+    begin
+        select last_step into l_step from xxcmp_requests where request_id = p_request_id;
+        return case when l_step in (201, 204, 207, 203) then l_step else 201 end;
+    exception
+        when no_data_found then
+            return 201;
+    end resume_step;
+
     function party_editable(p_request_id in number) return varchar2 is
         l_req xxcmp_requests%rowtype;
     begin
@@ -634,12 +667,54 @@ create or replace package body xxcmp_request_pkg as
         save_answers(p_request_id, nvl(l_known, '[]'));
     end save_screening;
 
+    -- release 123 (#433): no request of a requester goes to Compliance without a document (of the request or its counterparty)
+    function any_document_error(p_request_id in number) return varchar2 is
+        l_req   xxcmp_requests%rowtype := get_request(p_request_id);
+        l_count pls_integer;
+    begin
+        -- reviews of an existing case (monitoring) come with their party: nothing to upload
+        if l_req.parent_case_id is not null then
+            return null;
+        end if;
+        select count(*) into l_count
+          from xxfnd_attached_documents_v a
+         where nvl(a.expired_flag, 'N') = 'N'
+           and ((a.entity_name = 'XXCMP_REQUESTS' and a.pk1_value = to_char(p_request_id))
+             or (a.entity_name = 'XXCMP_PARTIES' and a.pk1_value = to_char(l_req.party_id)));
+        return case when l_count = 0 then 'Upload the documents of the request first (use Add Document).' end;
+    end any_document_error;
+
+    -- the mandatory documents of the entity / ID type and country (Mandatory Document Rules), attached to the request or to the party
+    function mandatory_documents_error(p_request_id in number) return varchar2 is
+        l_req  xxcmp_requests%rowtype := get_request(p_request_id);
+        l_docs varchar2(4000);
+    begin
+        for c in (select c.column_value as category_code,
+                         nvl((select max(tl.category_name) from xxfnd_document_categories_tl tl
+                               where tl.category_code = c.column_value and tl.language_code = xxfnd_util_pkg.current_lang),
+                             (select max(dc.category_name) from xxfnd_document_categories dc
+                               where dc.category_code = c.column_value)) as category_name
+                    from table(xxcmp_doc_rule_pkg.mandatory_categories('XXCMP_PARTIES', l_req.jurisdiction,
+                                 case when l_req.party_type = 'PERSON' then l_req.registration_type else l_req.entity_type end)) c
+                   where not exists (select 1 from xxfnd_attached_documents_v a
+                                      where a.category_code = c.column_value and nvl(a.expired_flag, 'N') = 'N'
+                                        and ((a.entity_name = 'XXCMP_REQUESTS' and a.pk1_value = to_char(p_request_id))
+                                          or (a.entity_name = 'XXCMP_PARTIES' and a.pk1_value = to_char(l_req.party_id))))) loop
+            l_docs := l_docs || case when l_docs is not null then ', ' end || c.category_name;
+        end loop;
+        return case when l_docs is not null then 'Attach the mandatory documents: ' || l_docs || '.' end;
+    end mandatory_documents_error;
+
+    function documents_error(p_request_id in number) return varchar2 is
+    begin
+        return nvl(any_document_error(p_request_id), mandatory_documents_error(p_request_id));
+    end documents_error;
+
     function submit_error(p_request_id in number) return varchar2 is
         l_req     xxcmp_requests%rowtype := get_request(p_request_id);
         l_party   xxcmp_parties%rowtype;
         l_missing pls_integer;
         l_error   varchar2(4000);
-        l_docs    varchar2(4000);
     begin
         if l_req.request_status <> 'DRAFT' and returned_for_info(p_request_id) = 'N' then
             return 'This request has already been submitted.';
@@ -675,26 +750,13 @@ create or replace package body xxcmp_request_pkg as
         if l_error is not null then
             return l_error;
         end if;
-        -- mandatory documents of the entity / ID type and country (Mandatory Document Rules), attached to the
-        -- request or to the party
-        for c in (select c.column_value as category_code,
-                         nvl((select max(tl.category_name) from xxfnd_document_categories_tl tl
-                               where tl.category_code = c.column_value and tl.language_code = xxfnd_util_pkg.current_lang),
-                             (select max(dc.category_name) from xxfnd_document_categories dc
-                               where dc.category_code = c.column_value)) as category_name
-                    from table(xxcmp_doc_rule_pkg.mandatory_categories('XXCMP_PARTIES', l_req.jurisdiction,
-                                 case when l_req.party_type = 'PERSON' then l_req.registration_type else l_req.entity_type end)) c
-                   where not exists (select 1 from xxfnd_attached_documents_v a
-                                      where a.category_code = c.column_value and nvl(a.expired_flag, 'N') = 'N'
-                                        and ((a.entity_name = 'XXCMP_REQUESTS' and a.pk1_value = to_char(p_request_id))
-                                          or (a.entity_name = 'XXCMP_PARTIES' and a.pk1_value = to_char(l_req.party_id))))) loop
-            l_docs := l_docs || case when l_docs is not null then ', ' end || c.category_name;
-        end loop;
-        if l_docs is not null then
-            return 'Attach the mandatory documents: ' || l_docs || '.';
-        end if;
-        return null;
+        return mandatory_documents_error(p_request_id);
     end submit_error;
+
+    function submit_check(p_request_id in number) return varchar2 is
+    begin
+        return nvl(submit_error(p_request_id), any_document_error(p_request_id));
+    end submit_check;
 
     procedure submit(p_request_id in number) is
         l_error varchar2(4000) := submit_error(p_request_id);
