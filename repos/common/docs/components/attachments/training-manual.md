@@ -13,7 +13,7 @@ Document categories, storage, where attachments appear, and the documents of a r
 
 1. Open **Attachments** (page 47). The documents of one record of any application (the application opens this page with its alias, page, region, entity and key): download or view, add, replace with a new version, remove. Say in your own words what the page is for, and what you can do on it.
 2. Open **Document** (page 48). Replace a document of the record with a new version (the earlier versions are kept). Say in your own words what the page is for, and what you can do on it.
-3. Open **Add Documents** (page 49). Add one or several files of one category to a record of any application without leaving the calling page. Say in your own words what the page is for, and what you can do on it.
+3. Open **Add Documents** (page 49). Document categories, storage, where attachments appear, and the documents of a record of any application (add, view, replace). Say in your own words what the page is for, and what you can do on it.
 4. Open **Document Entities** (page 130). Business records that can carry attachments and run workflows (FND_DOCUMENT_ENTITIES). Say in your own words what the page is for, and what you can do on it.
 5. Open **Document Entity** (page 131). Register a table so its rows can carry attachments. Say in your own words what the page is for, and what you can do on it.
 6. Open **Document Categories** (page 132). Document categories, storage, where attachments appear, and the documents of a record of any application (add, view, replace). Say in your own words what the page is for, and what you can do on it.

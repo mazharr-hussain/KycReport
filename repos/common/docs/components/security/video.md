@@ -1,6 +1,6 @@
 # Security - video
 
-Video: `security.mp4` (1 min 7 s), to be attached to the COMMON release as the asset `common-security-training.mp4` (never kept in git). Made from the pictures of the pipeline's browser test (job 8) of the release, one scene per page it can open, with the captions of `subtitles.vtt` and the script of `narration.md`.
+Video: `security.mp4` (1 min 7 s), the asset `common-security-training.mp4` of the GitHub Release `training-videos` (made by the pipeline, step 9.1b; never kept in git). Made from the pictures of the pipeline's browser test (job 8) of the release, one scene per page it can open, with the captions of `subtitles.vtt` and the script of `narration.md`.
 
 Scenes: 103 Users and Access, 104 User, 105 Roles, 106 Role, 107 Segregation of Duties, 108 Segregation of Duties Rule, 180 Data Security, 181 Data Object, 182 Privileges, 183 Assign, 184 Data Access Values, 186 Organizations.
 
