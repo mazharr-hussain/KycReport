@@ -43,15 +43,15 @@ Run an application's data tools - delete its test data, create sample data. The 
 
 ### Help (page 187)
 
-The guide, the step-by-step manual and the video of the page you were on (and of the whole application). Any application opens this page from the Help entry of its navigation bar. The material is added on the Help Material screen (Platform): new material needs no application release.
+The guide, the step-by-step manual and the video of the page you were on (and of the whole application). A video kept in the database plays right here. Any application opens this page from the Help entry of its navigation bar. The material is added on the Help Material screen (Platform): new material needs no application release.
 
 ### Help Material (page 188)
 
-The guides, step-by-step manuals and video links shown by the Help entry of the navigation bar, for a page of an application or for the whole application. Add or change material here - new training material needs no application release. Videos are links (for example a GitHub Release asset), never files in the database. Platform - Manage changes it.
+The guides, step-by-step manuals and video links shown by the Help entry of the navigation bar, for a page of an application or for the whole application. Add or change material here - new training material needs no application release. A video is an uploaded file kept in the database and played from there (or a link). Platform - Manage changes it.
 
 ### Help Material (page 189)
 
-One guide, manual or video of the Help entry: the application, the page (0 = the whole application), a title and the text (or the link of the video). Videos are links, never files.
+One guide, manual or video of the Help entry: the application, the page (0 = the whole application), a title and the text (or, for a video, an uploaded file kept in the database and played from there, and/or a link).
 
 *This page is opened from another page (a dialog); it is not opened from the menu.*
 

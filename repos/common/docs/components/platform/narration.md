@@ -18,7 +18,7 @@ Video: `platform.mp4`, 1 min 23 s. One scene per page; the time is where the sce
 
 **00:52** Page 178, Data Tools. Run an application's data tools - delete its test data, create sample data. The applications register their tools; a run is checked (privilege, confirm text, the setting the tool needs), queued and run by a job, and kept with its output.
 
-**01:00** Page 187, Help. The guide, the step-by-step manual and the video of the page you were on (and of the whole application). Any application opens this page from the Help entry of its navigation bar.
+**01:00** Page 187, Help. The guide, the step-by-step manual and the video of the page you were on (and of the whole application). A video kept in the database plays right here. Any application opens this page from the Help entry of its navigation bar.
 
 **01:08** Page 188, Help Material. The guides, step-by-step manuals and video links shown by the Help entry of the navigation bar, for a page of an application or for the whole application. Add or change material here - new training material needs no application release.
 

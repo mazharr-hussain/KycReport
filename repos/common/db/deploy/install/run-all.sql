@@ -314,9 +314,11 @@ set define off
 @@3120-42-feature-structure-08-applications.sql
 @@3130-42-feature-structure-09-workflow.sql
 @@3140-table-xxfnd_help_material.sql
-@@3150-package-spec-xxfnd_help_pkg.pks
-@@3160-package-body-xxfnd_help_pkg.pkb
-@@3170-43-help-material-01-register-help-material.sql
-@@3180-43-help-material-02-seed-help-material.sql
-@@3190-99-share-with-applications-last-01-xxfnd_share_pkg-grant_to_applications.sql
-@@3200-99z-hr-old-names-drop-01-drop_object-xxfnd_employees.sql
+@@3150-43-help-material-01-register-help-material.sql
+@@3160-43-help-material-02-seed-help-material.sql
+@@3170-44-help-video-01-add-video-columns.sql
+@@3180-44-help-video-02-switch-off-github-video-links.sql
+@@3190-package-spec-xxfnd_help_pkg.pks
+@@3200-package-body-xxfnd_help_pkg.pkb
+@@3210-99-share-with-applications-last-01-xxfnd_share_pkg-grant_to_applications.sql
+@@3220-99z-hr-old-names-drop-01-drop_object-xxfnd_employees.sql

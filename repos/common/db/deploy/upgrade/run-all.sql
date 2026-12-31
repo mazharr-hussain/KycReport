@@ -281,9 +281,11 @@ set define off
 @@2790-42-feature-structure-08-applications.sql
 @@2800-42-feature-structure-09-workflow.sql
 @@2810-table-xxfnd_help_material.sql
-@@2820-package-spec-xxfnd_help_pkg.pks
-@@2830-package-body-xxfnd_help_pkg.pkb
-@@2840-43-help-material-01-register-help-material.sql
-@@2850-43-help-material-02-seed-help-material.sql
-@@2860-99-share-with-applications-last-01-xxfnd_share_pkg-grant_to_applications.sql
-@@2870-99z-hr-old-names-drop-01-drop_object-xxfnd_employees.sql
+@@2820-43-help-material-01-register-help-material.sql
+@@2830-43-help-material-02-seed-help-material.sql
+@@2840-44-help-video-01-add-video-columns.sql
+@@2850-44-help-video-02-switch-off-github-video-links.sql
+@@2860-package-spec-xxfnd_help_pkg.pks
+@@2870-package-body-xxfnd_help_pkg.pkb
+@@2880-99-share-with-applications-last-01-xxfnd_share_pkg-grant_to_applications.sql
+@@2890-99z-hr-old-names-drop-01-drop_object-xxfnd_employees.sql
