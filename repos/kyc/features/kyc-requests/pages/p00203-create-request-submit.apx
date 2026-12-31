@@ -18,7 +18,7 @@ page 203 (
     help {
         helpText:
             ```
-            Step 3 of 3: review the request (the counterparty, its documents and the next steps; Compliance also sees the answers and the approval path), attach the request documents (for example the evidence when no KYC report is required) and submit. When the request is Information Needed, answer the question here (Respond).
+            Step 4 of 4: review the request (the counterparty, its documents and the next steps; Compliance also sees the answers and the approval path) and submit. The documents are uploaded on the Documents step (3); here they are listed to check. When the request is Information Needed, answer the question here (Respond).
             ```
     }
 
@@ -345,7 +345,7 @@ page 203 (
             type: sqlQuerySingleValue
             sqlQuery:
                 ```sql
-                select nvl(xxcmp_request_pkg.submit_error(:P203_REQUEST_ID), 'Yes') from dual
+                select nvl(xxcmp_request_pkg.submit_check(:P203_REQUEST_ID), 'Yes') from dual
                 ```
             used: always
         }
@@ -369,11 +369,11 @@ page 203 (
         behavior {
             action: redirectThisApp
             target: {
-                page: 204
+                page: 207
                 items: {
-                    P204_REQUEST_ID: &P203_REQUEST_ID.
+                    P207_REQUEST_ID: &P203_REQUEST_ID.
                 }
-                clearCache: 204
+                clearCache: 207
             }
             warnOnUnsavedChanges: doNotCheck
         }
@@ -443,7 +443,7 @@ page 203 (
             language: plsql
             plsqlFunctionBody:
                 ```plsql
-                return xxcmp_request_pkg.submit_error(:P203_REQUEST_ID);
+                return xxcmp_request_pkg.submit_check(:P203_REQUEST_ID);
                 ```
         }
         error {
@@ -464,6 +464,8 @@ page 203 (
                 ```plsql
                 :P0_REQUEST_ID := :P203_REQUEST_ID;
                 select max(party_id) into :P0_SUMMARY_PARTY_ID from xxcmp_requests where request_id = :P203_REQUEST_ID;
+                -- release 123 (#433): Edit opens the request on this step next time
+                xxcmp_request_pkg.remember_step(to_number(:P203_REQUEST_ID), 203);
                 ```
         }
         execution {

@@ -1,7 +1,7 @@
 page 204 (
-    name: Create Request - Questions
+    name: Create Request - KYC Request Risk Scoring
     alias: CREATE-REQUEST-PARTY-DETAILS
-    title: Create Request - Questions
+    title: KYC Request Risk Scoring
     pageGroup: @kyc
     appearance {
         pageTemplate: @/standard
@@ -22,7 +22,7 @@ page 204 (
     help {
         helpText:
             ```
-            Step 2 of 3 (release 104): the risk screening questions of the counterparty's type, all on one page. Next saves the answers and goes to Review and Submit, which shows whether a KYC report is required.
+            Step 2 of 4 (release 104; 123: titled KYC Request Risk Scoring): the risk screening questions of the counterparty's type, all on one page. Next saves the answers and goes to Documents (step 3), then Review and Submit, which shows whether a KYC report is required.
             ```
     }
 
@@ -447,6 +447,8 @@ page 204 (
             plsqlCode:
                 ```plsql
                 :P0_REQUEST_ID := :P204_REQUEST_ID;
+                -- release 123 (#433): Edit opens the request on this step next time
+                xxcmp_request_pkg.remember_step(to_number(:P204_REQUEST_ID), 204);
                 ```
         }
         execution {
@@ -521,17 +523,17 @@ page 204 (
     )
 
     branch (
-        name: To review and submit
+        name: To the documents (step 3)
         execution {
             sequence: 20
         }
         behavior {
             target: {
-                page: 203
+                page: 207
                 items: {
-                    P203_REQUEST_ID: &P204_REQUEST_ID.
+                    P207_REQUEST_ID: &P204_REQUEST_ID.
                 }
-                clearCache: 203
+                clearCache: 207
             }
         }
         serverSideCondition {

@@ -442,7 +442,8 @@
    "kyc/db/scripts/16z-request-stages/03-update-xxcmp_requests.sql",
    "kyc/db/scripts/16z-request-stages/04-add_constraint-xxcmp_requests_ck3.sql",
    "kyc/db/scripts/16z-request-stages/05-add_column-xxcmp_requests-info_request_type.sql",
-   "kyc/db/scripts/16z-request-stages/06-add_constraint-xxcmp_requests_ck4.sql"
+   "kyc/db/scripts/16z-request-stages/06-add_constraint-xxcmp_requests_ck4.sql",
+   "kyc/db/scripts/16z-request-stages/07-add_column-xxcmp_requests-last-step.sql"
   ]
  },
  {
@@ -462,7 +463,8 @@
   "upgrade_sequence": 159,
   "source_index": 114,
   "units": [
-   "kyc/db/scripts/18m-info-request-types/01-xxfnd_lookup_pkg-register_lookup_value.sql"
+   "kyc/db/scripts/18m-info-request-types/01-xxfnd_lookup_pkg-register_lookup_value.sql",
+   "kyc/db/scripts/18m-info-request-types/02-rename-documents-action.sql"
   ]
  },
  {
@@ -472,6 +474,7 @@
   "upgrade_sequence": 160,
   "source_index": 115,
   "units": [
+   "kyc/db/scripts/18n-intake-questions/00-rename-country-question.sql",
    "kyc/db/scripts/18n-intake-questions/01-xxfnd_util_pkg-set_install_mode.sql"
   ]
  },

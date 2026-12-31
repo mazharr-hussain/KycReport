@@ -87,3 +87,10 @@ application summary is `repos/kyc/docs/README.md`. Open KYC items are on the "KY
 
 ## Change - Documents of a request sent back for information (KYC 123, #435)
 - The requester can add, replace and remove the documents of the request on the request pages while the request is a Draft, Awaiting Information or Rejected - also once a case exists. Other users and other statuses see the documents without these actions.
+
+## Change - The request wizard: Documents step, resume, wording (KYC 123, #433)
+- The request wizard has **four steps**: Counterparty, **KYC Request Risk Scoring** (the screening questions; was "Questions"), **Documents**, Review and Submit.
+- **Documents (step 3)** is a step of its own: the list of the mandatory documents (the Mandatory Document Rules of the counterparty) with whether each is attached, Add Document, and Replace / Remove. **Next** is refused until at least one document is attached and every mandatory document is in. Review and Submit lists the documents (to check) and submits; Submit is refused without a document.
+- **Edit resumes where the requester left**: the wizard remembers the step the requester was last on (the column `LAST_STEP`), and Edit on the KYC Requests list opens the request there (not on the first step). The action for "documents requested" opens the Documents step.
+- The first screening question reads **"Country Where Contract will be Provided"** (was "Country of Origin"); the action for requested documents reads **"Add / Update Documents"** (was "Additional Documents Requested").
+- Not changed: Save as Draft returns to the KYC Requests list.

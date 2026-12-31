@@ -50,7 +50,7 @@ declare
                    'contact@example.com', '+971 4 000 0000', null, null, dept('PROCUREMENT'), 'Release 76 approval rules test',
                    p_registration_type => 'COMMERCIAL_REGISTRATION', p_business_relationship => 'VENDOR',
                    p_requesting_country => 'AE');   -- KYC 105: required
-        answer('Country of Origin', 'Outside Qatar');   -- KYC 111: five questions, total 12 (KYC required)
+        answer('Country Where Contract will be Provided', 'Outside Qatar');   -- KYC 111: five questions, total 12 (KYC required)
         answer('Ownership Structure', 'Non-Qatari / Foreign-Owned Legal Entity');
         answer('Business Relationship Type', 'Goods Suppliers / Contractors');
         answer('Financial Exposure', 'Above QAR 10,000,000');

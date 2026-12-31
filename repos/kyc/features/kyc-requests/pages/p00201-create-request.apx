@@ -15,7 +15,7 @@ page 201 (
     help {
         helpText:
             ```
-            Step 1 of 3 (release 105): the Request section - requesting department, requesting country, business relationship type (required) and business justification (optional) - and the Party section, the counterparty's basic information. Next saves and goes to the questions (step 2). Save as Draft keeps the request to finish later; Cancel Request withdraws it.
+            Step 1 of 4 (release 105): the Request section - requesting department, requesting country, business relationship type (required) and business justification (optional) - and the Party section, the counterparty's basic information. Next saves and goes to the questions (step 2). Save as Draft keeps the request to finish later; Cancel Request withdraws it.
             ```
     }
 
@@ -537,6 +537,8 @@ page 201 (
                         return;
                     end if;
                     if :P201_REQUEST_ID is not null then
+                        -- release 123 (#433): Edit opens the request on this step next time
+                        xxcmp_request_pkg.remember_step(to_number(:P201_REQUEST_ID), 201);
                         select business_relationship, requesting_country into :P201_BUSINESS_RELATIONSHIP, :P201_REQUESTING_COUNTRY
                           from xxcmp_requests where request_id = :P201_REQUEST_ID;
                         select party_selection, case when party_selection = 'EXISTING' then party_id end, request_status,

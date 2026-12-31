@@ -644,6 +644,7 @@
    "apex:KYC:pages/p00204-create-request-party-details.apx",
    "apex:KYC:pages/p00205-kyc-request.apx",
    "apex:KYC:pages/p00206-kyc-request-approval.apx",
+   "apex:KYC:pages/p00207-create-request-documents.apx",
    "apex:KYC:shared-components/app-processes.apx",
    "apex:KYC:shared-components/task-definitions/COUNTERPARTY-MATCH.apx",
    "apex:KYC:shared-components/task-definitions/DOC-CHECKLIST-REVIEW.apx",
@@ -666,6 +667,7 @@
    "apex:KYC:pages/p00203-create-request-submit.apx",
    "apex:KYC:pages/p00205-kyc-request.apx",
    "apex:KYC:pages/p00206-kyc-request-approval.apx",
+   "apex:KYC:pages/p00207-create-request-documents.apx",
    "apex:KYC:pages/p00210-cases.apx",
    "apex:KYC:pages/p00211-case.apx",
    "apex:KYC:pages/p00217-compliance-report.apx",
@@ -925,6 +927,10 @@
    "xxfnd_error_pkg",
    "xxfnd_privilege_pkg",
    "xxfnd_workflow_pkg"
+  ],
+  "apex:KYC:pages/p00207-create-request-documents.apx": [
+   "xxcmp_request_pkg",
+   "xxcmp_requests"
   ],
   "apex:KYC:pages/p00210-cases.apx": [
    "xxcmp_cases",
