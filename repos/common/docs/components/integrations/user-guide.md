@@ -29,7 +29,7 @@ Which server (release 86) and REST Data Source serve each business purpose and w
 
 ### Integration Purpose (page 123)
 
-Maker-checker controlled: saving an approved purpose sends it back for approval. The one purpose form: opened from the Purposes tab, and from the application journey with the application preset (P123_APPLICATION_CODE).
+Maker-checker controlled: saving an approved purpose sends it back for approval. The one purpose form: opened from the Purposes tab, and from the application journey with the application preset (P123_APPLICATION_CODE). Release 112: the Catalog Service is chosen from the REST Source Catalogs of the purpose's server.
 
 *This page is opened from another page (a dialog); it is not opened from the menu.*
 

@@ -1076,4 +1076,36 @@ breadcrumb breadcrumb (
             }
         }
     )
+
+    entry help (
+        name: Help
+        pageNumber: 187
+        execution {
+            sequence: 61
+        }
+        appearance {
+            parentEntry: @home-from-app
+        }
+        link {
+            target: {
+                page: 187
+            }
+        }
+    )
+
+    entry help-material (
+        name: Help Material
+        pageNumber: 188
+        execution {
+            sequence: 97
+        }
+        appearance {
+            parentEntry: @module-platform
+        }
+        link {
+            target: {
+                page: 188
+            }
+        }
+    )
 )

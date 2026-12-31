@@ -40,6 +40,8 @@
   code and reviews it offline, then opens the PR and pushes; deployment, database checks, tests, release zip, merge
   and error reports are done by the COMMON pipeline (`repos/common/deployment/README.md`). GitHub settings still to do
   by the user: `repos/common/deployment/GITHUB-SETUP.md`.
+- **Before every push run `bash repos/common/deployment/checks/prepush.sh` (added 30 Dec 2026, after three pushes failed on checks that could have run locally).**
+  It runs, offline, the pipeline's job-1 checks (build, source map, test data, static rules, page parse, the pinned code lint, the dry run) and must say "ALL offline checks passed". A new table needs test rows in `db/admin/test-data.json`; a new page needs its parse; fix what it reports before pushing, never push to find out.
 - **Pipeline results: PR comments, not issues (from the user, 3 Nov 2026).** A pipeline failure (or a warning in the
   PR's own files) is never logged as an issue: it is in the pipeline's comment on the PR, and Claude's next push works
   from that comment only. What the pipeline reports for a future release (findings in files the PR did not change) is

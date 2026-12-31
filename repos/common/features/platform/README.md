@@ -6,7 +6,7 @@ COMMON component, module Platform (feature code `PLATFORM_ACTIVITY`, shown as "P
 How the platform is used and what it holds: activity and performance of every application, the live data model, the data tools (delete an application's test data, create sample data), the purge of COMMON's transaction data of one application, the audit log and the retention policies.
 
 ## Usage
-Page 170 (Platform Activity: page views, top users, errors, page performance), 175 / 176 / 177 (Data Model: objects, one object, the diagram), 178 (Data Tools: choose an application and one of its registered tools, dry run or real run), 111 (Audit Log), 112 (Retention Policies: a message only until retention is built). The purge (`XXFND_PURGE_PKG`) is called by the application's own purge package (KYC: `XXCMP_PURGE_PKG`) or by the Data Tools page; it has no screen.
+Page 188 / 189 (Help Material: the guides, manuals and video links of the Help entry; a list and a form, release 153) and the Help page 187 (opened from the navigation bar of every application, shows the material of the page the user is on). Page 170 (Platform Activity: page views, top users, errors, page performance), 175 / 176 / 177 (Data Model: objects, one object, the diagram), 178 (Data Tools: choose an application and one of its registered tools, dry run or real run), 111 (Audit Log), 112 (Retention Policies: a message only until retention is built). The purge (`XXFND_PURGE_PKG`) is called by the application's own purge package (KYC: `XXCMP_PURGE_PKG`) or by the Data Tools page; it has no screen.
 
 ## Benefit
 One place for IT to see how the platform runs, to reset test environments safely, and to read the audit trail; an application never deletes COMMON rows with its own SQL.
@@ -33,8 +33,12 @@ COMMON (application 135) is installed in schema XXFUSION in the install order of
 ### Shared components
 - `shared-components/lovs/lov-dm-applications.apx`, `shared-components/lovs/lov-jurisdiction.apx` (used by KYC's mandatory-document rule; moves to Reference Data with the lookups)
 
+## Setup
+
+Help material: add or change a guide, manual or video link on **Help Material** (Platform - Manage). For a new application, register its Help entry once in its navigation bar (`XXFND_APPLICATION_PKG.REGISTER_MENU_ENTRY`, menu TOP_BAR, a COMMON page, page 187); after that, only material is added, never code. The pipeline makes the videos and documents of every release from the pictures of the browser test and uploads the videos to the release `training-videos`.
+
 ## Database objects (schema XXFUSION)
-- tables: `XXFND_AUDIT_LOG`, `XXFND_DATA_TOOLS`, `XXFND_DATA_TOOL_RUNS`, `XXFND_DM_APP_SCOPES`, `XXFND_DM_TABLE_GROUPS`, `XXFND_RETENTION_POLICIES`
+- tables: `XXFND_AUDIT_LOG`, `XXFND_DATA_TOOLS`, `XXFND_DATA_TOOL_RUNS`, `XXFND_DM_APP_SCOPES`, `XXFND_DM_TABLE_GROUPS`, `XXFND_HELP_MATERIAL`, `XXFND_RETENTION_POLICIES`
 - packages: `XXFND_AUDIT_PKG`, `XXFND_DATA_MODEL_PKG`, `XXFND_DATA_TOOL_PKG`, `XXFND_PURGE_PKG`, `XXFND_RETENTION_PKG`
 
 ## Roles and privileges

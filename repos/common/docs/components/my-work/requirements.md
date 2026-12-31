@@ -33,3 +33,7 @@ application summary is `repos/common/docs/README.md`.
 
 - Home and My Tasks are one feature, My Work: pages 1 (COMMON Home), 40 (My Tasks), 43 (Notifications - the user's notifications, from the former Notifications component), 143 (answer / review an information request, whose request logic is in Workflow) and 144 (configuration change). No page number, name or alias changed.
 - One privilege set (code `MY_TASKS`, shown as "My Work"): VIEW and MANAGE are held by every role as before; the COMMON Home is the privilege `MY_TASKS.CREATE` ("See the COMMON Home"), held by the Common Administrator and any role the console gives it. It replaces `COMMON_HOME.VIEW` (same holders); the post-login redirect (`USER_HOME`) asks for it. Every other user still goes home to their own application or to My Tasks (upgrade script 42/04).
+
+## Change - Reply to an information request (COMMON 153, #434)
+- The reply screen shows **Information Needed** and **Add Documents** first, then **Your Reply**, then the request details.
+- The button is **Reply to Information / Documents Request**. After it, the message "Your response was submitted." is shown and the user goes to Home.

@@ -68,6 +68,7 @@ graph LR
     xxfnd_rfi_pkg --> xxfnd_approval_txn_steps
     xxfnd_rfi_pkg --> xxfnd_approval_txns
     xxfnd_rfi_pkg --> xxfnd_approval_types
+    xxfnd_rfi_pkg --> xxfnd_attached_documents
     xxfnd_rfi_pkg --> xxfnd_lookup_pkg
     xxfnd_rfi_pkg --> xxfnd_lookup_values
     xxfnd_rfi_pkg --> xxfnd_notifications

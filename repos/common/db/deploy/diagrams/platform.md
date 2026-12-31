@@ -31,6 +31,11 @@ graph LR
     xxfnd_dm_table_groups --> xxfnd_applications
     xxfnd_dm_table_groups --> xxfnd_data_model_pkg
     xxfnd_dm_table_groups --> xxfnd_ddl_pkg
+    xxfnd_help_material --> xxfnd_ddl_pkg
+    xxfnd_help_material --> xxfnd_schema_pkg
+    xxfnd_help_pkg --> xxfnd_applications
+    xxfnd_help_pkg --> xxfnd_help_material
+    xxfnd_help_pkg --> xxfnd_privilege_pkg
     xxfnd_purge_pkg --> xxfnd_approval_txns
     xxfnd_purge_pkg --> xxfnd_approval_types
     xxfnd_purge_pkg --> xxfnd_attached_documents

@@ -238,6 +238,20 @@ create or replace package body xxfnd_rfi_pkg as
         end if;
     end record_answer;
 
+    -- release 153 (#434): an RFI that asks for a missing document is answered with at least one document added in this round
+    function documents_added(p_rfi in xxfnd_rfis%rowtype) return boolean is
+        l_n pls_integer;
+    begin
+        select count(*) into l_n
+          from xxfnd_attached_documents d
+         where d.entity_name = 'XXFND_RFIS'
+           and d.pk1_value = to_char(p_rfi.rfi_id)
+           and d.expiration_date is null   -- a removed document has an end date
+           and d.creation_date >= nvl((select max(r.asked_date) from xxfnd_rfi_rounds r
+                                        where r.rfi_id = p_rfi.rfi_id and r.round_no = p_rfi.round_no), d.creation_date);
+        return l_n > 0;
+    end documents_added;
+
     procedure respond(p_rfi_id in number, p_response_text in clob) is
         l_rfi xxfnd_rfis%rowtype;
     begin
@@ -249,6 +263,9 @@ create or replace package body xxfnd_rfi_pkg as
         end if;
         if l_rfi.rfi_status not in ('WAITING_FOR_INFORMATION', 'ON_HOLD_PENDING', 'RESPONDED') then
             raise_application_error(-20503, 'This request for information is closed.');
+        end if;
+        if l_rfi.rfi_category = 'MISSING_DOCUMENT' and not documents_added(l_rfi) then
+            raise_application_error(-20512, 'Add the documents that were requested (Add Documents), then send your reply.');
         end if;
         record_answer(l_rfi, p_response_text, xxfnd_util_pkg.current_user);
         complete_task('RFI_RESPONSE', p_rfi_id);   -- the workflow goes on

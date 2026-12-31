@@ -20,7 +20,8 @@ page 104 (
             the user has. Release 96: the user's applications; their roles (with the roles inside them); and per role the
             data access values (e.g. Department = Finance, Procurement, with a different value for one screen when
             needed). Data access is given only through roles. A role of an application that keeps its users itself is
-            shown read-only (change it in that application).
+            shown read-only (change it in that application). Release 109: Lock Account and Unlock Account open or close the
+            user's APEX account without disabling the user (APEX also locks it after too many failed sign-ins).
             ```
     }
 

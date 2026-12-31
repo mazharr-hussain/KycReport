@@ -8,7 +8,7 @@ How the platform is used and what it holds: activity and performance of every ap
 
 ## Usage
 
-Page 170 (Platform Activity: page views, top users, errors, page performance), 175 / 176 / 177 (Data Model: objects, one object, the diagram), 178 (Data Tools: choose an application and one of its registered tools, dry run or real run), 111 (Audit Log), 112 (Retention Policies: a message only until retention is built). The purge (`XXFND_PURGE_PKG`) is called by the application's own purge package (KYC: `XXCMP_PURGE_PKG`) or by the Data Tools page; it has no screen.
+Page 188 / 189 (Help Material: the guides, manuals and video links of the Help entry; a list and a form, release 153) and the Help page 187 (opened from the navigation bar of every application, shows the material of the page the user is on). Page 170 (Platform Activity: page views, top users, errors, page performance), 175 / 176 / 177 (Data Model: objects, one object, the diagram), 178 (Data Tools: choose an application and one of its registered tools, dry run or real run), 111 (Audit Log), 112 (Retention Policies: a message only until retention is built). The purge (`XXFND_PURGE_PKG`) is called by the application's own purge package (KYC: `XXCMP_PURGE_PKG`) or by the Data Tools page; it has no screen.
 
 ## Benefit
 
@@ -25,11 +25,14 @@ One place for IT to see how the platform runs, to reset test environments safely
 - 176 Database Object (`pages/p00176-database-object.apx`)
 - 177 Data Model Diagram (`pages/p00177-data-model-diagram.apx`)
 - 178 Data Tools (`pages/p00178-data-tools.apx`)
+- 187 Help (`pages/p00187-help.apx`)
+- 188 Help Material (`pages/p00188-help-material.apx`)
+- 189 Help Material Form (`pages/p00189-help-material-form.apx`)
 
 ### Standard APEX features used
 
 - Regions: breadcrumb, classicReport, interactiveReport
-- Authorizations: page-manage, page-view
+- Authorizations: page-manage, page-submit, page-view, signed-in-user
 - Breadcrumbs: breadcrumb
 - LOVs: lov-dm-applications
 - Lists: administration
@@ -37,9 +40,9 @@ One place for IT to see how the platform runs, to reset test environments safely
 
 ### Custom database objects
 
-- Tables: XXFND_AUDIT_LOG, XXFND_DATA_TOOLS, XXFND_DATA_TOOL_RUNS, XXFND_DM_APP_SCOPES, XXFND_DM_TABLE_GROUPS, XXFND_RETENTION_POLICIES
-- Package specs: XXFND_AUDIT_PKG, XXFND_DATA_MODEL_PKG, XXFND_DATA_TOOL_PKG, XXFND_PURGE_PKG, XXFND_RETENTION_PKG
-- Package bodies: XXFND_AUDIT_PKG, XXFND_DATA_MODEL_PKG, XXFND_DATA_TOOL_PKG, XXFND_PURGE_PKG, XXFND_RETENTION_PKG
+- Tables: XXFND_AUDIT_LOG, XXFND_DATA_TOOLS, XXFND_DATA_TOOL_RUNS, XXFND_DM_APP_SCOPES, XXFND_DM_TABLE_GROUPS, XXFND_HELP_MATERIAL, XXFND_RETENTION_POLICIES
+- Package specs: XXFND_AUDIT_PKG, XXFND_DATA_MODEL_PKG, XXFND_DATA_TOOL_PKG, XXFND_HELP_PKG, XXFND_PURGE_PKG, XXFND_RETENTION_PKG
+- Package bodies: XXFND_AUDIT_PKG, XXFND_DATA_MODEL_PKG, XXFND_DATA_TOOL_PKG, XXFND_HELP_PKG, XXFND_PURGE_PKG, XXFND_RETENTION_PKG
 
 ## Configuration
 
@@ -56,17 +59,19 @@ One place for IT to see how the platform runs, to reset test environments safely
     - `db/scripts/33-data-model/08-xxfnd_util_pkg-set_install_mode.sql`
     - `db/scripts/41f-data-purge-setting/01-register-purge-setting-and-messages.sql`
     - `db/scripts/41g-data-tools/01-register-data-tools-feature.sql`
+    - `db/scripts/43-help-material/02-seed-help-material.sql`
 
 ## Dependencies
 
 - Uses: XXFND_APPLICATIONS, XXFND_APPLICATION_PKG, XXFND_APPROVAL_TXNS, XXFND_APPROVAL_TYPES, XXFND_ATTACHED_DOCUMENTS, XXFND_COMMUNICATIONS, XXFND_DDL_PKG, XXFND_DOCUMENTS, XXFND_DOCUMENT_CATEGORIES, XXFND_DOCUMENT_FILES, XXFND_ERROR_PKG, XXFND_LOOKUP_VALUES, XXFND_NOTIFICATIONS, XXFND_PRIVILEGE_PKG, XXFND_RFIS, XXFND_SCHEMA_PKG, XXFND_UTIL_PKG, XXFND_VPD_PKG
 - Used by objects: XXCMP_PURGE_PKG, XXCMP_TEST_DATA_PKG, XXFND_APPLICATION_PKG, XXFND_APPROVAL_PKG, XXFND_SCHEMA_PKG, XXFND_SETUP_ROWS_V, XXFND_USER_PKG
-- Used by COMMON pages / components: 111, 123, 175, 177, 178
+- Used by COMMON pages / components: 111, 123, 175, 177, 178, 187, 188, 189
 
 ## Test scripts
 
 - `tests/r137_purge_test.sql`
 - `tests/r139_data_tools_test.sql`
+- `tests/r153_help_material_test.sql`
 - `tests/r81_documents_test.sql`
 - `tests/r89_data_model_test.sql`
 - `tests/r89_data_model_ui.py`

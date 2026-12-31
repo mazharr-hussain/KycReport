@@ -468,6 +468,18 @@
    "file": "common/features/security/db/tables/xxfnd_features.sql",
    "type": "table"
   },
+  "xxfnd_help_material": {
+   "application": "COMMON",
+   "feature": "platform",
+   "file": "common/features/platform/db/tables/xxfnd_help_material.sql",
+   "type": "table"
+  },
+  "xxfnd_help_pkg": {
+   "application": "COMMON",
+   "feature": "platform",
+   "file": "common/features/platform/db/package_specs/xxfnd_help_pkg.pks",
+   "type": "package spec"
+  },
   "xxfnd_int_purposes_mc": {
    "application": "COMMON",
    "feature": "integrations",
@@ -1025,6 +1037,8 @@
    "apex:COMMON:pages/p00178-data-tools.apx",
    "apex:COMMON:pages/p00181-data-security-rule.apx",
    "apex:COMMON:pages/p00182-privileges.apx",
+   "apex:COMMON:pages/p00188-help-material.apx",
+   "apex:COMMON:pages/p00189-help-material-form.apx",
    "apex:COMMON:pages/p10020-optional-features.apx",
    "apex:COMMON:pages/p10022-application-settings.apx",
    "apex:COMMON:shared-components/app-processes.apx",
@@ -1048,6 +1062,7 @@
    "xxfnd_dff_pkg",
    "xxfnd_dm_app_scopes",
    "xxfnd_dm_table_groups",
+   "xxfnd_help_pkg",
    "xxfnd_integration_pkg",
    "xxfnd_modules_v",
    "xxfnd_nav_menu_v",
@@ -1202,7 +1217,8 @@
    "xxfnd_application_pkg",
    "xxfnd_attach_pkg",
    "xxfnd_attached_documents_v",
-   "xxfnd_purge_pkg"
+   "xxfnd_purge_pkg",
+   "xxfnd_rfi_pkg"
   ],
   "xxfnd_attached_documents_v": [
    "apex:COMMON:pages/p00047-attachments.apx",
@@ -1401,6 +1417,7 @@
    "xxfnd_documents",
    "xxfnd_entity_containers",
    "xxfnd_error_log",
+   "xxfnd_help_material",
    "xxfnd_integration_calls",
    "xxfnd_integration_endpoints",
    "xxfnd_integration_purposes",
@@ -1605,6 +1622,16 @@
    "xxfnd_privilege_pkg",
    "xxfnd_privileges",
    "xxfnd_share_pkg"
+  ],
+  "xxfnd_help_material": [
+   "apex:COMMON:pages/p00187-help.apx",
+   "apex:COMMON:pages/p00188-help-material.apx",
+   "apex:COMMON:pages/p00189-help-material-form.apx",
+   "xxfnd_help_pkg"
+  ],
+  "xxfnd_help_pkg": [
+   "apex:COMMON:pages/p00187-help.apx",
+   "apex:COMMON:pages/p00189-help-material-form.apx"
   ],
   "xxfnd_integration_calls": [
    "apex:COMMON:pages/p00121-server.apx",
@@ -1820,6 +1847,7 @@
    "xxfnd_application_pkg",
    "xxfnd_data_model_pkg",
    "xxfnd_data_tool_pkg",
+   "xxfnd_help_pkg",
    "xxfnd_integration_pkg",
    "xxfnd_notify_pkg",
    "xxfnd_rfi_pkg",
@@ -1952,6 +1980,7 @@
    "xxfnd_contact_sources",
    "xxfnd_data_tool_runs",
    "xxfnd_data_tools",
+   "xxfnd_help_material",
    "xxfnd_page_opens",
    "xxfnd_share_pkg"
   ],
@@ -2720,6 +2749,19 @@
    "xxfnd_vpd_pkg",
    "xxhr_organizations"
   ],
+  "apex:COMMON:pages/p00187-help.apx": [
+   "xxfnd_help_material",
+   "xxfnd_help_pkg"
+  ],
+  "apex:COMMON:pages/p00188-help-material.apx": [
+   "xxfnd_applications",
+   "xxfnd_help_material"
+  ],
+  "apex:COMMON:pages/p00189-help-material-form.apx": [
+   "xxfnd_applications",
+   "xxfnd_help_material",
+   "xxfnd_help_pkg"
+  ],
   "apex:COMMON:pages/p09999-login.apx": [],
   "apex:COMMON:pages/p10020-optional-features.apx": [
    "xxfnd_applications"
@@ -3307,6 +3349,16 @@
    "xxfnd_features"
   ],
   "xxfnd_features": [],
+  "xxfnd_help_material": [
+   "xxfnd_ddl_pkg",
+   "xxfnd_schema_pkg"
+  ],
+  "xxfnd_help_pkg": [],
+  "xxfnd_help_pkg (body)": [
+   "xxfnd_applications",
+   "xxfnd_help_material",
+   "xxfnd_privilege_pkg"
+  ],
   "xxfnd_int_purposes_mc": [
    "xxfnd_approval_pkg",
    "xxfnd_integration_purposes"
@@ -3521,6 +3573,7 @@
    "xxfnd_approval_txn_steps",
    "xxfnd_approval_txns",
    "xxfnd_approval_types",
+   "xxfnd_attached_documents",
    "xxfnd_lookup_pkg",
    "xxfnd_lookup_values",
    "xxfnd_notifications",

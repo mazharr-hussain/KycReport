@@ -280,5 +280,10 @@ set define off
 @@2780-42-feature-structure-07-security.sql
 @@2790-42-feature-structure-08-applications.sql
 @@2800-42-feature-structure-09-workflow.sql
-@@2810-99-share-with-applications-last-01-xxfnd_share_pkg-grant_to_applications.sql
-@@2820-99z-hr-old-names-drop-01-drop_object-xxfnd_employees.sql
+@@2810-table-xxfnd_help_material.sql
+@@2820-package-spec-xxfnd_help_pkg.pks
+@@2830-package-body-xxfnd_help_pkg.pkb
+@@2840-43-help-material-01-register-help-material.sql
+@@2850-43-help-material-02-seed-help-material.sql
+@@2860-99-share-with-applications-last-01-xxfnd_share_pkg-grant_to_applications.sql
+@@2870-99z-hr-old-names-drop-01-drop_object-xxfnd_employees.sql

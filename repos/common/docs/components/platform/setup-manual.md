@@ -18,11 +18,18 @@ Roles at install: Common Administrator (COMMON_ADMIN) holds every privilege of a
 - 176 Database Object
 - 177 Data Model Diagram
 - 178 Data Tools
+- 187 Help
+- 188 Help Material
+- 189 Help Material Form
 
 ## Database objects
 
-- tables: `XXFND_AUDIT_LOG`, `XXFND_DATA_TOOLS`, `XXFND_DATA_TOOL_RUNS`, `XXFND_DM_APP_SCOPES`, `XXFND_DM_TABLE_GROUPS`, `XXFND_RETENTION_POLICIES`
-- packages: `XXFND_AUDIT_PKG`, `XXFND_DATA_MODEL_PKG`, `XXFND_DATA_TOOL_PKG`, `XXFND_PURGE_PKG`, `XXFND_RETENTION_PKG`
+- tables: `XXFND_AUDIT_LOG`, `XXFND_DATA_TOOLS`, `XXFND_DATA_TOOL_RUNS`, `XXFND_DM_APP_SCOPES`, `XXFND_DM_TABLE_GROUPS`, `XXFND_HELP_MATERIAL`, `XXFND_RETENTION_POLICIES`
+- packages: `XXFND_AUDIT_PKG`, `XXFND_DATA_MODEL_PKG`, `XXFND_DATA_TOOL_PKG`, `XXFND_HELP_PKG`, `XXFND_PURGE_PKG`, `XXFND_RETENTION_PKG`
+
+## Help material
+
+Add or change a guide, manual or video link on **Help Material** (Platform - Manage). For a new application, register its Help entry once in its navigation bar (`XXFND_APPLICATION_PKG.REGISTER_MENU_ENTRY`, menu TOP_BAR, a COMMON page, page 187); after that, only material is added, never code.
 
 ## Connecting an application
 

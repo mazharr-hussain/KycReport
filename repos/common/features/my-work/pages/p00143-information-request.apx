@@ -42,10 +42,10 @@ page 143 (
     )
 
     region request (
-        name: Request for Information
+        name: Request Details
         type: staticContent
         layout {
-            sequence: 20
+            sequence: 60
             slot: BODY
         }
         appearance {
@@ -255,7 +255,7 @@ page 143 (
     )
 
     region rounds (
-        name: Questions and Answers
+        name: Information Needed
         type: classicReport
         source {
             location: localDatabase
@@ -268,7 +268,7 @@ page 143 (
                 ```
         }
         layout {
-            sequence: 30
+            sequence: 20
             slot: BODY
         }
         appearance {
@@ -345,7 +345,7 @@ page 143 (
         )
     )
     region documents (
-        name: Documents
+        name: Add Documents
         type: classicReport
         source {
             location: localDatabase
@@ -364,7 +364,7 @@ page 143 (
                 ```
         }
         layout {
-            sequence: 35
+            sequence: 30
             slot: BODY
         }
         appearance {
@@ -417,12 +417,12 @@ page 143 (
                     type: url
                     url: #DOCUMENTS_URL#
                 }
-                linkText: Add or View Documents
+                linkText: Add Documents
             }
         )
     )
     region answer (
-        name: Your Answer
+        name: Your Reply
         type: staticContent
         layout {
             sequence: 40
@@ -467,7 +467,7 @@ page 143 (
     )
     button submit-answer (
         buttonName: SUBMIT_ANSWER
-        label: Submit Answer
+        label: Reply to Information / Documents Request
         layout {
             sequence: 10
             region: @answer
@@ -637,7 +637,7 @@ page 143 (
             point: processing
         }
         successMessage {
-            successMessage: Your answer was sent.
+            successMessage: Your response was submitted.
         }
         serverSideCondition {
             type: requestIsContainedInValue
@@ -685,9 +685,25 @@ page 143 (
         }
     )
     branch (
-        name: Back to My Tasks
+        name: Home after the reply
         execution {
             sequence: 10
+        }
+        serverSideCondition {
+            type: requestIsContainedInValue
+            value: SUBMIT_ANSWER
+        }
+        behavior {
+            target: {
+                page: 1
+                clearCache: 1
+            }
+        }
+    )
+    branch (
+        name: Back to My Tasks
+        execution {
+            sequence: 20
         }
         behavior {
             target: {
