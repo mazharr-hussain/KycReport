@@ -21,13 +21,13 @@ The documents of one record of any application (the application opens this page 
 
 ### Document (page 48)
 
-Replace a document of the record with a new version (the earlier versions are kept). New documents are added with Add Document on the Attachments page.
+Replace a document of the record with a new version (the earlier versions are kept). A dialog: the calling page opens it and refreshes its documents when it closes. New documents are added with Add Documents.
 
-*This page is opened for a record from the application that owns the record.*
+*This page is opened from another page (a dialog); it is not opened from the menu.*
 
 ### Add Documents (page 49)
 
-Add one or several files of one category to a record of any application without leaving the calling page. The calling application opens this page as a dialog (its alias, page, region, entity and key); the dialog closes when the files are kept and the calling page refreshes its documents. Who may add here is the calling page's attachment registration (Documents and Records > Attachment Pages).
+See the feature purpose above.
 
 *This page is opened from another page (a dialog); it is not opened from the menu.*
 

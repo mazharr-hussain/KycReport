@@ -19,7 +19,7 @@ The users of every application, with their roles and data access rules, so you s
 
 ### User (page 104)
 
-A user of every application: a local user (user name and password kept by APEX) or an employee who signs in with the company account. The user is on top; the tabs show the roles and privileges and the data access the user has. Release 96: the user's applications; their roles (with the roles inside them); and per role the data access values (e.g. Department = Finance, Procurement, with a different value for one screen when needed). Data access is given only through roles. A role of an application that keeps its users itself is shown read-only (change it in that application). Release 109: **Lock Account** and **Unlock Account** close or open the user's APEX account without disabling the user (APEX also locks it after too many failed sign-ins).
+A user of every application: a local user (user name and password kept by APEX) or an employee who signs in with the company account. The user is on top; the tabs show the roles and privileges and the data access the user has. Release 96: the user's applications; their roles (with the roles inside them); and per role the data access values (e.g. Department = Finance, Procurement, with a different value for one screen when needed). Data access is given only through roles. A role of an application that keeps its users itself is shown read-only (change it in that application). Release 109: Lock Account and Unlock Account open or close the user's APEX account without disabling the user (APEX also locks it after too many failed sign-ins).
 
 ### Roles (page 105)
 
