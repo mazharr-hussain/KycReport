@@ -1187,10 +1187,24 @@
   "source_index": 119,
   "units": [
    "common/features/platform/db/tables/xxfnd_help_material.sql",
-   "common/features/platform/db/package_specs/xxfnd_help_pkg.pks",
-   "common/features/platform/db/package_bodies/xxfnd_help_pkg.pkb",
    "common/db/scripts/43-help-material/01-register-help-material.sql",
    "common/db/scripts/43-help-material/02-seed-help-material.sql"
+  ]
+ },
+ {
+  "name": "44 Help video in the database",
+  "file": "44-help-video.sql",
+  "install_sequence": 262,
+  "upgrade_sequence": 262,
+  "apps": [
+   "COMMON"
+  ],
+  "source_index": 120,
+  "units": [
+   "common/db/scripts/44-help-video/01-add-video-columns.sql",
+   "common/db/scripts/44-help-video/02-remove-github-video-links.sql",
+   "common/features/platform/db/package_specs/xxfnd_help_pkg.pks",
+   "common/features/platform/db/package_bodies/xxfnd_help_pkg.pkb"
   ]
  }
 ]

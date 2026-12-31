@@ -119,3 +119,9 @@ application summary is `repos/common/docs/README.md`.
 
 ## Change - An application registers its own help material (COMMON 154, #448)
 - An application adds its help material when it is installed with `XXFND_HELP_PKG.REGISTER_MATERIAL` (application, page, kind, title, text or video link). It changes only its own application's rows and adds the material of a page and kind only when there is none yet, so what an administrator changed on the Help Material screen is kept.
+
+## Change - Training videos are kept in the database (COMMON 155, #452)
+- A **video** of the Help Material is an **uploaded file kept in the database** (ATP) and played in the Help page from there (an HTML5 player); a link is still possible beside it, or instead. The file is a video (MP4 or WebM) of at most 500 MB, uploaded on the Help Material form; a stored file can be replaced or removed there.
+- Any signed-in user may play an enabled video; only Platform - Manage uploads, replaces or removes one.
+- The videos are made by the pipeline from the browser test's pictures (a downloadable file of the release run, step 9.1b / 9.1c) and uploaded to the database by an administrator - the pipeline's test database is not the user's.
+- The video links COMMON 153 seeded (the GitHub release) are removed by the upgrade; a link an administrator changed is kept.

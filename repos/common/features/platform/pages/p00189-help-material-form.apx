@@ -20,7 +20,7 @@ page 189 (
         formAutoComplete: false
     }
     help {
-        helpText: One guide, manual or video of the Help entry: the application, the page (0 = the whole application), a title and the text (or the link of the video). Videos are links, never files.
+        helpText: One guide, manual or video of the Help entry: the application, the page (0 = the whole application), a title and the text (or, for a video, an uploaded file kept in the database and played from there, and/or a link).
     }
 
     region material (
@@ -221,7 +221,7 @@ page 189 (
             templateOptions: #DEFAULT#
         }
         help {
-            helpText: The address of the video (for example a GitHub Release asset). Only for a video.
+            helpText: The address of a video kept elsewhere. Only for a video; a video needs a link or a file.
         }
     )
 
@@ -275,6 +275,81 @@ page 189 (
         }
     )
 
+    pageItem P189_VIDEO_FILE (
+        type: fileUpload
+        label {
+            label: Video file
+            alignment: left
+        }
+        layout {
+            sequence: 62
+            region: @material
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-above
+            templateOptions: #DEFAULT#
+        }
+        display {
+            displayAs: blockDropzone
+            dropzoneTitle: Drop the video here
+            dropzoneDesc: or click to browse (MP4 or WebM)
+        }
+        storage {
+            type: appTempFiles
+        }
+        help {
+            helpText: A video file (MP4 or WebM, at most 500 MB) kept in the database and played from there in Help. The link above can stay as a second way to watch. Only for a video.
+        }
+    )
+    pageItem P189_VIDEO_FILE_NAME (
+        type: displayOnly
+        label {
+            label: Stored video
+            alignment: left
+        }
+        layout {
+            sequence: 64
+            region: @material
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-above
+            templateOptions: #DEFAULT#
+        }
+        settings {
+            sendOnPageSubmit: false
+        }
+        help {
+            helpText: The video file kept for this material, with its size. A new file replaces it.
+        }
+    )
+    pageItem P189_REMOVE_VIDEO_FILE (
+        type: switch
+        label {
+            label: Remove the stored video
+            alignment: left
+        }
+        layout {
+            sequence: 66
+            region: @material
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-above
+            templateOptions: #DEFAULT#
+        }
+        default {
+            type: static
+            staticValue: N
+        }
+        help {
+            helpText: On - the stored video file is deleted when you save (the link, if there is one, stays).
+        }
+    )
     button cancel (
         buttonName: CANCEL
         label: Cancel
@@ -378,6 +453,8 @@ page 189 (
                     :P189_VIDEO_URL        := h.video_url;
                     :P189_DISPLAY_SEQUENCE := h.display_sequence;
                     :P189_ENABLED_FLAG     := h.enabled_flag;
+                    :P189_VIDEO_FILE_NAME  := case when h.video_file_size is not null
+                                                   then h.video_file_name || ' (' || round(h.video_file_size / 1048576, 1) || ' MB)' end;
                 end loop;
                 ```
         }
@@ -411,7 +488,9 @@ page 189 (
                         p_content          => :P189_CONTENT,
                         p_video_url        => :P189_VIDEO_URL,
                         p_display_sequence => to_number(:P189_DISPLAY_SEQUENCE),
-                        p_enabled_flag     => nvl(:P189_ENABLED_FLAG, 'N'));
+                        p_enabled_flag     => nvl(:P189_ENABLED_FLAG, 'N'),
+                        p_video_temp_file  => :P189_VIDEO_FILE,
+                        p_remove_file      => nvl(:P189_REMOVE_VIDEO_FILE, 'N'));
                 end;
                 ```
         }

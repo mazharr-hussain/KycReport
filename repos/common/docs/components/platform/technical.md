@@ -60,12 +60,15 @@ One place for IT to see how the platform runs, to reset test environments safely
     - `db/scripts/41f-data-purge-setting/01-register-purge-setting-and-messages.sql`
     - `db/scripts/41g-data-tools/01-register-data-tools-feature.sql`
     - `db/scripts/43-help-material/02-seed-help-material.sql`
+    - `db/scripts/44-help-video/01-add-video-columns.sql`
+    - `db/scripts/44-help-video/02-remove-github-video-links.sql`
 
 ## Dependencies
 
 - Uses: XXFND_APPLICATIONS, XXFND_APPLICATION_PKG, XXFND_APPROVAL_TXNS, XXFND_APPROVAL_TYPES, XXFND_ATTACHED_DOCUMENTS, XXFND_COMMUNICATIONS, XXFND_DDL_PKG, XXFND_DOCUMENTS, XXFND_DOCUMENT_CATEGORIES, XXFND_DOCUMENT_FILES, XXFND_ERROR_PKG, XXFND_LOOKUP_VALUES, XXFND_NOTIFICATIONS, XXFND_PRIVILEGE_PKG, XXFND_RFIS, XXFND_SCHEMA_PKG, XXFND_UTIL_PKG, XXFND_VPD_PKG
 - Used by objects: XXCMP_PURGE_PKG, XXCMP_TEST_DATA_PKG, XXFND_APPLICATION_PKG, XXFND_APPROVAL_PKG, XXFND_SCHEMA_PKG, XXFND_SETUP_ROWS_V, XXFND_USER_PKG
 - Used by COMMON pages / components: 111, 123, 175, 177, 178, 187, 188, 189
+- Used by KYC pages / components: 139, 162
 
 ## Test scripts
 
@@ -73,6 +76,7 @@ One place for IT to see how the platform runs, to reset test environments safely
 - `tests/r139_data_tools_test.sql`
 - `tests/r153_help_material_test.sql`
 - `tests/r154_help_register_test.sql`
+- `tests/r155_help_video_test.sql`
 - `tests/r81_documents_test.sql`
 - `tests/r89_data_model_test.sql`
 - `tests/r89_data_model_ui.py`
