@@ -1702,5 +1702,13 @@
    "to": 2468,
    "whole": true
   }
+ ],
+ "apex/tests/r154_help_register_test.sql": [
+  {
+   "from": 0,
+   "target": "common/tests/r154_help_register_test.sql",
+   "to": 2286,
+   "whole": true
+  }
  ]
 }

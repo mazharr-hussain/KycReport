@@ -1051,6 +1051,9 @@ case ${1:?usage: run.sh setup|quick|fresh|upgrade <base-ref>|test|ui|kyc-install
     step 6k.0-kyc-record-tables kyc_tables
     step 6k.0a-kyc-grants kyc_grants
     step 6k.1-kyc-prerequisites prerequisites
+    # KYC is registered in COMMON only now (ONBOARD_SELF; COMMON's own rebuild emptied the registrations): its schema gets the shared
+    # objects (XXFND_SHARE_PKG ...) now, else the install stops with ORA-20902 (31 Dec, a COMMON PR that rebuilds the database)
+    step 6k.1b-kyc-grants-registered kyc_grants
     step 6k.2-kyc-remove-app remove_app
     step 6k.2a-kyc-remove-test-accounts remove_test_accounts
     step 6k.3-kyc-install deploy "$THIS" install

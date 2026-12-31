@@ -73,6 +73,7 @@ One place for IT to see how the platform runs, to reset test environments safely
 - `tests/r137_purge_test.sql`
 - `tests/r139_data_tools_test.sql`
 - `tests/r153_help_material_test.sql`
+- `tests/r154_help_register_test.sql`
 - `tests/r81_documents_test.sql`
 - `tests/r89_data_model_test.sql`
 - `tests/r89_data_model_ui.py`

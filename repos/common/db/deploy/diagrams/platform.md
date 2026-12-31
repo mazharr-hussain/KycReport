@@ -33,6 +33,7 @@ graph LR
     xxfnd_dm_table_groups --> xxfnd_ddl_pkg
     xxfnd_help_material --> xxfnd_ddl_pkg
     xxfnd_help_material --> xxfnd_schema_pkg
+    xxfnd_help_pkg --> xxfnd_application_pkg
     xxfnd_help_pkg --> xxfnd_applications
     xxfnd_help_pkg --> xxfnd_help_material
     xxfnd_help_pkg --> xxfnd_privilege_pkg

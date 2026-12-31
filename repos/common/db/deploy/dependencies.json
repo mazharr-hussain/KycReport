@@ -1010,6 +1010,7 @@
    "xxfnd_data_model_pkg",
    "xxfnd_data_tool_pkg",
    "xxfnd_dff_pkg",
+   "xxfnd_help_pkg",
    "xxfnd_integration_pkg",
    "xxfnd_lookup_pkg",
    "xxfnd_nav_menu_v",
@@ -3469,6 +3470,7 @@
   ],
   "xxfnd_help_pkg": [],
   "xxfnd_help_pkg (body)": [
+   "xxfnd_application_pkg",
    "xxfnd_applications",
    "xxfnd_help_material",
    "xxfnd_privilege_pkg"

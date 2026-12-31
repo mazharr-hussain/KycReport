@@ -11,6 +11,7 @@ Roles at install: Common Administrator (COMMON_ADMIN) holds every privilege of a
 
 ## Pages
 
+- 100 Modules
 - 160 Applications
 - 162 Setup Types
 - 163 Setup Type
