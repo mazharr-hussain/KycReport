@@ -53,6 +53,8 @@ The guides, step-by-step manuals and video links shown by the Help entry of the 
 
 One guide, manual or video of the Help entry: the application, the page (0 = the whole application), a title and the text (or, for a video, an uploaded file kept in the database and played from there, and/or a link).
 
+*This page is opened from another page (a dialog); it is not opened from the menu.*
+
 ## More
 
 Video and subtitles: `video.md`, `subtitles.vtt`. For developers of another application: `app-guide.md`.
