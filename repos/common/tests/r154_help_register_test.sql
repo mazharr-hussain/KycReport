@@ -1,4 +1,4 @@
--- COMMON 154 (#446): an application registers its help material (XXFND_HELP_PKG.REGISTER_MATERIAL). Run as XXFUSION (COMMON may act
+-- COMMON 154 (#448): an application registers its help material (XXFND_HELP_PKG.REGISTER_MATERIAL). Run as XXFUSION (COMMON may act
 -- for any application). Adds a guide once and keeps it when called again; refuses an unregistered application and a guide without
 -- text; leaves nothing behind.
 set serveroutput on size unlimited feedback off

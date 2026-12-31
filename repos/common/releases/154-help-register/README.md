@@ -1,6 +1,6 @@
 # COMMON 154 - An application registers its help material
 
-On top of COMMON 153. Fixes #446. Needed by the KYC release (help for KYC's pages).
+On top of COMMON 153. Fixes #448. Needed by the KYC release (help for KYC's pages).
 
 | Change | Where |
 |---|---|

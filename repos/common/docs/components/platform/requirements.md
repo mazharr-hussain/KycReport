@@ -117,5 +117,5 @@ application summary is `repos/common/docs/README.md`.
 - Every signed-in user may read the help; changing it needs Platform - Manage. An application adds the Help entry to its own navigation bar once (`REGISTER_MENU_ENTRY`, COMMON page 187); COMMON's own bar has it.
 - First material: the user guide of every COMMON page (generated from `docs/components/*/user-guide.md` by `tools/help_seed.py`); a guide is added only for a page that has none, so what an administrator changed is kept.
 
-## Change - An application registers its own help material (COMMON 154, #446)
+## Change - An application registers its own help material (COMMON 154, #448)
 - An application adds its help material when it is installed with `XXFND_HELP_PKG.REGISTER_MATERIAL` (application, page, kind, title, text or video link). It changes only its own application's rows and adds the material of a page and kind only when there is none yet, so what an administrator changed on the Help Material screen is kept.

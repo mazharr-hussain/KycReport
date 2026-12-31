@@ -70,7 +70,7 @@ create or replace package body xxfnd_help_pkg as
             raise_application_error(-20937, 'This application, page, kind and title already have help material. Change the title or edit that one.');
     end save_material;
 
-    -- release 154 (#446): an application adds its own help material when it is installed (no user session, so no privilege check:
+    -- release 154 (#448): an application adds its own help material when it is installed (no user session, so no privilege check:
     -- REGISTERED_CODE lets the caller change only its own application's rows, as every registration routine does). Adds the material
     -- of a page and kind only when there is none yet: what an administrator changed or added on the Help Material screen is kept.
     procedure register_material(p_application_code in varchar2,
