@@ -775,31 +775,6 @@ kyc_grants() {   # 6k.0a: COMMON's grants to the registered applications and the
     "        dbms_output.put_line('$APP_SCHEMA holds EXECUTE on XXFND_ONBOARD_PKG');" \
     "    end if;" "end;" "/"
 }
-kyc_present() {   # 6k.1a: is KYC's APEX application on the database? (yes: re-register it; no: install it)
-  local out
-  rm -f "$LOG_DIR/kyc-missing"
-  out=$(ci_exec "$APP_SCHEMA" "set heading off feedback off pagesize 0" \
-    "select 'KYC-APP ' || count(*) from apex_applications where application_id = $APP_ID;") || { echo "$out"; return 1; }
-  if grep -q '^KYC-APP [1-9]' <<< "$out"; then echo "KYC is on this database: it is re-registered in COMMON, not reinstalled"; return 0; fi
-  echo "info: KYC is not on this database: it is installed"
-  : > "$LOG_DIR/kyc-missing"
-}
-kyc_reregister() {   # 6k.2: after COMMON was removed and installed again, KYC's setup in COMMON is registered again by KYC's own idempotent
-  # upgrade scripts (tables and data of KYC stay; a re-run changes nothing), then the APEX id of every registered application.
-  # When COMMON was rebuilt, rows of KYC point at COMMON rows that are gone (30 Dec: ORA-02298 on XXCMP_REQUESTS_FK_DEPT): then KYC is
-  # installed again from scratch (remove, install, test data) - the same result, only slower.
-  if kyc_register; then return 0; fi
-  echo "info: KYC could not be registered over this COMMON (its rows point at COMMON rows that are gone) - KYC is installed again"
-  remove_app && remove_test_accounts && deploy "$THIS" install && load_data "$THIS" strict
-}
-kyc_register() {
-  record_objects "$THIS" || return 1
-  S "$APP_SCHEMA" "$THIS/db/deploy/upgrade/run-all.sql" check || return 1
-  ci_exec "$APP_SCHEMA" "begin" "    xxfnd_util_pkg.set_install_mode(true);" \
-    "    for a in (select application_code from xxfnd_applications) loop xxfnd_application_pkg.set_apex_id(a.application_code); end loop;" \
-    "    xxfnd_util_pkg.set_install_mode(false);" "    commit;" \
-    "exception when others then xxfnd_util_pkg.set_install_mode(false); raise;" "end;" "/"
-}
 kyc_installed() {   # I-423: KYC is tested after a COMMON PR only when the database holds it (registered in COMMON); else a notice
   local out schema
   schema=$(sed -n 's/^APP_SCHEMA=\([A-Za-z0-9_]*\).*/\1/p' "$ROOT/repos/common/deployment/app.env")
@@ -1070,21 +1045,16 @@ case ${1:?usage: run.sh setup|quick|fresh|upgrade <base-ref>|test|ui|kyc-install
     step 8.3a-page-errors page_errors
     if [ ! -s "$LOG_DIR/failed" ]; then record_passed ui ADMIN > /dev/null || true; fi
     finish ;;
-  kyc-install)   # job 6k, COMMON PR only (APP_DIR=repos/kyc): KYC is installed on top of this COMMON version, before jobs 7 / 8 test it
-    # the database holds the last release of every application (user decision): KYC is installed only when missing; after COMMON's
-    # removal (5.1 / 6.1) KYC is re-registered in COMMON, not reinstalled (#445)
+  kyc-install)   # job 6k, COMMON PR only (APP_DIR=repos/kyc): KYC is installed on top of this COMMON version, before jobs 7 / 8k test it
+    # always a fresh install: KYC's database tests use up the data they start from (monitoring_test: "a fourth approved party" was
+    # missing on the second run over the same KYC data, 30 Dec), and COMMON's removal (5.1 / 6.1) takes KYC's rows in COMMON with it
     step 6k.0-kyc-record-tables kyc_tables
     step 6k.0a-kyc-grants kyc_grants
     step 6k.1-kyc-prerequisites prerequisites
-    step 6k.1a-kyc-present kyc_present
-    if [ -f "$LOG_DIR/kyc-missing" ]; then
-      step 6k.2-kyc-remove-app remove_app
-      step 6k.2a-kyc-remove-test-accounts remove_test_accounts
-      step 6k.3-kyc-install deploy "$THIS" install
-      step 6k.4-kyc-test-data load_data "$THIS" strict
-    else
-      step 6k.2-kyc-reregister kyc_reregister
-    fi
+    step 6k.2-kyc-remove-app remove_app
+    step 6k.2a-kyc-remove-test-accounts remove_test_accounts
+    step 6k.3-kyc-install deploy "$THIS" install
+    step 6k.4-kyc-test-data load_data "$THIS" strict
     step 6k.5-kyc-online-validation validate_online
     finish ;;
   kyc-test)   # job 7 after test (I-423), COMMON PR only: the database tests of KYC, installed on the same database (APP_DIR=repos/kyc)

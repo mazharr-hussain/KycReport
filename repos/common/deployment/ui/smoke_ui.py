@@ -48,14 +48,27 @@ def run_user(browser, args, user, pages, password):
     page = ctx.new_page()
     results = []
     try:
-        try:   # the application not reachable or no sign-in page: one clear result, not a traceback
-            page.goto(f'{args.base}/r/{args.app_path}/login', wait_until='domcontentloaded')
-            page.fill('#P9999_USERNAME', user)
-            page.fill('#P9999_PASSWORD', password)
-            page.click('#LOGIN, button:has-text("Sign In")')
-            page.wait_for_load_state('networkidle', timeout=60000)
-        except Exception as e:
-            return [{'user': user, 'page': 'login', 'status': 'error', 'detail': f'sign-in failed: {e}'.splitlines()[0]}]
+        # sign in; one more try after a pause when the first one fails (the first request of a job can hit a cold start - 30 Dec: the
+        # sign-in page of the first user took longer than 30 s once; a wrong password fails the second try too, with its message)
+        error = None
+        for attempt in (1, 2):
+            try:   # the application not reachable or no sign-in page: one clear result, not a traceback
+                page.goto(f'{args.base}/r/{args.app_path}/login', wait_until='domcontentloaded', timeout=90000)
+                page.wait_for_selector('#P9999_USERNAME', timeout=90000)
+                page.fill('#P9999_USERNAME', user)
+                page.fill('#P9999_PASSWORD', password)
+                page.click('#LOGIN, button:has-text("Sign In")')
+                page.wait_for_load_state('networkidle', timeout=60000)
+                error = None
+                if '/login' not in page.url and session_of(page.url):
+                    break
+                error = 'sign-in failed: ' + page.url
+            except Exception as e:
+                error = f'sign-in failed: {e}'.splitlines()[0]
+            if attempt == 1:
+                page.wait_for_timeout(8000)
+        if error and ('/login' in page.url or not session_of(page.url)):
+            return [{'user': user, 'page': 'login', 'status': 'error', 'detail': error}]
         session = session_of(page.url)
         page.screenshot(path=os.path.join(folder, 'screens', 'home.png'), full_page=True)
         if '/login' in page.url or not session:

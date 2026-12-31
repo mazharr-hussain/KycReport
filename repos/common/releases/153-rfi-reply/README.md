@@ -29,3 +29,6 @@ Job 9 (full validation of a COMMON release) makes the training material from the
 - The documents are carried into the PR by 9.2a (`docs/components`); the videos are never in git: 9.1c uploads them to the release `training-videos` as `common-<component>-training.mp4` (a newer release replaces them).
 - The Help entry links to those videos (seeded VIDEO rows in script 43; a link works once the release has run).
 - Voice-over: the narration is a script; an audio track needs the voice sample and comes later.
+
+## Pipeline: KYC is tested on every COMMON release (#432)
+A COMMON release is validated against KYC too: job 6k installs KYC fresh on the pipeline database on top of this COMMON version; job 7 runs KYC's database tests (7.6); job 8k, after job 7, opens KYC's pages as KYC's test users (8.5). KYC is installed fresh each time (not kept and re-registered): its tests use up the data they start from, and COMMON's removal takes KYC's rows in COMMON with it. Job 8k is its own job because job 7's KYC fixture sets the test users' passwords again, which locked a user out of the browser test when both ran together.
